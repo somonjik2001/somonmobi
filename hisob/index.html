@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1E33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ҳисоб">
+<title>Ҳисоб</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --navy:#0F1E33; --navy2:#1B355A; --gold:#C9A24A; --gold2:#E2C27A;
+  --bg:#F4F5F8; --card:#fff; --ink:#13233A; --grey:#6B7587; --line:#E3E6EC;
+  --green:#1E8E5A; --red:#C8463D; --blue:#2F6FB5;
+  --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+.pos{color:var(--green)} .neg{color:var(--red)} .muted{color:var(--grey)} .small{font-size:12.5px}
+.demo-bar{background:#FFE9A8;color:#5a4400;text-align:center;font-size:12px;padding:4px 8px}
+
+/* Lock screen */
+#lock{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:30px 20px calc(30px + var(--safe-b))}
+.logo{width:76px;height:76px;border-radius:20px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--navy);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#lock h1{font-size:30px;margin:14px 0 2px;letter-spacing:.02em}
+#lock .sub{color:#B3BED0;font-size:14px;margin-bottom:24px;text-align:center}
+.dots{display:flex;gap:12px;margin-bottom:10px;min-height:16px}
+.dots span{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold2)}
+.dots span.on{background:var(--gold2)}
+.lock-err{color:#FFB4AE;min-height:20px;font-size:14px;margin-bottom:8px;text-align:center}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
+.pad button{height:76px;border-radius:50%;background:rgba(255,255,255,.08);font-size:28px;color:#fff;border:1px solid rgba(255,255,255,.12)}
+.pad button:active{background:rgba(226,194,122,.35)}
+.pad .ok{background:var(--gold);color:var(--navy);font-size:17px;font-weight:700}
+.lock-cancel{margin-top:22px;color:#B3BED0;font-size:14px;text-decoration:underline}
+
+/* App */
+#app{min-height:100%;padding-bottom:calc(74px + var(--safe-b))}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(10px + var(--safe-t)) 14px 10px}
+.hrow{display:flex;align-items:center;gap:10px}
+.hrow .t{font-weight:700;font-size:19px;flex:1;display:flex;align-items:center;gap:8px}
+.hrow .t .mini{width:28px;height:28px;border-radius:8px;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:16px}
+.who{font-size:12px;color:#B3BED0;text-align:right;line-height:1.2}
+.hbtn{padding:7px 11px;border-radius:18px;border:1px solid rgba(255,255,255,.22);font-size:13px;color:var(--gold2);white-space:nowrap}
+.daybar{display:flex;align-items:center;gap:8px;margin-top:10px}
+.daybar button{width:38px;height:36px;border-radius:10px;background:rgba(255,255,255,.1);font-size:18px}
+.daybar .dl{flex:1;text-align:center;background:rgba(255,255,255,.06);border-radius:10px;padding:7px;position:relative;font-size:15px}
+.daybar input{position:absolute;inset:0;opacity:0;width:100%}
+main{padding:14px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,30,51,.06)}
+.card h3{font-size:15px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(15,30,51,.06)}
+.stat .l{font-size:12px;color:var(--grey)}
+.stat .v{font-size:20px;font-weight:700;margin-top:2px;white-space:nowrap}
+.stat .s{font-size:11.5px;color:var(--grey);margin-top:2px}
+.stat.big{grid-column:1/-1;background:var(--navy);color:#fff}
+.stat.big .l,.stat.big .s{color:#B3BED0}
+.stat.big .v{font-size:26px;color:var(--gold2)}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.act{background:var(--card);border-radius:14px;padding:14px 6px;text-align:center;font-weight:600;font-size:13.5px;box-shadow:0 1px 3px rgba(15,30,51,.06)}
+.act .i{font-size:24px;display:block;margin-bottom:4px}
+.act.main{background:var(--gold);color:var(--navy)}
+.op{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);width:100%;text-align:left}
+.op:first-of-type{border-top:0}
+.op .ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none;background:var(--bg)}
+.op .b{flex:1;min-width:0}
+.op .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.op .d{font-size:12px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.op .a{text-align:right;font-weight:700;white-space:nowrap}
+.op .a .p{font-size:12px;font-weight:600}
+.op.del{opacity:.45}.op.del .n{text-decoration:line-through}
+.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:8px;background:#FFF1D6;color:#87661F;margin-left:4px;vertical-align:middle;font-weight:600}
+.tag.r{background:#FDE4E1;color:var(--red)}
+.empty{color:var(--grey);text-align:center;padding:18px 6px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:12px;background:var(--navy);color:#fff;font-weight:600;width:100%}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.red{background:#FDE4E1;color:var(--red)}
+.btn.sm{width:auto;padding:8px 12px;font-size:13.5px;border-radius:10px}
+.btn:disabled{opacity:.5}
+.row2{display:flex;gap:10px}.row2>*{flex:1}
+.banner{background:#FFF4DB;border:1px solid #F1D79B;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.banner.r{background:#FDECEA;border-color:#F5C2BC}
+.search{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 5px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11.5px;color:var(--grey);font-weight:600}
+tr.click{cursor:pointer}
+tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+.tbl{overflow-x:auto;margin:0 -4px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;padding:9px 4px;border-radius:10px;font-weight:600;font-size:13.5px;color:var(--grey)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px;gap:10px}
+.kv:last-child{border-bottom:0}
+.kv b{white-space:nowrap}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gal button{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--line);position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:11px;padding:10px 5px 4px;text-align:left}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--gold)}
+
+/* Bottom nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:var(--safe-b)}
+nav button{flex:1;padding:8px 2px 9px;font-size:11px;color:var(--grey);display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+nav button .i{font-size:21px;line-height:1.1}
+nav button.on{color:var(--navy);font-weight:700}
+nav button.on::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+nav .dot{position:absolute;top:6px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:var(--red)}
+
+/* Sheet */
+#sheetWrap{position:fixed;inset:0;z-index:50;background:rgba(10,18,32,.5);display:flex;align-items:flex-end;justify-content:center}
+#sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:8px 16px calc(18px + var(--safe-b));animation:up .2s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+#sheet h2{font-size:19px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+#sheet h2 .x{font-size:24px;color:var(--grey);padding:0 4px}
+.f{margin-bottom:11px}
+.f label{display:block;font-size:12.5px;color:var(--grey);margin-bottom:4px;font-weight:600}
+.f input,.f select,.f textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--gold)}
+.f textarea{min-height:60px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{padding:6px 11px;border-radius:16px;background:var(--bg);font-size:13px}
+.chips button.on{background:var(--navy);color:#fff}
+.pick{max-height:230px;overflow-y:auto;border:1.5px solid var(--line);border-radius:12px}
+.pick button{display:flex;justify-content:space-between;gap:8px;width:100%;padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.pick button:last-child{border-bottom:0}
+.chosen{background:#F6F0E0;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.profit-live{text-align:center;font-size:18px;font-weight:700;padding:10px;border-radius:12px;background:var(--bg);margin-bottom:12px}
+.err{color:var(--red);font-size:13.5px;min-height:18px;margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:calc(88px + var(--safe-b));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:80;max-width:90%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#viewer{position:fixed;inset:0;z-index:90;background:#000;display:flex;flex-direction:column}
+#viewer img{flex:1;object-fit:contain;width:100%;min-height:0}
+#viewer .vb{color:#fff;padding:12px 16px calc(14px + var(--safe-b));display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+#loading{position:fixed;inset:0;z-index:95;background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--gold);animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+
+<div id="demoBar" class="demo-bar hidden">Ҳолати санҷишӣ — маълумот танҳо дар ҳамин телефон. Коди шогирд: 111111 · Коди соҳиб: 999999</div>
+
+<!-- Lock / code screen -->
+<section id="lock" class="hidden">
+  <div class="logo">Ҳ</div>
+  <h1>Ҳисоб</h1>
+  <div class="sub" id="lockSub">Кодро ворид кунед</div>
+  <div class="dots" id="dots"></div>
+  <div class="lock-err" id="lockErr"></div>
+  <div class="pad" id="pad"></div>
+  <button class="lock-cancel hidden" id="lockCancel">Бекор кардан</button>
+</section>
+
+<!-- App -->
+<section id="app" class="hidden">
+  <header>
+    <div class="hrow">
+      <div class="t"><span class="mini">Ҳ</span><span id="hTitle">Ҳисоб</span></div>
+      <div class="who" id="who"></div>
+      <button class="hbtn" id="hLock"></button>
+    </div>
+    <div class="daybar" id="daybar">
+      <button id="dPrev" aria-label="Рӯзи пеш">‹</button>
+      <div class="dl"><span id="dLabel"></span><input type="date" id="dInput"></div>
+      <button id="dNext" aria-label="Рӯзи баъд">›</button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <nav id="nav"></nav>
+</section>
+
+<div id="sheetWrap" class="hidden"><div id="sheet"></div></div>
+<div id="toast" class="hidden"></div>
+<div id="viewer" class="hidden"><img id="vImg" alt=""><div class="vb"><span id="vCap"></span><button class="btn sm gold" id="vClose">Пӯшидан</button></div></div>
+<div id="loading" class="hidden"><div class="spin"></div></div>
+<input type="file" id="camInput" accept="image/*" capture="environment" class="hidden">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* =====================================================================
+   ТАНЗИМОТ — инҳоро бо Supabase-и худ мувофиқ кунед (ниг. README.md)
+   ===================================================================== */
+const CFG = {
+  SUPABASE_URL: "https://johplrowmvtriegjnkfp.supabase.co",
+  SUPABASE_KEY: "sb_publishable_hgSMMw87Pd_4BOCwEvWQYg_N23dTxT2",
+  OWNER_EMAIL:  "sohib.hisob@example.com",
+  SELLER_EMAIL: "shogird.hisob@example.com",
+  TZ: "Asia/Dushanbe",
+  CUR: "сом.",
+  EDIT_HOURS: 12,          // шогирд то чанд соат сабташро иваз карда метавонад
+  OWNER_LOCK_MIN: 15,      // кабинети соҳиб баъд аз чанд дақиқа худ қулф мешавад
+  PHOTO_HOUR: 18           // аз соати чанд хотиррасонии сурати витрина
+};
+const DEMO = new URLSearchParams(location.search).has('demo');
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(String(v ?? '').replace(/\s/g,'').replace(',', '.')); return isFinite(n) ? n : 0; };
+const fmt = n => (Math.round(num(n) * 100) / 100).toLocaleString('ru-RU', {maximumFractionDigits: 2}) + ' ' + CFG.CUR;
+const fmtS = n => (n > 0 ? '+' : '') + fmt(n);
+const cls = n => n > 0 ? 'pos' : n < 0 ? 'neg' : '';
+const dayFmt = new Intl.DateTimeFormat('en-CA', {timeZone: CFG.TZ, year:'numeric', month:'2-digit', day:'2-digit'});
+const today = () => dayFmt.format(new Date());
+const nowHour = () => +new Intl.DateTimeFormat('en-GB', {timeZone: CFG.TZ, hour:'2-digit', hour12:false}).format(new Date());
+const MONTHS = ['январ','феврал','март','апрел','май','июн','июл','август','сентябр','октябр','ноябр','декабр'];
+const WD = ['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'];
+function addDays(d, n){ const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0,10); }
+function dayLabel(d){ const t = new Date(d + 'T12:00:00Z'); const s = `${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]}`; if(d === today()) return 'Имрӯз, ' + s; if(d === addDays(today(), -1)) return 'Дирӯз, ' + s; return WD[t.getUTCDay()] + ', ' + s; }
+function monthLabel(m){ const [y, mo] = m.split('-'); return MONTHS[+mo - 1][0].toUpperCase() + MONTHS[+mo - 1].slice(1) + ' ' + y; }
+function timeOf(ts){ if(!ts) return ''; return new Intl.DateTimeFormat('ru-RU', {timeZone: CFG.TZ, hour:'2-digit', minute:'2-digit'}).format(new Date(ts)); }
+function dateTimeOf(ts){ if(!ts) return ''; return new Intl.DateTimeFormat('ru-RU', {timeZone: CFG.TZ, day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}).format(new Date(ts)); }
+function daysBetween(a, b){ return Math.round((new Date(b + 'T12:00:00Z') - new Date(a + 'T12:00:00Z')) / 864e5); }
+function hoursSince(ts){ return ts ? (Date.now() - new Date(ts).getTime()) / 36e5 : 1e9; }
+function toast(msg, ms = 2400){ const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add('hidden'), ms); }
+function loading(on){ $('loading').classList.toggle('hidden', !on); }
+function errMsg(e){ const m = (e && (e.message || e.error_description)) || String(e); if(/fetch|network/i.test(m)) return 'Интернет нест ё суст аст. Боз кӯшиш кунед.'; return m; }
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id' + Date.now() + Math.random().toString(16).slice(2));
+
+/* =====================================================================
+   DATA LAYER (Supabase ё санҷишӣ)
+   ===================================================================== */
+const DB = DEMO ? makeDemoDB() : makeSupabaseDB();
+
+function makeSupabaseDB(){
+  const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, {
+    auth: { persistSession: true, storageKey: 'hisob-auth', autoRefreshToken: true }
+  });
+  async function all(table, order){
+    const out = []; const step = 1000;
+    for(let from = 0; ; from += step){
+      let q = sb.from(table).select('*').range(from, from + step - 1);
+      if(order) q = q.order(order, {ascending: true});
+      const { data, error } = await q;
+      if(error) throw error;
+      out.push(...data);
+      if(data.length < step) break;
+    }
+    return out;
+  }
+  async function me(){
+    const { data: { session } } = await sb.auth.getSession();
+    if(!session) return null;
+    const email = (session.user.email || '').toLowerCase();
+    const { data, error } = await sb.from('shop_staff').select('*').eq('email', email).maybeSingle();
+    if(error) throw error;
+    if(!data) return null;
+    return { email, role: data.role, name: data.name };
+  }
+  return {
+    me,
+    async signIn(code){
+      for(const email of [CFG.OWNER_EMAIL, CFG.SELLER_EMAIL]){
+        const { error } = await sb.auth.signInWithPassword({ email, password: code });
+        if(!error){
+          const m = await me();
+          if(m) return m;
+          await sb.auth.signOut();
+          throw new Error('Ин корманд дар ҷадвали shop_staff нест.');
+        }
+        if(!/invalid/i.test(error.message)) throw error;
+      }
+      throw new Error('Код нодуруст аст');
+    },
+    async signOut(){ await sb.auth.signOut(); },
+    async loadAll(){
+      const [items, cash, days, photos, staff] = await Promise.all([
+        all('shop_items', 'created_at'), all('shop_cash', 'created_at'), all('shop_days', 'day'),
+        all('shop_photos', 'created_at'), all('shop_staff')
+      ]);
+      return { items, cash, days, photos, staff };
+    },
+    async insert(table, rows){ const { data, error } = await sb.from(table).insert(rows).select(); if(error) throw error; return data; },
+    async update(table, id, patch){ const { data, error } = await sb.from(table).update(patch).eq('id', id).select().single(); if(error) throw error; return data; },
+    async saveDay(row){ const { data, error } = await sb.from('shop_days').upsert(row).select().single(); if(error) throw error; return data; },
+    async uploadPhoto(blob, day, note){
+      const path = `${day}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+      const { error } = await sb.storage.from('hisob-photos').upload(path, blob, { contentType: 'image/jpeg' });
+      if(error) throw error;
+      const rows = await this.insert('shop_photos', [{ day, path, note }]);
+      return rows[0];
+    },
+    async photoUrls(paths){
+      if(!paths.length) return {};
+      const { data, error } = await sb.storage.from('hisob-photos').createSignedUrls(paths, 3600);
+      if(error) throw error;
+      const m = {}; data.forEach(d => { if(d.signedUrl) m[d.path] = d.signedUrl; }); return m;
+    },
+    async deletePhoto(p){
+      await sb.storage.from('hisob-photos').remove([p.path]);
+      const { error } = await sb.from('shop_photos').delete().eq('id', p.id); if(error) throw error;
+    },
+    async log(limit = 150){ const { data, error } = await sb.from('shop_log').select('*').order('changed_at', {ascending:false}).limit(limit); if(error) throw error; return data; }
+  };
+}
+
+function makeDemoDB(){
+  const KEY = 'hisob_demo_v1';
+  const load = () => JSON.parse(localStorage.getItem(KEY) || 'null') || { items:[], cash:[], days:[], photos:[], log:[], who:null,
+    staff:[{email:'owner@demo', name:'Соҳиб', role:'owner'}, {email:'seller@demo', name:'Шогирд', role:'seller'}] };
+  let st = load();
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){ toast('Ҷой дар телефон кам аст'); } };
+  const tbl = t => st[t.replace('shop_', '')];
+  const meObj = () => { const s = st.staff.find(x => x.email === st.who); return s ? { email: s.email, role: s.role, name: s.name } : null; };
+  const now = () => new Date().toISOString();
+  return {
+    async me(){ return meObj(); },
+    async signIn(code){
+      await new Promise(r => setTimeout(r, 250));
+      if(code === '999999') st.who = 'owner@demo'; else if(code === '111111') st.who = 'seller@demo'; else throw new Error('Код нодуруст аст');
+      save(); return meObj();
+    },
+    async signOut(){ st.who = null; save(); },
+    async loadAll(){ st = load(); return JSON.parse(JSON.stringify({ items: st.items, cash: st.cash, days: st.days, photos: st.photos, staff: st.staff })); },
+    async insert(table, rows){
+      const out = rows.map(r => ({ id: uid(), ...r, created_by: st.who, created_at: now(), edit_count: 0, deleted: false,
+        ...(table === 'shop_items' ? { sold_at: r.sold ? now() : null, sold_by: r.sold ? st.who : null } : {}) }));
+      tbl(table).push(...out); save(); return JSON.parse(JSON.stringify(out));
+    },
+    async update(table, id, patch){
+      const arr = tbl(table); const i = arr.findIndex(x => x.id === id); const old = arr[i];
+      const n = { ...old, ...patch, updated_at: now(), edit_count: (old.edit_count || 0) + 1 };
+      if(table === 'shop_items'){ if(n.sold && !old.sold){ n.sold_at = now(); n.sold_by = st.who; } if(!n.sold){ n.sold_at = null; n.sold_by = null; } }
+      if(n.deleted && !old.deleted){ n.deleted_at = now(); n.deleted_by = st.who; }
+      if(!n.deleted){ n.deleted_at = null; n.deleted_by = null; }
+      const action = n.deleted && !old.deleted ? 'delete' : old.deleted && !n.deleted ? 'restore' : (table === 'shop_items' && n.sold && !old.sold) ? 'sell' : (table === 'shop_items' && old.sold && !n.sold) ? 'unsell' : 'edit';
+      st.log.unshift({ id: Date.now(), tbl: table.replace('shop_',''), row_id: id, action, changed_by: st.who, changed_at: now(), old_row: old, new_row: n });
+      arr[i] = n; save(); return JSON.parse(JSON.stringify(n));
+    },
+    async saveDay(row){
+      const i = st.days.findIndex(d => d.day === row.day); const n = { ...row, closed_by: st.who, closed_at: now() };
+      if(i >= 0){ st.log.unshift({ id: Date.now(), tbl:'days', row_id: row.day, action:'edit', changed_by: st.who, changed_at: now(), old_row: st.days[i], new_row: n }); st.days[i] = n; } else st.days.push(n);
+      save(); return n;
+    },
+    async uploadPhoto(blob, day, note){
+      const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+      const p = { id: uid(), day, path: url, note, created_by: st.who, created_at: now() };
+      st.photos.push(p); save(); return p;
+    },
+    async photoUrls(paths){ const m = {}; paths.forEach(p => m[p] = p); return m; },
+    async deletePhoto(p){ st.photos = st.photos.filter(x => x.id !== p.id); save(); },
+    async log(){ return st.log.slice(0, 150); }
+  };
+}
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const S = { me: null, items: [], cash: [], days: [], photos: [], staff: [], day: today(), tab: 'today', month: today().slice(0,7), urls: {}, pendingOwner: false, stockQ: '', imeiQ: '' };
+const isOwner = () => S.me && S.me.role === 'owner';
+const staffName = email => { const s = S.staff.find(x => x.email === email); return s ? s.name : (email || '').split('@')[0]; };
+const alive = x => !x.deleted;
+const isQuick = it => !!it.quick; // фурӯши «бе анбор» (аксессуар ва ғ.)
+
+/* ---------- Calculations ---------- */
+const profitOf = it => num(it.sell_price) - num(it.buy_price);
+function debtLeft(it){
+  if(!it.sold || it.payment !== 'debt' || it.deleted) return 0;
+  const back = S.cash.filter(c => alive(c) && c.kind === 'debt_paid' && c.item_id === it.id).reduce((a, c) => a + num(c.amount), 0);
+  return Math.max(0, num(it.sell_price) - num(it.paid) - back);
+}
+function cashUpTo(d){ // пули нақд дар касса дар охири рӯзи d
+  let s = 0;
+  for(const it of S.items){
+    if(!alive(it)) continue;
+    if(it.bought_day <= d && it.buy_payment === 'cash') s -= num(it.buy_price);
+    if(it.sold && it.sold_day <= d){ if(it.payment === 'cash') s += num(it.sell_price); else if(it.payment === 'debt') s += num(it.paid); }
+  }
+  for(const c of S.cash){
+    if(!alive(c) || c.day > d || c.payment !== 'cash') continue;
+    s += (c.kind === 'cash_in' || c.kind === 'debt_paid') ? num(c.amount) : -num(c.amount);
+  }
+  return s;
+}
+function stockAt(d){ return S.items.filter(it => alive(it) && it.bought_day <= d && !(it.sold && it.sold_day <= d)); }
+function dayStats(d){
+  const sales = S.items.filter(it => alive(it) && it.sold && it.sold_day === d);
+  const buys  = S.items.filter(it => alive(it) && it.bought_day === d && !isQuick(it));
+  const cash  = S.cash.filter(c => alive(c) && c.day === d);
+  let profit = 0, loss = 0, revenue = 0, card = 0, debtGiven = 0;
+  for(const it of sales){
+    const p = profitOf(it); if(p >= 0) profit += p; else loss += -p;
+    revenue += num(it.sell_price);
+    if(it.payment === 'card') card += num(it.sell_price);
+    if(it.payment === 'debt') debtGiven += num(it.sell_price) - num(it.paid);
+  }
+  const sum = k => cash.filter(c => c.kind === k).reduce((a, c) => a + num(c.amount), 0);
+  const expense = sum('expense');
+  const st = stockAt(d);
+  const closed = S.days.find(x => x.day === d);
+  const cashEnd = cashUpTo(d);
+  return {
+    sales, buys, cash, profit, loss, revenue, card, debtGiven, expense,
+    net: profit - loss - expense,
+    buyTotal: buys.reduce((a, it) => a + num(it.buy_price), 0),
+    toOwner: sum('to_owner'), cashIn: sum('cash_in'), debtBack: sum('debt_paid'),
+    stockValue: st.reduce((a, it) => a + num(it.buy_price), 0), stockCount: st.length,
+    cashEnd, closed, diff: closed ? num(closed.cash_counted) - cashEnd : null,
+    photos: S.photos.filter(p => p.day === d)
+  };
+}
+
+/* ---------- Permissions (сервер ҳам ҳамин қоидаро санҷида мебарад) ---------- */
+const recent = ts => hoursSince(ts) < CFG.EDIT_HOURS;
+const canEditBuy  = it => isOwner() || (!it.deleted && recent(it.created_at));
+const canEditSale = it => isOwner() || (!it.deleted && recent(it.sold_at));
+const canEditCash = c  => isOwner() || (!c.deleted && recent(c.created_at));
+const canEditDay  = d  => isOwner() || !d || recent(d.closed_at);
+
+/* =====================================================================
+   LOCK SCREEN
+   ===================================================================== */
+let code = '';
+function showLock(forOwner){
+  S.pendingOwner = !!forOwner;
+  code = ''; drawDots(); $('lockErr').textContent = '';
+  $('lockSub').textContent = forOwner ? '🔒 Кабинети махфӣ — коди соҳиб' : 'Кодро ворид кунед';
+  $('lockCancel').classList.toggle('hidden', !forOwner);
+  $('lock').classList.remove('hidden'); $('app').classList.add('hidden');
+}
+function drawDots(){ const n = Math.max(6, code.length); $('dots').innerHTML = Array.from({length: n}, (_, i) => `<span class="${i < code.length ? 'on' : ''}"></span>`).join(''); }
+function buildPad(){
+  const keys = ['1','2','3','4','5','6','7','8','9','⌫','0','OK'];
+  $('pad').innerHTML = keys.map(k => `<button data-k="${k}" class="${k === 'OK' ? 'ok' : ''}">${k === 'OK' ? 'Даромад' : k}</button>`).join('');
+  $('pad').onclick = e => { const b = e.target.closest('button'); if(b) key(b.dataset.k); };
+  document.addEventListener('keydown', e => {
+    if($('lock').classList.contains('hidden')) return;
+    if(/^\d$/.test(e.key)) key(e.key); else if(e.key === 'Backspace') key('⌫'); else if(e.key === 'Enter') key('OK');
+  });
+}
+async function key(k){
+  $('lockErr').textContent = '';
+  if(k === '⌫'){ code = code.slice(0, -1); drawDots(); return; }
+  if(k !== 'OK'){ if(code.length < 12){ code += k; drawDots(); } return; }
+  if(code.length < 6){ $('lockErr').textContent = 'Код бояд на кам аз 6 рақам бошад'; return; }
+  loading(true);
+  try{
+    const prev = S.me;
+    const m = await DB.signIn(code);
+    if(S.pendingOwner && m.role !== 'owner'){
+      $('lockErr').textContent = 'Ин коди соҳиб нест';
+      S.me = m; code = ''; drawDots(); return;
+    }
+    S.me = m; code = '';
+    if(m.role === 'owner' && (S.pendingOwner || !prev)) S.tab = S.pendingOwner ? 'cabinet' : S.tab;
+    await enterApp();
+  }catch(e){ $('lockErr').textContent = errMsg(e); code = ''; drawDots(); }
+  finally{ loading(false); }
+}
+$('lockCancel').onclick = async () => {
+  // соҳиб кабинетро накушод — ба ҳисоби шогирд бармегардем (агар сессия бошад)
+  const m = await DB.me().catch(() => null);
+  if(m){ S.me = m; enterApp(); } else showLock(false);
+};
+
+/* =====================================================================
+   APP SHELL
+   ===================================================================== */
+async function enterApp(){
+  $('lock').classList.add('hidden'); $('app').classList.remove('hidden');
+  if(!isOwner() && S.tab === 'cabinet') S.tab = 'today';
+  drawHeader(); drawNav(); renderMain(); // фавран
+  await refresh();
+  armOwnerLock();
+}
+async function refresh(silent){
+  try{
+    const d = await DB.loadAll();
+    Object.assign(S, d);
+    renderMain(); drawNav();
+  }catch(e){ if(!silent) toast(errMsg(e), 4000); }
+}
+function drawHeader(){
+  $('who').innerHTML = `${esc(S.me.name)}<br>${isOwner() ? 'соҳиб' : 'фурӯшанда'}`;
+  $('hLock').textContent = isOwner() ? '🔒 Қулф' : '🔒 Кабинет';
+}
+$('hLock').onclick = async () => {
+  if(isOwner()){ await DB.signOut(); S.me = null; S.tab = 'today'; showLock(false); toast('Кабинет қулф шуд'); }
+  else showLock(true);
+};
+const TABS = [
+  ['today', '📋', 'Рӯз'], ['stock', '📦', 'Анбор'], ['debts', '🤝', 'Насия'], ['photos', '📷', 'Витрина'], ['cabinet', '🔐', 'Кабинет']
+];
+function drawNav(){
+  const needPhoto = nowHour() >= CFG.PHOTO_HOUR && !S.photos.some(p => p.day === today());
+  $('nav').innerHTML = TABS.filter(t => t[0] !== 'cabinet' || isOwner()).map(([k, i, l]) =>
+    `<button data-t="${k}" class="${S.tab === k ? 'on' : ''}"><span class="i">${i}</span>${l}${k === 'photos' && needPhoto ? '<span class="dot"></span>' : ''}</button>`).join('');
+}
+$('nav').onclick = e => { const b = e.target.closest('button'); if(!b) return; S.tab = b.dataset.t; drawNav(); renderMain(); window.scrollTo(0, 0); };
+function setDay(d){ if(d > today()) d = today(); S.day = d; renderMain(); }
+$('dPrev').onclick = () => setDay(addDays(S.day, -1));
+$('dNext').onclick = () => setDay(addDays(S.day, 1));
+$('dInput').onchange = e => { if(e.target.value) setDay(e.target.value); };
+
+function renderMain(){
+  if(!S.me) return;
+  $('daybar').classList.toggle('hidden', S.tab !== 'today');
+  $('dLabel').textContent = dayLabel(S.day); $('dInput').value = S.day; $('dInput').max = today();
+  $('dNext').disabled = S.day >= today(); $('dNext').style.opacity = S.day >= today() ? .3 : 1;
+  const m = $('main');
+  if(S.tab === 'today') m.innerHTML = viewToday();
+  else if(S.tab === 'stock') m.innerHTML = viewStock();
+  else if(S.tab === 'debts') m.innerHTML = viewDebts();
+  else if(S.tab === 'photos'){ m.innerHTML = viewPhotos(); loadPhotoUrls(); }
+  else if(S.tab === 'cabinet'){ m.innerHTML = isOwner() ? viewCabinet() : ''; if(isOwner()) loadPhotoUrls(); }
+}
+
+/* =====================================================================
+   VIEW: ИМРӮЗ / РӮЗ
+   ===================================================================== */
+function viewToday(){
+  const d = S.day, s = dayStats(d);
+  const ops = [];
+  for(const it of S.items){
+    if(!isOwner() && it.deleted) continue;
+    if(it.bought_day === d && !isQuick(it))
+      ops.push({ t: it.created_at, kind: 'buy', it });
+    if(it.sold && it.sold_day === d) ops.push({ t: it.sold_at || it.created_at, kind: 'sale', it });
+  }
+  for(const c of S.cash){ if(c.day === d && (isOwner() || !c.deleted)) ops.push({ t: c.created_at, kind: c.kind, c }); }
+  ops.sort((a, b) => String(b.t).localeCompare(String(a.t)));
+
+  let h = '';
+  if(d === today() && nowHour() >= CFG.PHOTO_HOUR && !s.photos.length)
+    h += `<div class="banner"><span style="font-size:22px">📷</span><div style="flex:1">Сурати витринаи имрӯз гирифта нашудааст.</div><button class="btn sm gold" data-a="photo">Сурат</button></div>`;
+
+  h += `<div class="stats">
+    <div class="stat big"><div class="l">Фоидаи соф (фоида − зарар − хароҷот)</div><div class="v">${fmtS(s.net)}</div><div class="s">${s.sales.length} фурӯш · гардиш ${fmt(s.revenue)}</div></div>
+    <div class="stat"><div class="l">Фоида</div><div class="v pos">${fmt(s.profit)}</div></div>
+    <div class="stat"><div class="l">Зарар</div><div class="v ${s.loss ? 'neg' : ''}">${fmt(s.loss)}</div><div class="s">фурӯш арзонтар аз харид</div></div>
+    <div class="stat"><div class="l">Хароҷот</div><div class="v ${s.expense ? 'neg' : ''}">${fmt(s.expense)}</div></div>
+    <div class="stat"><div class="l">Харид (бор омад)</div><div class="v">${fmt(s.buyTotal)}</div><div class="s">${s.buys.length} дона</div></div>
+    <div class="stat"><div class="l">Суми бор (анбор)</div><div class="v">${fmt(s.stockValue)}</div><div class="s">${s.stockCount} дона дар охири рӯз</div></div>
+    <div class="stat"><div class="l">Суми касса (нақд)</div><div class="v">${fmt(s.cashEnd)}</div><div class="s">${s.card ? 'бо карт: ' + fmt(s.card) : 'бояд дар касса бошад'}</div></div>
+  </div>`;
+
+  h += `<div class="actions">
+    <button class="act main" data-a="sale"><span class="i">💰</span>Фурӯш</button>
+    <button class="act" data-a="buy"><span class="i">📥</span>Харид</button>
+    <button class="act" data-a="expense"><span class="i">💸</span>Хароҷот</button>
+    <button class="act" data-a="to_owner"><span class="i">📤</span>Ба соҳиб</button>
+    <button class="act" data-a="cash_in"><span class="i">➕</span>Пул ворид</button>
+    <button class="act" data-a="photo"><span class="i">📷</span>Витрина</button>
+  </div>`;
+
+  h += `<div class="card"><h3>Амалиёти рӯз <span class="muted small">${ops.length}</span></h3>`;
+  h += ops.length ? ops.map(opRow).join('') : `<div class="empty">Ҳанӯз чизе сабт нашудааст</div>`;
+  h += `</div>`;
+
+  // Debts and extra
+  if(s.debtGiven || s.debtBack || s.toOwner || s.cashIn){
+    h += `<div class="card"><h3>Дигар</h3>
+      ${s.debtGiven ? `<div class="kv"><span>Ба насия дода шуд</span><b class="neg">${fmt(s.debtGiven)}</b></div>` : ''}
+      ${s.debtBack ? `<div class="kv"><span>Қарз баргашт</span><b class="pos">${fmt(s.debtBack)}</b></div>` : ''}
+      ${s.toOwner ? `<div class="kv"><span>Ба соҳиб фиристода шуд</span><b>${fmt(s.toOwner)}</b></div>` : ''}
+      ${s.cashIn ? `<div class="kv"><span>Пули ворид</span><b>${fmt(s.cashIn)}</b></div>` : ''}
+    </div>`;
+  }
+
+  // Close day
+  const c = s.closed;
+  h += `<div class="card"><h3>🧮 Пӯшидани рӯз ${c ? '<span class="tag">пӯшида</span>' : ''}</h3>
+    <div class="kv"><span>Бояд дар касса бошад</span><b>${fmt(s.cashEnd)}</b></div>`;
+  if(c){
+    h += `<div class="kv"><span>Шумурда шуд</span><b>${fmt(c.cash_counted)}</b></div>
+      <div class="kv"><span>Фарқ</span><b class="${cls(s.diff)}">${Math.abs(s.diff) < 0.01 ? '✓ дуруст' : (s.diff < 0 ? 'камбуд ' : 'зиёдатӣ ') + fmt(Math.abs(s.diff))}</b></div>
+      ${c.note ? `<div class="kv"><span>Эзоҳ</span><span>${esc(c.note)}</span></div>` : ''}
+      <div class="small muted" style="margin:6px 0 10px">${esc(staffName(c.closed_by))} · ${dateTimeOf(c.closed_at)}</div>`;
+  }
+  if(canEditDay(c)) h += `<button class="btn ${c ? 'line' : 'gold'}" data-a="close">${c ? 'Тағйир додан' : 'Пулро шумурдам — рӯзро пӯшам'}</button>`;
+  h += `</div>`;
+  return h;
+}
+const KIND = {
+  buy: ['📥', 'Харид'], sale: ['💰', 'Фурӯш'], expense: ['💸', 'Хароҷот'], to_owner: ['📤', 'Ба соҳиб'], cash_in: ['➕', 'Пули ворид'], debt_paid: ['🤝', 'Қарз баргашт']
+};
+const PAY = { cash: 'нақд', card: 'карт', debt: 'насия', none: '' };
+function opRow(o){
+  const del = (o.it || o.c).deleted;
+  const edited = (o.it || o.c).edit_count > 0;
+  const flags = (del ? '<span class="tag r">нест шуд</span>' : '') + (isOwner() && edited && !del ? '<span class="tag">тағйир</span>' : '');
+  if(o.kind === 'sale'){
+    const it = o.it, p = profitOf(it);
+    return `<button class="op ${del ? 'del' : ''}" data-open="item:${it.id}:sale"><span class="ic">💰</span><span class="b">
+      <div class="n">${esc(it.model)}${flags}</div>
+      <div class="d">${timeOf(o.t)} · ${PAY[it.payment] || ''}${it.customer ? ' · ' + esc(it.customer) : ''}${it.imei ? ' · ' + esc(it.imei) : ''}</div></span>
+      <span class="a">${fmt(it.sell_price)}<div class="p ${cls(p)}">${fmtS(p)}</div></span></button>`;
+  }
+  if(o.kind === 'buy'){
+    const it = o.it;
+    return `<button class="op ${del ? 'del' : ''}" data-open="item:${it.id}:buy"><span class="ic">📥</span><span class="b">
+      <div class="n">${esc(it.model)}${flags}</div>
+      <div class="d">${timeOf(o.t)} · харид${it.supplier ? ' аз ' + esc(it.supplier) : ''} · ${PAY[it.buy_payment]}</div></span>
+      <span class="a">${fmt(it.buy_price)}</span></button>`;
+  }
+  const c = o.c, [ic, lb] = KIND[c.kind];
+  const sign = (c.kind === 'cash_in' || c.kind === 'debt_paid') ? 'pos' : 'neg';
+  let title = lb + (c.note ? ': ' + esc(c.note) : '');
+  if(c.kind === 'debt_paid'){ const it = S.items.find(x => x.id === c.item_id); if(it) title = 'Қарз: ' + esc(it.customer || '') + ' — ' + esc(it.model); }
+  return `<button class="op ${del ? 'del' : ''}" data-open="cash:${c.id}"><span class="ic">${ic}</span><span class="b">
+    <div class="n">${title}${flags}</div><div class="d">${timeOf(c.created_at)} · ${PAY[c.payment]} · ${esc(staffName(c.created_by))}</div></span>
+    <span class="a ${sign}">${sign === 'pos' ? '+' : '−'}${fmt(c.amount)}</span></button>`;
+}
+
+/* =====================================================================
+   VIEW: АНБОР
+   ===================================================================== */
+function viewStock(){
+  const t = today();
+  const st = S.items.filter(it => alive(it) && !it.sold);
+  const q = S.stockQ.trim().toLowerCase();
+  const list = st.filter(it => !q || (it.model + ' ' + (it.imei || '') + ' ' + (it.note || '')).toLowerCase().includes(q))
+    .sort((a, b) => a.bought_day.localeCompare(b.bought_day));
+  const total = st.reduce((a, it) => a + num(it.buy_price), 0);
+  const old = st.filter(it => daysBetween(it.bought_day, t) >= 30).length;
+  // гурӯҳ аз рӯи модел
+  const groups = {};
+  st.forEach(it => { const k = it.model.trim(); groups[k] = groups[k] || { n: 0, v: 0 }; groups[k].n++; groups[k].v += num(it.buy_price); });
+  let h = `<div class="stats">
+    <div class="stat big"><div class="l">Суми бор</div><div class="v">${fmt(total)}</div><div class="s">${st.length} дона дар анбор</div></div>
+    <div class="stat"><div class="l">Моделҳо</div><div class="v">${Object.keys(groups).length}</div></div>
+    <div class="stat"><div class="l">Зиёда аз 30 рӯз</div><div class="v ${old ? 'neg' : ''}">${old}</div><div class="s">мол хобидааст</div></div>
+  </div>
+  <button class="btn gold" data-a="buy" style="margin-bottom:12px">📥 Харид — мол илова кардан</button>
+  <input class="search" id="stockQ" placeholder="🔍 Ҷустуҷӯ: модел ё IMEI" value="${esc(S.stockQ)}">
+  <div class="card">`;
+  h += list.length ? list.map(it => {
+    const age = daysBetween(it.bought_day, t);
+    return `<button class="op" data-open="item:${it.id}:stock"><span class="ic">📱</span><span class="b">
+      <div class="n">${esc(it.model)}${age >= 30 ? `<span class="tag r">${age} рӯз</span>` : ''}</div>
+      <div class="d">${it.imei ? 'IMEI ' + esc(it.imei) + ' · ' : ''}${dayLabel(it.bought_day)}${age ? ' (' + age + ' рӯз)' : ''}</div></span>
+      <span class="a">${fmt(it.buy_price)}<div class="p muted">фурӯш ›</div></span></button>`;
+  }).join('') : `<div class="empty">${q ? 'Ёфт нашуд' : 'Анбор холӣ аст'}</div>`;
+  h += `</div>`;
+  return h;
+}
+
+/* =====================================================================
+   VIEW: НАСИЯ
+   ===================================================================== */
+function viewDebts(){
+  const list = S.items.filter(it => debtLeft(it) > 0.009).sort((a, b) => a.sold_day.localeCompare(b.sold_day));
+  const total = list.reduce((a, it) => a + debtLeft(it), 0);
+  let h = `<div class="stats"><div class="stat big"><div class="l">Ҳамагӣ қарздорон ба мо</div><div class="v">${fmt(total)}</div><div class="s">${list.length} нафар/фурӯш</div></div></div><div class="card">`;
+  h += list.length ? list.map(it => {
+    const left = debtLeft(it), age = daysBetween(it.sold_day, today());
+    const tel = (it.customer_phone || '').replace(/[^\d+]/g, '');
+    return `<div class="op" style="flex-wrap:wrap"><span class="ic">🤝</span><span class="b">
+      <div class="n">${esc(it.customer || 'Бе ном')}${age > 30 ? `<span class="tag r">${age} рӯз</span>` : ''}</div>
+      <div class="d">${esc(it.model)} · ${dayLabel(it.sold_day)} · аз ${fmt(it.sell_price)}</div></span>
+      <span class="a neg">${fmt(left)}</span>
+      <div style="display:flex;gap:6px;width:100%;margin-top:8px">
+        ${tel ? `<a class="btn sm line" href="tel:${esc(tel)}">📞 Занг</a><a class="btn sm line" href="https://wa.me/${esc(tel.replace('+',''))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+        <button class="btn sm gold" style="margin-left:auto" data-debt="${it.id}">Пул гирифт</button>
+      </div></div>`;
+  }).join('') : `<div class="empty">Қарздор нест 👍</div>`;
+  h += `</div>`;
+  return h;
+}
+
+/* =====================================================================
+   VIEW: ВИТРИНА (суратҳо)
+   ===================================================================== */
+function viewPhotos(){
+  const t = today();
+  const todays = S.photos.filter(p => p.day === t);
+  let h = `<div class="card" style="text-align:center">
+    <div style="font-size:40px">📷</div>
+    <h3 style="justify-content:center">Сурати витрина</h3>
+    <p class="muted small" style="margin-bottom:12px">Ҳар бегоҳ витринаро сурат гиред — соҳиб онро мебинад.</p>
+    ${todays.length ? `<div class="banner" style="justify-content:center">✅ Имрӯз ${todays.length} сурат гирифта шуд</div>` : ''}
+    <button class="btn gold" data-a="photo">📸 Сурат гирифтан</button>
+  </div>`;
+  h += photoGallery(S.photos.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 60));
+  return h;
+}
+function photoGallery(ps){
+  if(!ps.length) return `<div class="card"><div class="empty">Ҳанӯз сурат нест</div></div>`;
+  const byDay = {};
+  ps.forEach(p => (byDay[p.day] = byDay[p.day] || []).push(p));
+  return Object.keys(byDay).sort().reverse().map(d => `<div class="card"><h3>${dayLabel(d)} <span class="muted small">${byDay[d].length}</span></h3><div class="gal">
+    ${byDay[d].map(p => `<button data-photo="${p.id}">${S.urls[p.path] ? `<img loading="lazy" src="${esc(S.urls[p.path])}" alt="">` : ''}<span class="cap">${timeOf(p.created_at)}${p.note ? ' · ' + esc(p.note) : ''}</span></button>`).join('')}
+  </div></div>`).join('');
+}
+async function loadPhotoUrls(){
+  const need = S.photos.map(p => p.path).filter(p => !S.urls[p]);
+  if(!need.length) return;
+  try{ Object.assign(S.urls, await DB.photoUrls(need.slice(0, 200))); if(S.tab === 'photos' || S.tab === 'cabinet') { const y = scrollY; renderMain(); scrollTo(0, y); } }catch(e){}
+}
+async function compressImage(file, max = 1600, q = 0.8){
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+  let { width: w, height: h } = img; const k = Math.min(1, max / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0, w, h);
+  URL.revokeObjectURL(img.src);
+  return await new Promise(r => cv.toBlob(r, 'image/jpeg', q));
+}
+$('camInput').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  loading(true);
+  try{
+    const blob = await compressImage(f, DEMO ? 900 : 1600, DEMO ? 0.6 : 0.8);
+    const p = await DB.uploadPhoto(blob, today(), 'витрина');
+    S.photos.push(p); toast('✅ Сурат фиристода шуд'); drawNav(); renderMain();
+  }catch(err){ toast(errMsg(err), 4000); }
+  finally{ loading(false); }
+};
+
+/* =====================================================================
+   VIEW: КАБИНЕТ (танҳо соҳиб)
+   ===================================================================== */
+function monthDays(m){ const [y, mo] = m.split('-').map(Number); const n = new Date(Date.UTC(y, mo, 0)).getUTCDate(); return Array.from({length: n}, (_, i) => `${m}-${String(i + 1).padStart(2, '0')}`); }
+function addMonths(m, k){ const [y, mo] = m.split('-').map(Number); const t = new Date(Date.UTC(y, mo - 1 + k, 1)); return t.toISOString().slice(0, 7); }
+function firstDay(){ // рӯзи аввали кори барнома
+  const ds = [...S.items.map(i => i.bought_day), ...S.cash.map(c => c.day), ...S.days.map(d => d.day)].filter(Boolean).sort();
+  return ds[0] || today();
+}
+function monthStats(m){
+  const t = today();
+  const days = monthDays(m).filter(d => d <= t);
+  const rows = days.map(d => ({ d, ...dayStats(d) }));
+  const tot = k => rows.reduce((a, r) => a + r[k], 0);
+  const last = days.length ? days[days.length - 1] : `${m}-01`;
+  const end = dayStats(last);
+  const sales = rows.flatMap(r => r.sales);
+  return { rows, profit: tot('profit'), loss: tot('loss'), expense: tot('expense'), net: tot('net'), revenue: tot('revenue'),
+    buyTotal: tot('buyTotal'), toOwner: tot('toOwner'), debtGiven: tot('debtGiven'), debtBack: tot('debtBack'),
+    salesN: sales.length, sales, stockValue: end.stockValue, stockCount: end.stockCount, cashEnd: end.cashEnd,
+    shortage: rows.filter(r => r.diff !== null && r.diff < -0.009).reduce((a, r) => a + r.diff, 0),
+    notClosed: rows.filter(r => !r.closed && r.d < t && r.d >= firstDay()).length, noPhoto: rows.filter(r => !r.photos.length && r.d < t && r.d >= firstDay()).length };
+}
+function viewCabinet(){
+  const m = S.month, ms = monthStats(m), prev = monthStats(addMonths(m, -1));
+  const cmp = (a, b) => b ? `<span class="${cls(a - b)}">${a >= b ? '▲' : '▼'} ${Math.abs(Math.round((a - b) / Math.abs(b) * 100))}%</span> аз моҳи гузашта` : '';
+  let h = `<div class="card" style="display:flex;align-items:center;gap:8px;padding:10px">
+    <button class="btn sm line" data-m="-1">‹</button><div style="flex:1;text-align:center;font-weight:700;font-size:17px">${monthLabel(m)}</div>
+    <button class="btn sm line" data-m="1" ${m >= today().slice(0,7) ? 'disabled' : ''}>›</button></div>`;
+  if(ms.shortage < 0 || ms.notClosed || ms.noPhoto)
+    h += `<div class="banner r"><span style="font-size:20px">⚠️</span><div>${ms.shortage < 0 ? `Камбуди касса: <b>${fmt(-ms.shortage)}</b><br>` : ''}${ms.notClosed ? `${ms.notClosed} рӯз пӯшида нашуд<br>` : ''}${ms.noPhoto ? `${ms.noPhoto} рӯз бе сурати витрина` : ''}</div></div>`;
+  h += `<div class="stats">
+    <div class="stat big"><div class="l">Фоидаи соф дар моҳ</div><div class="v">${fmtS(ms.net)}</div><div class="s">${cmp(ms.net, prev.net)}</div></div>
+    <div class="stat"><div class="l">Фоида</div><div class="v pos">${fmt(ms.profit)}</div></div>
+    <div class="stat"><div class="l">Зарар</div><div class="v ${ms.loss ? 'neg' : ''}">${fmt(ms.loss)}</div></div>
+    <div class="stat"><div class="l">Хароҷот</div><div class="v ${ms.expense ? 'neg' : ''}">${fmt(ms.expense)}</div></div>
+    <div class="stat"><div class="l">Фурӯш (гардиш)</div><div class="v">${fmt(ms.revenue)}</div><div class="s">${ms.salesN} дона · миёна фоида ${fmt(ms.salesN ? (ms.profit - ms.loss) / ms.salesN : 0)}</div></div>
+    <div class="stat"><div class="l">Харид</div><div class="v">${fmt(ms.buyTotal)}</div></div>
+    <div class="stat"><div class="l">Ба соҳиб фиристода</div><div class="v">${fmt(ms.toOwner)}</div></div>
+    <div class="stat"><div class="l">Суми бор (охири моҳ)</div><div class="v">${fmt(ms.stockValue)}</div><div class="s">${ms.stockCount} дона</div></div>
+    <div class="stat"><div class="l">Суми касса (охири моҳ)</div><div class="v">${fmt(ms.cashEnd)}</div></div>
+  </div>`;
+
+  // Ҷадвали рӯзҳо
+  h += `<div class="card"><h3>Рӯз ба рӯз <button class="btn sm line" data-a="csv">⬇ Excel</button></h3><div class="tbl"><table>
+    <thead><tr><th>Рӯз</th><th>Фурӯш</th><th>Фоида</th><th>Зарар</th><th>Харҷ</th><th>Соф</th><th>Касса</th><th>📷</th></tr></thead><tbody>`;
+  h += ms.rows.slice().reverse().map(r => `<tr class="click" data-day="${r.d}">
+    <td>${+r.d.slice(8)}</td><td>${r.sales.length || ''}</td><td class="pos">${r.profit ? Math.round(r.profit) : ''}</td>
+    <td class="neg">${r.loss ? Math.round(r.loss) : ''}</td><td class="neg">${r.expense ? Math.round(r.expense) : ''}</td>
+    <td class="${cls(r.net)}"><b>${r.net ? Math.round(r.net) : '0'}</b></td>
+    <td>${r.closed ? (Math.abs(r.diff) < 0.01 ? '✓' : `<span class="${cls(r.diff)}">${r.diff > 0 ? '+' : ''}${Math.round(r.diff)}</span>`) : '<span class="muted">—</span>'}</td>
+    <td>${r.photos.length ? '✓' : '<span class="muted">—</span>'}</td></tr>`).join('');
+  h += `</tbody><tfoot><tr><td>Ҳамагӣ</td><td>${ms.salesN}</td><td class="pos">${Math.round(ms.profit)}</td><td class="neg">${Math.round(ms.loss)}</td><td class="neg">${Math.round(ms.expense)}</td><td class="${cls(ms.net)}">${Math.round(ms.net)}</td><td></td><td></td></tr></tfoot></table></div>
+    <div class="small muted" style="margin-top:6px">Рӯзро пахш кунед — ҳамаи амалиёти он рӯз кушода мешавад.</div></div>`;
+
+  // Моделҳои беҳтарин
+  const byModel = {};
+  ms.sales.forEach(it => { const k = it.model.trim(); byModel[k] = byModel[k] || { n: 0, p: 0 }; byModel[k].n++; byModel[k].p += profitOf(it); });
+  const top = Object.entries(byModel).sort((a, b) => b[1].p - a[1].p).slice(0, 8);
+  if(top.length){
+    const mx = Math.max(...top.map(t => Math.abs(t[1].p)), 1);
+    h += `<div class="card"><h3>🏆 Моделҳои сердаромад</h3>${top.map(([k, v]) => `<div style="margin-bottom:9px"><div class="kv" style="border:0;padding:0"><span>${esc(k)} <span class="muted small">× ${v.n}</span></span><b class="${cls(v.p)}">${fmtS(v.p)}</b></div><div class="bar"><i style="width:${Math.max(3, Math.abs(v.p) / mx * 100)}%;${v.p < 0 ? 'background:var(--red)' : ''}"></i></div></div>`).join('')}</div>`;
+  }
+
+  // Хароҷот аз рӯи намуд
+  const ex = {};
+  ms.rows.forEach(r => r.cash.filter(c => c.kind === 'expense').forEach(c => { const k = (c.note || 'Дигар').trim(); ex[k] = (ex[k] || 0) + num(c.amount); }));
+  const exl = Object.entries(ex).sort((a, b) => b[1] - a[1]);
+  if(exl.length) h += `<div class="card"><h3>💸 Хароҷот</h3>${exl.map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><b class="neg">${fmt(v)}</b></div>`).join('')}</div>`;
+
+  // IMEI
+  h += `<div class="card"><h3>🔎 Ҷустуҷӯи IMEI / модел / харидор</h3><input class="search" id="imeiQ" placeholder="IMEI, модел ё номи харидор" value="${esc(S.imeiQ)}" style="margin:0"><div id="imeiRes">${imeiResults()}</div></div>`;
+
+  // Суратҳо ва таърих
+  h += `<div class="card"><h3>📷 Витрина — 7 рӯзи охир</h3></div>`;
+  const wk = addDays(today(), -6);
+  h += photoGallery(S.photos.filter(p => p.day >= wk).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))));
+  h += `<div class="card"><h3>🕵️ Таърихи тағйиротҳо</h3><p class="small muted" style="margin-bottom:10px">Ҳар тағйир, нест кардан ва бекор кардани фурӯш дар ин ҷо навишта мешавад.</p><button class="btn line" data-a="log">Нишон додан</button><div id="logBox"></div></div>`;
+  h += `<div class="card"><h3>👥 Кормандон</h3>${S.staff.map(s => `<div class="kv"><span>${esc(s.name)}</span><span class="muted small">${s.role === 'owner' ? 'соҳиб' : 'фурӯшанда'}</span></div>`).join('')}</div>`;
+  return h;
+}
+function imeiResults(){
+  const q = S.imeiQ.trim().toLowerCase(); if(q.length < 3) return '';
+  const r = S.items.filter(it => (it.model + ' ' + (it.imei || '') + ' ' + (it.customer || '') + ' ' + (it.customer_phone || '')).toLowerCase().includes(q)).slice(0, 30);
+  if(!r.length) return `<div class="empty">Ёфт нашуд</div>`;
+  return r.map(it => `<button class="op ${it.deleted ? 'del' : ''}" data-open="item:${it.id}:${it.sold ? 'sale' : 'stock'}"><span class="ic">📱</span><span class="b">
+    <div class="n">${esc(it.model)}</div><div class="d">${it.imei ? esc(it.imei) + ' · ' : ''}харид ${dayLabel(it.bought_day)}${it.sold ? ' · фурӯш ' + dayLabel(it.sold_day) + (it.customer ? ' · ' + esc(it.customer) : '') : ' · дар анбор'}</div></span>
+    <span class="a">${it.sold ? fmt(it.sell_price) : fmt(it.buy_price)}</span></button>`).join('');
+}
+const ACT = { edit: 'иваз кард', delete: 'нест кард', restore: 'баргардонд', sell: 'фурӯхт', unsell: 'фурӯшро бекор кард', purge: 'пурра нест кард' };
+const FIELD = { model:'Модел', imei:'IMEI', buy_price:'Нархи харид', bought_day:'Рӯзи харид', supplier:'Аз кӣ', buy_payment:'Пардохти харид', sell_price:'Нархи фурӯш', sold_day:'Рӯзи фурӯш', payment:'Пардохт', paid:'Пардохт шуд', customer:'Харидор', customer_phone:'Телефон', amount:'Маблағ', note:'Эзоҳ', sale_note:'Эзоҳ', day:'Рӯз', kind:'Намуд', cash_counted:'Шумурда шуд' };
+async function showLog(){
+  const box = $('logBox'); box.innerHTML = '<div class="empty">...</div>';
+  try{
+    const rows = await DB.log();
+    if(!rows.length){ box.innerHTML = '<div class="empty">Ҳеҷ тағйир нест</div>'; return; }
+    box.innerHTML = rows.map(r => {
+      const o = r.old_row || {}, n = r.new_row || {};
+      const diffs = r.action === 'edit' ? Object.keys(FIELD).filter(k => k in o && String(o[k] ?? '') !== String(n[k] ?? '')).map(k => `${FIELD[k]}: <s>${esc(o[k] ?? '—')}</s> → <b>${esc(n[k] ?? '—')}</b>`) : [];
+      const what = o.model || (o.kind ? (KIND[o.kind] || [,''])[1] + ' ' + fmt(o.amount) : '') || (r.tbl === 'days' ? 'Касса ' + o.day : '');
+      return `<div class="op" style="display:block"><div class="n">${esc(staffName(r.changed_by))} ${ACT[r.action] || r.action}: ${esc(what)}</div>
+        <div class="d">${dateTimeOf(r.changed_at)}</div>${diffs.length ? `<div class="small" style="margin-top:4px">${diffs.join('<br>')}</div>` : ''}</div>`;
+    }).join('');
+  }catch(e){ box.innerHTML = `<div class="err">${esc(errMsg(e))}</div>`; }
+}
+function exportCSV(){
+  const m = S.month, ms = monthStats(m);
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const lines = [['Рӯз','Фурӯш (дона)','Гардиш','Фоида','Зарар','Хароҷот','Фоидаи соф','Харид','Ба соҳиб','Касса (бояд)','Касса (шумурда)','Фарқ'].map(q).join(';')];
+  ms.rows.forEach(r => lines.push([r.d, r.sales.length, r.revenue, r.profit, r.loss, r.expense, r.net, r.buyTotal, r.toOwner, Math.round(r.cashEnd), r.closed ? r.closed.cash_counted : '', r.diff ?? ''].map(q).join(';')));
+  lines.push(''); lines.push(['Фурӯшҳо'].map(q).join(';'));
+  lines.push(['Рӯз','Модел','IMEI','Нархи харид','Нархи фурӯш','Фоида','Пардохт','Харидор','Телефон'].map(q).join(';'));
+  ms.sales.forEach(it => lines.push([it.sold_day, it.model, it.imei, it.buy_price, it.sell_price, profitOf(it), PAY[it.payment], it.customer, it.customer_phone].map(q).join(';')));
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `hisob-${m}.csv`; a.click();
+}
+
+/* =====================================================================
+   SHEETS (формаҳо)
+   ===================================================================== */
+function openSheet(title, body){
+  $('sheet').oninput = null; $('sheet').onchange = null;
+  $('sheet').innerHTML = `<div class="grab"></div><h2>${title}<button class="x" data-close>×</button></h2>${body}`;
+  $('sheetWrap').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+}
+function closeSheet(){ $('sheetWrap').classList.add('hidden'); document.body.style.overflow = ''; }
+$('sheetWrap').addEventListener('click', e => { if(e.target.id === 'sheetWrap' || e.target.closest('[data-close]')) closeSheet(); });
+const field = (id, label, attrs = '', val = '') => `<div class="f"><label for="${id}">${label}</label><input id="${id}" value="${esc(val)}" ${attrs}></div>`;
+const money = (id, label, val = '') => field(id, label, 'inputmode="decimal" autocomplete="off" placeholder="0"', val === '' || val == null ? '' : val);
+const seg = (name, opts, val) => `<div class="seg" data-seg="${name}">${opts.map(([k, l]) => `<button type="button" data-v="${k}" class="${k === val ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+const segVal = name => { const b = document.querySelector(`[data-seg="${name}"] .on`); return b ? b.dataset.v : null; };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-seg] button'); if(!b) return;
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  b.parentElement.dispatchEvent(new Event('change', { bubbles: true }));
+});
+const v = id => ($(id) ? $(id).value.trim() : '');
+function fail(msg){ $('fErr').textContent = msg; return false; }
+async function run(btn, fn){
+  btn.disabled = true;
+  try{ await fn(); closeSheet(); await refresh(true); renderMain(); }
+  catch(e){ $('fErr').textContent = errMsg(e); }
+  finally{ btn.disabled = false; }
+}
+const modelList = () => [...new Set(S.items.map(i => i.model.trim()))].slice(-300).map(m => `<option value="${esc(m)}">`).join('');
+const supplierList = () => [...new Set(S.items.map(i => (i.supplier || '').trim()).filter(Boolean))].map(m => `<option value="${esc(m)}">`).join('');
+
+/* ---- Харид ---- */
+function sheetBuy(it){
+  const edit = !!it; it = it || {};
+  openSheet(edit ? 'Тағйири харид' : '📥 Харид', `
+    ${field('bModel', 'Модел *', 'list="dlModels" placeholder="масалан: iPhone 13 128GB сиёҳ" autocomplete="off"', it.model)}
+    <datalist id="dlModels">${modelList()}</datalist>
+    ${field('bImei', 'IMEI (агар бошад)', 'inputmode="numeric" autocomplete="off"', it.imei)}
+    ${money('bPrice', 'Нархи харид (як дона) *', it.buy_price)}
+    ${edit ? '' : field('bQty', 'Шумора', 'inputmode="numeric" value="1"', '1')}
+    ${field('bSup', 'Аз кӣ харида шуд', 'list="dlSup" autocomplete="off"', it.supplier)}
+    <datalist id="dlSup">${supplierList()}</datalist>
+    <div class="f"><label>Пардохт</label>${seg('bPay', [['cash','Нақд аз касса'],['card','Карт'],['none','Пул нарафт']], it.buy_payment || 'cash')}</div>
+    ${field('bNote', 'Эзоҳ (ранг, ҳолат, хотира…)', '', it.note)}
+    <div class="err" id="fErr"></div>
+    <button class="btn gold" id="fOk">${edit ? 'Захира' : 'Ба анбор илова кардан'}</button>
+    ${edit ? delButtons('item', it) : ''}
+  `);
+  $('fOk').onclick = () => {
+    const model = v('bModel'), price = num(v('bPrice')), qty = Math.max(1, Math.min(50, parseInt(v('bQty') || '1', 10) || 1));
+    if(!model) return fail('Моделро нависед');
+    if(price <= 0) return fail('Нархи харидро нависед');
+    const imei = v('bImei');
+    if(imei && S.items.some(x => alive(x) && x.imei === imei && x.id !== it.id)) { if(!confirm('Ин IMEI аллакай ҳаст. Боз ҳам сабт кунам?')) return; }
+    const row = { model, imei: imei || null, buy_price: price, supplier: v('bSup') || null, buy_payment: segVal('bPay'), note: v('bNote') || null };
+    run($('fOk'), async () => {
+      if(edit) await DB.update('shop_items', it.id, row);
+      else await DB.insert('shop_items', Array.from({length: qty}, () => ({ ...row, bought_day: S.tab === 'today' ? S.day : today() })));
+      toast(edit ? 'Захира шуд' : `✅ ${qty > 1 ? qty + ' дона ' : ''}ба анбор илова шуд`);
+    });
+  };
+}
+
+/* ---- Фурӯш ---- */
+function sheetSale(preItem, editItem){
+  const it0 = editItem || {};
+  let chosen = editItem || preItem || null;
+  let quick = false;
+  const stock = () => S.items.filter(x => alive(x) && !x.sold);
+  openSheet(editItem ? 'Тағйири фурӯш' : '💰 Фурӯш', `
+    <div id="sPickWrap">
+      ${editItem ? '' : `<div class="f"><label>Аз анбор интихоб кунед</label>${seg('sMode', [['stock','Аз анбор'],['quick','Бе анбор (аксессуар…)']], 'stock')}</div>`}
+      <div id="sStock"></div>
+      <div id="sQuick" class="hidden">
+        ${field('sModel', 'Чӣ фурӯхта шуд *', 'list="dlModels" placeholder="масалан: Чехол, адаптер" autocomplete="off"')}
+        <datalist id="dlModels">${modelList()}</datalist>
+        ${money('sBuy', 'Нархи харид (арзиши худ)')}
+      </div>
+    </div>
+    ${money('sPrice', 'Нархи фурӯш *', it0.sell_price)}
+    <div class="profit-live" id="sProfit">Фоида: —</div>
+    <div class="f"><label>Пардохт</label>${seg('sPay', [['cash','Нақд'],['card','Карт'],['debt','Насия']], it0.payment || 'cash')}</div>
+    <div id="sDebt" class="${it0.payment === 'debt' ? '' : 'hidden'}">${money('sPaid', 'Ҳозир чанд пардохт кард', it0.paid || '')}</div>
+    ${field('sCust', 'Номи харидор <span id="sReq"></span>', 'autocomplete="off"', it0.customer)}
+    ${field('sPhone', 'Телефони харидор', 'inputmode="tel" autocomplete="off" placeholder="+992…"', it0.customer_phone)}
+    ${field('sNote', 'Эзоҳ', '', it0.sale_note)}
+    <div class="err" id="fErr"></div>
+    <button class="btn gold" id="fOk">${editItem ? 'Захира' : 'Фурӯхта шуд ✓'}</button>
+    ${editItem ? `<button class="btn line" id="fUnsell" style="margin-top:8px">↩ Бекор кардани фурӯш (ба анбор)</button>` : ''}
+  `);
+  const drawStock = () => {
+    const box = $('sStock'); if(!box) return;
+    if(chosen){
+      box.innerHTML = `<div class="chosen f"><div><b>${esc(chosen.model)}</b><div class="small muted">${chosen.imei ? 'IMEI ' + esc(chosen.imei) + ' · ' : ''}харид ${fmt(chosen.buy_price)}</div></div>${editItem ? '' : '<button class="btn sm line" id="sChange">Иваз</button>'}</div>`;
+      if($('sChange')) $('sChange').onclick = () => { chosen = null; drawStock(); upd(); };
+    } else {
+      box.innerHTML = `<input class="search" id="sQ" placeholder="🔍 Модел ё IMEI" autocomplete="off"><div class="pick f" id="sList"></div>`;
+      const list = () => { const q = $('sQ').value.trim().toLowerCase();
+        const r = stock().filter(x => !q || (x.model + ' ' + (x.imei || '')).toLowerCase().includes(q)).slice(0, 40);
+        $('sList').innerHTML = r.length ? r.map(x => `<button type="button" data-pick="${x.id}"><span><b>${esc(x.model)}</b><br><span class="small muted">${x.imei ? esc(x.imei) : dayLabel(x.bought_day)}</span></span><span>${fmt(x.buy_price)}</span></button>`).join('')
+          : `<div class="empty">Дар анбор нест. «Бе анбор»-ро интихоб кунед ё аввал харидро сабт кунед.</div>`; };
+      $('sQ').oninput = list; list();
+      $('sList').onclick = e => { const b = e.target.closest('[data-pick]'); if(!b) return; chosen = S.items.find(x => x.id === b.dataset.pick); drawStock(); upd(); $('sPrice').focus(); };
+    }
+  };
+  const upd = () => {
+    const buy = quick ? num(v('sBuy')) : (chosen ? num(chosen.buy_price) : null);
+    const sell = num(v('sPrice'));
+    const el = $('sProfit');
+    if(buy === null || !sell){ el.textContent = 'Фоида: —'; el.className = 'profit-live'; return; }
+    const p = sell - buy; el.innerHTML = p >= 0 ? `Фоида: <span class="pos">+${fmt(p)}</span>` : `Зарар: <span class="neg">${fmt(p)}</span>`;
+    const debt = segVal('sPay') === 'debt';
+    $('sDebt').classList.toggle('hidden', !debt); $('sReq').textContent = debt ? '*' : '';
+  };
+  drawStock(); upd();
+  $('sheet').oninput = upd; $('sheet').onchange = e => {
+    if(e.target.closest('[data-seg="sMode"]')){ quick = segVal('sMode') === 'quick'; $('sStock').classList.toggle('hidden', quick); $('sQuick').classList.toggle('hidden', !quick); }
+    upd();
+  };
+  $('fOk').onclick = () => {
+    const sell = num(v('sPrice')), pay = segVal('sPay'), paid = pay === 'debt' ? num(v('sPaid')) : 0;
+    if(!quick && !chosen) return fail('Молро аз анбор интихоб кунед');
+    if(quick && !v('sModel')) return fail('Нависед чӣ фурӯхта шуд');
+    if(sell <= 0) return fail('Нархи фурӯшро нависед');
+    if(pay === 'debt' && (!v('sCust') || !v('sPhone'))) return fail('Барои насия ном ва телефони харидор лозим');
+    if(paid > sell) return fail('Пардохт аз нарх зиёд аст');
+    const buy = quick ? num(v('sBuy')) : num(chosen.buy_price);
+    if(sell < buy && !confirm(`Аз нархи харид арзон: зарар ${fmt(buy - sell)}. Дуруст аст?`)) return;
+    const sale = { sold: true, sell_price: sell, payment: pay, paid, customer: v('sCust') || null, customer_phone: v('sPhone') || null, sale_note: v('sNote') || null };
+    run($('fOk'), async () => {
+      const day = editItem ? editItem.sold_day : (S.tab === 'today' ? S.day : today());
+      if(quick) await DB.insert('shop_items', [{ model: v('sModel'), buy_price: buy, bought_day: day, buy_payment: 'none', quick: true, ...sale, sold_day: day }]);
+      else await DB.update('shop_items', chosen.id, { ...sale, sold_day: day });
+      toast(editItem ? 'Захира шуд' : '✅ Фурӯш сабт шуд');
+    });
+  };
+  if($('fUnsell')) $('fUnsell').onclick = () => {
+    if(!confirm('Фурӯш бекор шавад ва мол ба анбор баргардад?')) return;
+    run($('fUnsell'), async () => {
+      if(isQuick(editItem)) await DB.update('shop_items', editItem.id, { deleted: true });
+      else await DB.update('shop_items', editItem.id, { sold: false, sell_price: null, sold_day: null, payment: null, paid: 0, customer: null, customer_phone: null, sale_note: null });
+      toast('Фурӯш бекор шуд');
+    });
+  };
+}
+
+/* ---- Пул: хароҷот / ба соҳиб / ворид / қарз ---- */
+const EXP_CHIPS = ['Иҷора', 'Барқ', 'Интернет', 'Хӯрок', 'Роҳкиро', 'Таъмир', 'Андоз', 'Маош'];
+function sheetCash(kind, c, debtItem){
+  const edit = !!c; c = c || {};
+  kind = c.kind || kind;
+  const titles = { expense: '💸 Хароҷот', to_owner: '📤 Пул ба соҳиб', cash_in: '➕ Пули ворид', debt_paid: '🤝 Қарз баргашт' };
+  const item = debtItem || (c.item_id && S.items.find(x => x.id === c.item_id));
+  openSheet((edit ? 'Тағйир: ' : '') + titles[kind], `
+    ${item ? `<div class="chosen f"><div><b>${esc(item.customer || '')}</b><div class="small muted">${esc(item.model)} · боқӣ ${fmt(debtLeft(item))}</div></div></div>` : ''}
+    ${kind === 'expense' ? `<div class="f"><label for="cNote">Барои чӣ *</label><input id="cNote" value="${esc(c.note || '')}" autocomplete="off"><div class="chips">${EXP_CHIPS.map(x => `<button type="button" data-chip="${x}">${x}</button>`).join('')}</div></div>` : ''}
+    ${money('cAmt', 'Маблағ *', c.amount ?? (debtItem ? debtLeft(debtItem) : ''))}
+    <div class="f"><label>${kind === 'to_owner' ? 'Чӣ тавр фиристода шуд' : 'Пардохт'}</label>${seg('cPay', [['cash', kind === 'to_owner' ? 'Аз касса (нақд)' : 'Нақд'], ['card', 'Карт']], c.payment || 'cash')}</div>
+    ${kind !== 'expense' ? field('cNote', 'Эзоҳ', kind === 'cash_in' ? 'placeholder="масалан: пули аввали касса"' : '', c.note) : ''}
+    <div class="err" id="fErr"></div>
+    <button class="btn gold" id="fOk">Захира</button>
+    ${edit ? delButtons('cash', c) : ''}
+  `);
+  document.querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { $('cNote').value = b.dataset.chip; });
+  $('fOk').onclick = () => {
+    const amount = num(v('cAmt'));
+    if(amount <= 0) return fail('Маблағро нависед');
+    if(kind === 'expense' && !v('cNote')) return fail('Нависед барои чӣ');
+    if(item && kind === 'debt_paid' && amount > debtLeft(item) + (edit ? num(c.amount) : 0) + 0.01) return fail('Аз қарзи боқимонда зиёд аст');
+    const row = { amount, payment: segVal('cPay'), note: v('cNote') || null };
+    run($('fOk'), async () => {
+      if(edit) await DB.update('shop_cash', c.id, row);
+      else await DB.insert('shop_cash', [{ ...row, kind, day: S.tab === 'today' ? S.day : today(), item_id: item ? item.id : null }]);
+      toast('✅ Сабт шуд');
+    });
+  };
+}
+function delButtons(type, r){
+  if(r.deleted) return isOwner() ? `<button class="btn line" style="margin-top:8px" data-restore="${type}:${r.id}">↩ Баргардондан</button>` : '';
+  return `<button class="btn red" style="margin-top:8px" data-del="${type}:${r.id}">🗑 Нест кардан</button>`;
+}
+
+/* ---- Пӯшидани рӯз ---- */
+function sheetClose(){
+  const s = dayStats(S.day), c = s.closed;
+  openSheet('🧮 Пӯшидани рӯз', `
+    <p class="muted small" style="margin-bottom:10px">${dayLabel(S.day)}. Пули нақди кассаро шумуред ва нависед.</p>
+    <div class="kv" style="margin-bottom:10px"><span>Бояд дар касса бошад</span><b>${fmt(s.cashEnd)}</b></div>
+    ${money('dCnt', 'Чанд пул шумурда шуд *', c ? c.cash_counted : '')}
+    <div class="profit-live" id="dDiff">—</div>
+    ${field('dNote', 'Эзоҳ', 'placeholder="агар фарқ бошад, сабабашро нависед"', c ? c.note : '')}
+    <div class="err" id="fErr"></div>
+    <button class="btn gold" id="fOk">Захира</button>
+  `);
+  const upd = () => { const raw = v('dCnt'); if(raw === ''){ $('dDiff').textContent = '—'; return; } const d = num(raw) - s.cashEnd;
+    $('dDiff').innerHTML = Math.abs(d) < 0.01 ? '<span class="pos">✓ Дуруст</span>' : d < 0 ? `<span class="neg">Камбуд: ${fmt(-d)}</span>` : `<span class="pos">Зиёдатӣ: ${fmt(d)}</span>`; };
+  $('dCnt').oninput = upd; upd();
+  $('fOk').onclick = () => {
+    if(v('dCnt') === '') return fail('Маблағро нависед');
+    const d = num(v('dCnt')) - s.cashEnd;
+    if(Math.abs(d) >= 0.01 && !v('dNote')) return fail('Фарқ ҳаст — сабабашро дар эзоҳ нависед');
+    run($('fOk'), async () => { await DB.saveDay({ day: S.day, cash_counted: num(v('dCnt')), note: v('dNote') || null }); toast('✅ Рӯз пӯшида шуд'); });
+  };
+}
+
+/* ---- Тафсилоти сабт ---- */
+function openRecord(spec){
+  const [type, id, mode] = spec.split(':');
+  if(type === 'cash'){
+    const c = S.cash.find(x => x.id === id); if(!c) return;
+    if(canEditCash(c)) return sheetCash(c.kind, c);
+    return sheetInfo('cash', c);
+  }
+  const it = S.items.find(x => x.id === id); if(!it) return;
+  if(mode === 'stock' && !it.sold && !it.deleted) return sheetStockItem(it);
+  if(mode === 'sale' || (it.sold && mode !== 'buy')) return canEditSale(it) ? sheetSale(null, it) : sheetInfo('item', it);
+  return canEditBuy(it) ? sheetBuy(it) : sheetInfo('item', it);
+}
+function sheetStockItem(it){
+  openSheet('📱 ' + esc(it.model), `
+    <div class="kv"><span>Нархи харид</span><b>${fmt(it.buy_price)}</b></div>
+    ${it.imei ? `<div class="kv"><span>IMEI</span><b>${esc(it.imei)}</b></div>` : ''}
+    <div class="kv"><span>Харида шуд</span><b>${dayLabel(it.bought_day)}</b></div>
+    ${it.supplier ? `<div class="kv"><span>Аз кӣ</span><b>${esc(it.supplier)}</b></div>` : ''}
+    ${it.note ? `<div class="kv"><span>Эзоҳ</span><span>${esc(it.note)}</span></div>` : ''}
+    <div class="kv"><span>Сабт кард</span><span>${esc(staffName(it.created_by))} · ${dateTimeOf(it.created_at)}</span></div>
+    <div style="height:12px"></div>
+    <button class="btn gold" id="iSell">💰 Фурӯхтан</button>
+    ${canEditBuy(it) ? '<button class="btn line" id="iEdit" style="margin-top:8px">✏️ Тағйир</button>' : '<p class="small muted" style="margin-top:10px;text-align:center">Пас аз 12 соат танҳо соҳиб иваз мекунад</p>'}
+  `);
+  $('iSell').onclick = () => { closeSheet(); if(S.tab !== 'today') S.day = today(); sheetSale(it); };
+  if($('iEdit')) $('iEdit').onclick = () => sheetBuy(it);
+}
+function sheetInfo(type, r){
+  let rows = '';
+  if(type === 'item'){
+    rows = `<div class="kv"><span>Модел</span><b>${esc(r.model)}</b></div>
+      ${r.imei ? `<div class="kv"><span>IMEI</span><b>${esc(r.imei)}</b></div>` : ''}
+      <div class="kv"><span>Харид</span><b>${fmt(r.buy_price)} · ${dayLabel(r.bought_day)}</b></div>
+      ${r.sold ? `<div class="kv"><span>Фурӯш</span><b>${fmt(r.sell_price)} · ${dayLabel(r.sold_day)}</b></div>
+      <div class="kv"><span>Фоида</span><b class="${cls(profitOf(r))}">${fmtS(profitOf(r))}</b></div>
+      <div class="kv"><span>Пардохт</span><b>${PAY[r.payment]}</b></div>
+      ${r.customer ? `<div class="kv"><span>Харидор</span><b>${esc(r.customer)} ${esc(r.customer_phone || '')}</b></div>` : ''}` : ''}`;
+  } else {
+    rows = `<div class="kv"><span>Маблағ</span><b>${fmt(r.amount)}</b></div><div class="kv"><span>Пардохт</span><b>${PAY[r.payment]}</b></div>${r.note ? `<div class="kv"><span>Эзоҳ</span><span>${esc(r.note)}</span></div>` : ''}`;
+  }
+  rows += `<div class="kv"><span>Сабт кард</span><span>${esc(staffName(r.created_by))} · ${dateTimeOf(r.created_at)}</span></div>`;
+  if(r.deleted) rows += `<div class="kv"><span>Нест кард</span><span class="neg">${esc(staffName(r.deleted_by))} · ${dateTimeOf(r.deleted_at)}</span></div>`;
+  openSheet('Тафсилот', rows + `<p class="small muted" style="margin-top:14px;text-align:center">🔒 Пас аз ${CFG.EDIT_HOURS} соат танҳо соҳиб метавонад иваз кунад.</p>`);
+}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+document.addEventListener('click', async e => {
+  const a = e.target.closest('[data-a]');
+  if(a){
+    const k = a.dataset.a;
+    if(k === 'sale') sheetSale();
+    else if(k === 'buy') sheetBuy();
+    else if(k === 'close') sheetClose();
+    else if(k === 'photo') $('camInput').click();
+    else if(k === 'csv') exportCSV();
+    else if(k === 'log') showLog();
+    else sheetCash(k);
+    return;
+  }
+  const o = e.target.closest('[data-open]'); if(o) return openRecord(o.dataset.open);
+  const dbt = e.target.closest('[data-debt]'); if(dbt){ const it = S.items.find(x => x.id === dbt.dataset.debt); S.day = today(); return sheetCash('debt_paid', null, it); }
+  const mo = e.target.closest('[data-m]'); if(mo){ if(mo.disabled) return; S.month = addMonths(S.month, +mo.dataset.m); return renderMain(); }
+  const dy = e.target.closest('[data-day]'); if(dy){ S.day = dy.dataset.day; S.tab = 'today'; drawNav(); renderMain(); return scrollTo(0, 0); }
+  const ph = e.target.closest('[data-photo]');
+  if(ph){ const p = S.photos.find(x => x.id === ph.dataset.photo); if(!p || !S.urls[p.path]) return;
+    $('vImg').src = S.urls[p.path]; $('vCap').textContent = `${dayLabel(p.day)} · ${timeOf(p.created_at)} · ${staffName(p.created_by)}`;
+    $('viewer').classList.remove('hidden'); $('viewer').dataset.id = p.id; return; }
+  const del = e.target.closest('[data-del]');
+  if(del){ const [t, id] = del.dataset.del.split(':'); if(!confirm('Нест карда шавад? (соҳиб онро дар таърих мебинад)')) return;
+    return run(del, async () => { await DB.update(t === 'item' ? 'shop_items' : 'shop_cash', id, { deleted: true }); toast('Нест шуд'); }); }
+  const rs = e.target.closest('[data-restore]');
+  if(rs){ const [t, id] = rs.dataset.restore.split(':'); return run(rs, async () => { await DB.update(t === 'item' ? 'shop_items' : 'shop_cash', id, { deleted: false }); toast('Баргардонда шуд'); }); }
+});
+document.addEventListener('input', e => {
+  if(e.target.id === 'stockQ'){ S.stockQ = e.target.value; const pos = e.target.selectionStart; renderMain(); const el = $('stockQ'); el.focus(); el.setSelectionRange(pos, pos); }
+  if(e.target.id === 'imeiQ'){ S.imeiQ = e.target.value; $('imeiRes').innerHTML = imeiResults(); }
+});
+$('vClose').onclick = () => $('viewer').classList.add('hidden');
+
+/* ---- Қулфи худкори кабинет ---- */
+let lastAct = Date.now();
+['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, () => lastAct = Date.now(), { passive: true }));
+function armOwnerLock(){
+  clearInterval(armOwnerLock._t);
+  armOwnerLock._t = setInterval(async () => {
+    if(isOwner() && Date.now() - lastAct > CFG.OWNER_LOCK_MIN * 60000){ await DB.signOut(); S.me = null; S.tab = 'today'; closeSheet(); showLock(false); }
+  }, 30000);
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden && S.me) refresh(true); });
+setInterval(() => { if(S.me && !document.hidden && $('sheetWrap').classList.contains('hidden')) refresh(true); }, 60000);
+
+/* ---- Start ---- */
+(async function start(){
+  if(DEMO) $('demoBar').classList.remove('hidden');
+  buildPad(); drawDots();
+  if('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  try{ S.me = await DB.me(); }catch(e){ S.me = null; }
+  if(S.me && S.me.role === 'owner') { await DB.signOut(); S.me = null; } // кабинет ҳар дафъа бо код кушода мешавад
+  if(S.me) enterApp(); else showLock(false);
+})();
+</script>
+</body>
+</html>
