@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOMONmobi — Телефон ва суғуртаи он</title>
+<title>SOMONmobi — Телефонҳо ва аксессуарҳо</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -116,23 +116,6 @@
   .p-buy:hover{background:var(--gold); color:#1F1A12;}
   .p-badge{font-size:11px; font-weight:600; letter-spacing:.03em; color:var(--gold-light); background:rgba(201,162,74,.12); display:inline-block; padding:3px 10px; border-radius:2px; width:fit-content; border:1px solid rgba(201,162,74,.3);}
 
-  /* insurance plans */
-  .plans-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
-  .plan{background:var(--bg-2); box-shadow:0 2px 10px -4px rgba(60,44,16,.08); border:1px solid var(--line); border-radius:4px; padding:30px; display:flex; flex-direction:column; position:relative;}
-  .plan.featured{border-color:var(--gold); box-shadow:0 18px 40px -18px rgba(150,110,30,.35);}
-  .plan-badge-top{position:absolute; top:-13px; left:30px; background:var(--gold); color:#1F1A12; font-size:11px; font-weight:700; padding:4px 12px; border-radius:20px; letter-spacing:.03em;}
-  .plan h3{font-size:19px; color:var(--white); margin-bottom:6px;}
-  .plan .p-desc{color:var(--grey); font-size:13.5px; margin-bottom:22px;}
-  .plan-price{font-family:'Marcellus',serif; font-size:32px; color:var(--gold-light); margin-bottom:2px;}
-  .plan-price span{font-size:13px; font-weight:500; color:var(--grey); font-family:'Inter',sans-serif;}
-  .plan-list{margin:22px 0; flex-grow:1;}
-  .ins-price-rows{margin:18px 0 20px; border:1px solid var(--line); border-radius:5px; overflow:hidden;}
-  .ins-price-row{display:flex; align-items:center; justify-content:space-between; padding:12px 14px; font-size:14px; color:var(--cream);}
-  .ins-price-row:first-child{border-bottom:1px dashed var(--line);}
-  .ins-price-row span:last-child{font-family:'Marcellus',serif; color:var(--gold-light); font-size:17px;}
-  .plan-list li{font-size:13.5px; padding:9px 0; border-bottom:1px solid var(--line); color:var(--cream);}
-  .plan-list li:last-child{border-bottom:none;}
-  .plan-list li b{color:var(--gold-light);}
 
   /* steps */
   .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
@@ -161,7 +144,6 @@
     .hero-logo-wrap{order:-1;}
     .hero h1{font-size:32px;}
     .catalog-grid{grid-template-columns:repeat(2,1fr);}
-    .plans-grid{grid-template-columns:1fr !important;}
     .steps{grid-template-columns:1fr 1fr;}
     .foot-grid{grid-template-columns:1fr 1fr;}
     .nav-phone{display:none;}
@@ -195,7 +177,7 @@
   .foot-col li{color:var(--soft-on-navy);}
   .foot-brand span{color:var(--gold-on-navy);}
   .foot-bottom{color:var(--soft-on-navy); border-top-color:rgba(255,255,255,.12);}
-  .p-card,.plan{border-radius:14px;}
+  .p-card{border-radius:14px;}
   .p-thumb{border-radius:10px; border:none;}
   .cta{border-radius:18px;}
   .btn,.p-buy{border-radius:999px;}
@@ -266,7 +248,6 @@
     <nav class="nav-links">
       <a href="#catalog" data-i18n="nav_catalog">Телефонҳо</a>
       <a href="#marketplace" data-i18n="nav_marketplace">Эълонҳо</a>
-      <a href="#insurance" data-i18n="nav_insurance">Суғурта</a>
       <a href="#how" data-i18n="nav_how">Тартиби кор</a>
       <a href="#contact" data-i18n="nav_contact">Тамос</a>
     </nav>
@@ -303,9 +284,8 @@
     <nav class="side-links">
       <a href="#catalog"><span class="side-num">01</span><span data-i18n="nav_catalog">Телефонҳо</span></a>
       <a href="#marketplace"><span class="side-num">02</span><span data-i18n="nav_marketplace">Эълонҳо</span></a>
-      <a href="#insurance"><span class="side-num">03</span><span data-i18n="nav_insurance">Суғурта</span></a>
-      <a href="#how"><span class="side-num">04</span><span data-i18n="nav_how">Тартиби кор</span></a>
-      <a href="#contact"><span class="side-num">05</span><span data-i18n="nav_contact">Тамос</span></a>
+      <a href="#how"><span class="side-num">03</span><span data-i18n="nav_how">Тартиби кор</span></a>
+      <a href="#contact"><span class="side-num">04</span><span data-i18n="nav_contact">Тамос</span></a>
     </nav>
   </div>
   <div class="side-sec">
@@ -330,12 +310,12 @@
 <section class="hero">
   <div class="hero-grid">
     <div>
-      <div class="eyebrow-plain" data-i18n="hero_eyebrow">Мағоза ва хизмати ҳифзи телефон</div>
-      <h1 data-i18n="hero_h1">Телефони аслӣ бихаред — бо ҳифзи худаш</h1>
-      <p data-i18n="hero_p">SOMONmobi ҳам телефон мефурӯшад, ҳам онро ҳифз мекунад. Агар экран шиканад ё об афтад, дар давоми 6 моҳ таъмирро мо пардохт мекунем.</p>
+      <div class="eyebrow-plain" data-i18n="hero_eyebrow">Мағозаи телефон ва аксессуар</div>
+      <h1 data-i18n="hero_h1">Телефонҳои аслӣ ва аксессуарҳо — дар як ҷо</h1>
+      <p data-i18n="hero_p">SOMONmobi телефонҳои нав ва истифодашуда, инчунин аксессуарҳо мефурӯшад. Ҳар телефон пеш аз фурӯш санҷида мешавад.</p>
       <div class="hero-actions">
         <a href="#catalog" class="btn btn-gold" data-i18n="hero_btn1">Каталогро дидан</a>
-        <a href="#insurance" class="btn btn-line" data-i18n="hero_btn2">Планҳои суғурта</a>
+        <a href="#contact" class="btn btn-line" data-i18n="hero_btn2">Бо мо тамос гиред</a>
       </div>
     </div>
     <div class="hero-logo-wrap">
@@ -352,7 +332,7 @@
         <span id="catalog-date-badge" style="font-size:14px; color:var(--gold-light); background:rgba(201,162,74,.12); border:1px solid rgba(201,162,74,.3); padding:5px 13px; border-radius:20px; font-weight:600;"></span>
       </div>
       <h2 data-i18n="catalog_h2">Моделҳое, ки мо имрӯз дорем</h2>
-      <p data-i18n="catalog_p">Ҳар телефон пеш аз фурӯш аз санҷиши техникӣ мегузарад. Ҳангоми харид метавонед план барои ҳифз низ илова кунед.</p>
+      <p data-i18n="catalog_p">Ҳар телефон пеш аз фурӯш аз санҷиши техникӣ мегузарад.</p>
     </div>
 
     <div class="catalog-grid">
@@ -501,90 +481,18 @@
   </div>
 </section>
 
-<section class="alt" id="insurance">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker" data-i18n="ins_kicker">Ҳифзи телефон</div>
-      <h2 data-i18n="ins_h2">Планҳои суғуртаи телефон</h2>
-      <p data-i18n="ins_p">Нархро аз рӯи арзиши телефони худ ҳисоб кунед — шаффоф, бе ҳеҷ чизи пинҳон.</p>
-    </div>
-
-    <div style="background:var(--bg); border:1px solid var(--gold); border-radius:8px; padding:26px 30px; margin-bottom:36px; display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
-      <div style="flex:1; min-width:220px;">
-        <label style="font-size:13px; color:var(--grey); display:block; margin-bottom:8px;" data-i18n="ins_calc_label">Нархи телефони шумо (сомонӣ)</label>
-        <input id="ins-price-input" type="number" min="0" placeholder="5000" style="width:100%; background:var(--bg-2); border:1px solid var(--line); color:var(--white); font-size:22px; font-family:'Marcellus',serif; padding:12px 16px; border-radius:4px;">
-      </div>
-      <div style="font-size:13px; color:var(--grey); max-width:260px;" data-i18n="ins_calc_hint">Нархро дароред — суғурта худкор ҳисоб мешавад ↓</div>
-    </div>
-
-    <div class="plans-grid" style="grid-template-columns:repeat(2,1fr);">
-
-      <div class="plan">
-        <div style="font-size:30px; margin-bottom:10px;">📱</div>
-        <h3 data-i18n="plan_screen_name">Танҳо экран</h3>
-        <p class="p-desc" data-i18n="plan_screen_desc">Барои онҳое, ки танҳо аз шикастани экран метарсанд.</p>
-        <div class="ins-price-rows">
-          <div class="ins-price-row">
-            <span><b data-i18n="ins_dur_6mo">6 моҳ</b> · 7%</span>
-            <span><span id="ins-screen-6mo">—</span> c.</span>
-          </div>
-          <div class="ins-price-row">
-            <span><b data-i18n="ins_dur_1y">1 сол</b> · 12%</span>
-            <span><span id="ins-screen-1y">—</span> c.</span>
-          </div>
-        </div>
-        <ul class="plan-list">
-          <li>📱 <span data-i18n="cov_screen">Шикастани экран пӯшонида мешавад</span></li>
-        </ul>
-        <a href="#contact" class="btn btn-line" data-i18n="plan_choose">Ин планро интихоб кун</a>
-      </div>
-
-      <div class="plan featured">
-        <span class="plan-badge-top" data-i18n="badge_popular2">Маъмултарин</span>
-        <div style="font-size:30px; margin-bottom:10px;">🛡️</div>
-        <h3 data-i18n="plan_full_name">Суғуртаи пурра</h3>
-        <p class="p-desc" data-i18n="plan_full_desc">Экран, камера, корпус, об ва дигар зарари тасодуфӣ.</p>
-        <div class="ins-price-rows">
-          <div class="ins-price-row">
-            <span><b data-i18n="ins_dur_6mo">6 моҳ</b> · 10%</span>
-            <span><span id="ins-full-6mo">—</span> c.</span>
-          </div>
-          <div class="ins-price-row">
-            <span><b data-i18n="ins_dur_1y">1 сол</b> · 18%</span>
-            <span><span id="ins-full-1y">—</span> c.</span>
-          </div>
-        </div>
-        <ul class="plan-list">
-          <li>📱 <span data-i18n="cov_screen2">Экран</span></li>
-          <li>📷 <span data-i18n="cov_camera">Камера</span></li>
-          <li>🛠 <span data-i18n="cov_body">Корпус</span></li>
-          <li>💧 <span data-i18n="cov_water">Зарари об</span></li>
-          <li>🎲 <span data-i18n="cov_other">Дигар зарари тасодуфӣ</span></li>
-        </ul>
-        <a href="#contact" class="btn btn-gold" data-i18n="plan_choose">Ин планро интихоб кун</a>
-      </div>
-
-    </div>
-    <p style="text-align:center; color:var(--grey); font-size:13px; margin-top:26px;" data-i18n="ins_exclusion">⚠️ Гум шудан ё дуздии телефон дар ҳарду план дохил намешавад.</p>
-    <p style="text-align:center; margin-top:10px;">
-      <a href="#" id="ins-terms-toggle" style="color:var(--gold-light); font-size:13px; font-weight:600; text-decoration:underline;" data-i18n="ins_terms_link">⚠️ Муҳим — шартҳои таъмир</a>
-    </p>
-    <p id="ins-terms-text" style="display:none; text-align:center; color:var(--grey); font-size:13px; max-width:560px; margin:14px auto 0; line-height:1.6; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:16px 20px;" data-i18n="ins_terms_text">Таъмир танҳо аз тарафи SOMONmobi анҷом дода мешавад. Агар пеш аз баррасии мо телефон ба устои дигар бурда шавад ё кушода шавад, суғурта беэътибор дониста мешавад ва ҳеҷ гуна ҳақдорӣ вуҷуд надорад.</p>
-  </div>
-</section>
-
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker" data-i18n="how_kicker">Тартиби кор</div>
-      <h2 data-i18n="how_h2">Аз харид то ҳифз — роҳи сода</h2>
-      <p data-i18n="how_p">Хоҳед телефон харед, хоҳед танҳо ҳифз гиред — раванд якхела содда аст.</p>
+      <h2 data-i18n="how_h2">Харид — роҳи сода</h2>
+      <p data-i18n="how_p">Телефон ё аксессуарро интихоб кунед — боқиашро мо ҳал мекунем.</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="step-n">01</div><h3 data-i18n="step1_h">Интихоб</h3><p data-i18n="step1_p">Телефон ё планро аз каталог интихоб мекунед.</p></div>
+      <div class="step"><div class="step-n">01</div><h3 data-i18n="step1_h">Интихоб</h3><p data-i18n="step1_p">Телефон ё аксессуарро аз каталог интихоб мекунед.</p></div>
       <div class="step"><div class="step-n">02</div><h3 data-i18n="step2_h">Тасдиқ</h3><p data-i18n="step2_p">Дар Telegram ё бо занг фармоишро тасдиқ мекунед.</p></div>
-      <div class="step"><div class="step-n">03</div><h3 data-i18n="step3_h">Гирифтан</h3><p data-i18n="step3_p">Телефон ба даст мерасад, ҳифз фаъол мешавад.</p></div>
-      <div class="step"><div class="step-n">04</div><h3 data-i18n="step4_h">Дархости таъмир</h3><p data-i18n="step4_p">Агар воқеае рӯй диҳад, ба мо хабар медиҳед.</p></div>
+      <div class="step"><div class="step-n">03</div><h3 data-i18n="step3_h">Гирифтан</h3><p data-i18n="step3_p">Телефонро дар мағоза мегиред ё ба шумо мерасонем.</p></div>
+      <div class="step"><div class="step-n">04</div><h3 data-i18n="step4_h">Ёрӣ</h3><p data-i18n="step4_p">Агар саволе бошад, ба мо нависед — ёрӣ медиҳем.</p></div>
     </div>
   </div>
 </section>
@@ -593,7 +501,7 @@
   <div class="wrap">
     <div class="cta">
       <div>
-        <h2 data-i18n="cta_h2">Телефон ва ҳифзи онро якҷоя гиред</h2>
+        <h2 data-i18n="cta_h2">Телефон ё аксессуар лозим аст?</h2>
         <p data-i18n="cta_p">Дар Telegram ба мо нависед — 2 дақиқа вақт мегирад.</p>
       </div>
       <a href="https://t.me/somonmobi" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="cta_btn">Дар Telegram нависед</a>
@@ -609,13 +517,12 @@
           <img src="assets/somonmobi-logo-transparent.png" alt="SOMONmobi">
           <span>SOMONmobi</span>
         </div>
-        <p style="max-width:260px; color:var(--grey);" data-i18n="foot_desc">Мағоза ва хизмати ҳифзи телефон дар Тоҷикистон. Мо телефонро мефурӯшем ва онро ҳифз мекунем.</p>
+        <p style="max-width:260px; color:var(--grey);" data-i18n="foot_desc">Мағозаи телефон ва аксессуар дар Тоҷикистон. Телефонҳои нав ва истифодашуда.</p>
       </div>
       <div class="foot-col">
         <h4 data-i18n="foot_shop_h">Мағоза</h4>
         <ul>
           <li><a href="#catalog" data-i18n="nav_catalog2">Телефонҳо</a></li>
-          <li><a href="#insurance" data-i18n="nav_insurance2">Суғурта</a></li>
           <li><a href="#how" data-i18n="nav_how2">Тартиби кор</a></li>
         </ul>
       </div>
@@ -797,33 +704,6 @@ document.getElementById('mk-form').addEventListener('submit', async (e) => {
 
 loadListings();
 
-const insPriceInput = document.getElementById('ins-price-input');
-if(insPriceInput){
-  insPriceInput.addEventListener('input', function(){
-    const price = parseFloat(this.value) || 0;
-    const ids = {
-      'ins-screen-6mo': 0.07,
-      'ins-screen-1y': 0.12,
-      'ins-full-6mo': 0.10,
-      'ins-full-1y': 0.18
-    };
-    Object.keys(ids).forEach(id => {
-      const el = document.getElementById(id);
-      if(!el) return;
-      el.textContent = price > 0 ? Math.round(price * ids[id]).toLocaleString() : '—';
-    });
-  });
-}
-
-const insTermsToggle = document.getElementById('ins-terms-toggle');
-if(insTermsToggle){
-  insTermsToggle.addEventListener('click', (e) => {
-    e.preventDefault();
-    const textEl = document.getElementById('ins-terms-text');
-    textEl.style.display = textEl.style.display === 'none' ? 'block' : 'none';
-  });
-}
-
 // --- Профили муштарӣ (вуруд/баромадан) ---
 // ЭЗОҲ: PIN ҳеҷ гоҳ дар шакли аслӣ фиристода намешавад — пеш аз фиристодан бо SHA-256 хеш карда мешавад.
 const PROFILE_SALT = 'somonmobi_2026_secure_salt_v1';
@@ -993,7 +873,7 @@ renderProfileButton();
 <script>
 const translations = {
   tg: {
-    nav_catalog:"Телефонҳо", nav_marketplace:"Эълонҳо", nav_insurance:"Суғурта", nav_how:"Тартиби кор", nav_contact:"Тамос", menu_h:"Меню",
+    nav_catalog:"Телефонҳо", nav_marketplace:"Эълонҳо", nav_how:"Тартиби кор", nav_contact:"Тамос", menu_h:"Меню",
     mk_kicker:"Эълонҳои савдогарон", mk_h2:"Дигар мағозаҳо телефони худро ин ҷо мефурӯшанд",
     mk_p:"Ин феҳрист аз тарафи худи савдогарон пур мешавад. SOMONmobi онҳоро тафтиш намекунад — пеш аз харид бо фурӯшанда мустақим тамос гиред.",
     mk_add_btn:"+ Телефони худро илова кунед", mk_form_title:"Маълумоти телефони худро дароред",
@@ -1001,14 +881,13 @@ const translations = {
     mk_lbl_model:"Номи телефон (модел)", mk_lbl_price:"Нарх (сомонӣ)", mk_lbl_desc:"Тавсиф (ҳолат, ранг ва ғайра)", mk_lbl_image:"Сурати телефон (ихтиёрӣ)", mk_image_hint:"То 4 расм метавонед интихоб кунед",
     mk_submit:"Эълонро нашр кун", mk_loading:"Эълонҳо бор мешаванд...", mk_empty:"Ҳанӯз ҳеҷ эълоне нест — аввалин шавед!",
     nav_cta:"Тамос гирифтан",
-    hero_eyebrow:"Мағоза ва хизмати ҳифзи телефон",
-    hero_h1:"Телефони аслӣ бихаред — бо ҳифзи худаш",
-    hero_p:"SOMONmobi ҳам телефон мефурӯшад, ҳам онро ҳифз мекунад. Агар экран шиканад ё об афтад, дар давоми 6 моҳ таъмирро мо пардохт мекунем.",
-    hero_btn1:"Каталогро дидан", hero_btn2:"Планҳои суғурта",
-    stat1:"телефони фурӯхташуда", stat2:"ҳифзи ройгон", stat3:"кафолати расмӣ",
+    hero_eyebrow:"Мағозаи телефон ва аксессуар",
+    hero_h1:"Телефонҳои аслӣ ва аксессуарҳо — дар як ҷо",
+    hero_p:"SOMONmobi телефонҳои нав ва истифодашуда, инчунин аксессуарҳо мефурӯшад. Ҳар телефон пеш аз фурӯш санҷида мешавад.",
+    hero_btn1:"Каталогро дидан", hero_btn2:"Бо мо тамос гиред",
     months_short:"моҳ", months_short2:"моҳ",
     catalog_kicker:"Каталог", catalog_h2:"Моделҳое, ки мо имрӯз дорем",
-    catalog_p:"Ҳар телефон пеш аз фурӯш аз санҷиши техникӣ мегузарад. Ҳангоми харид метавонед план барои ҳифз низ илова кунед.",
+    catalog_p:"Ҳар телефон пеш аз фурӯш аз санҷиши техникӣ мегузарад.",
     badge_new:"Нав дар қуттӣ", badge_popular:"Маъмултарин", badge_good_price:"Нархи мувофиқ",
     badge_good_sale:"Фурӯши хуб", badge_gaming:"Барои бозӣ", badge_reliable:"Арзон ва боэътимод",
     spec_iphone15:"Ранг: сиёҳ · Батарея: 100%", spec_s23:"Хотира: 256GB · Ранг: сиёҳ",
@@ -1017,38 +896,16 @@ const translations = {
     permonth1:"ё 537 с./моҳ", permonth2:"ё 425 с./моҳ", permonth3:"ё 192 с./моҳ",
     permonth4:"ё 355 с./моҳ", permonth5:"ё 283 с./моҳ", permonth6:"ё 258 с./моҳ",
     order_btn:"Фармоиш",
-    ins_kicker:"Ҳифзи телефон", ins_h2:"Планҳои суғуртаи телефон",
-    ins_p:"Нархро аз рӯи арзиши телефони худ ҳисоб кунед — шаффоф, бе ҳеҷ чизи пинҳон.",
-    plan1_name:"Асосӣ", plan1_desc:"Барои онҳое, ки танҳо аз шикастани экран метарсанд.",
-    plan1_li1:"<b>Шикастани экран</b> пӯшонида мешавад", plan1_li2:"Ду дархост дар як сол", plan1_li3:"Таъмир дар давоми 3 рӯз",
-    badge_popular2:"Маъмултарин",
-    ins_calc_label:"Нархи телефони шумо (сомонӣ)", ins_calc_hint:"Нархро дароред — суғурта худкор ҳисоб мешавад ↓",
-    plan_screen_name:"Танҳо экран", plan_screen_desc:"Барои онҳое, ки танҳо аз шикастани экран метарсанд.",
-    ins_period_6mo:" / 6 моҳ", ins_of_price:"аз нархи телефон", cov_screen:"Шикастани экран пӯшонида мешавад",
-    plan_full_name:"Суғуртаи пурра", plan_full_desc:"Экран, камера, корпус, об ва дигар зарари тасодуфӣ.",
-    ins_dur_6mo:"6 моҳ", ins_dur_1y:"1 сол", cov_camera:"Камера", cov_body:"Корпус", cov_other:"Дигар зарари тасодуфӣ",
-    ins_period_1y:" / 1 сол", ins_of_price2:"аз нархи телефон",
-    cov_screen2:"Шикастани экран", cov_water:"Зарари об", cov_damage:"Вайроншавии тасодуфӣ", cov_electric:"Зарари барқ/кӯтоҳшавӣ",
-    ins_exclusion:"⚠️ Гум шудан ё дуздии телефон дар ҳарду план дохил намешавад.",
-    ins_terms_link:"⚠️ Муҳим — шартҳои таъмир", ins_terms_text:"Таъмир танҳо аз тарафи SOMONmobi анҷом дода мешавад. Агар пеш аз баррасии мо телефон ба устои дигар бурда шавад ё кушода шавад, суғурта беэътибор дониста мешавад ва ҳеҷ гуна ҳақдорӣ вуҷуд надорад.",
-    plan2_name:"Пурра", plan2_desc:"Ҳифзи комил — экран, об, батарея ва боз дигар ҷузъҳо.",
-    plan2_li1:"<b>Экран, об, батарея</b> пӯшонида мешаванд", plan2_li2:"Дархости беохир дар давоми 6 моҳ",
-    plan2_li3:"Таъмир дар давоми 2 рӯз", plan2_li4:"Телефони муваққатӣ ҳангоми таъмир",
-    plan3_name:"Бизнес", plan3_desc:"Барои телефонҳои гаронбаҳо (iPhone, Samsung флагман).",
-    plan3_li1:"Ҳама намуди осеб пӯшонида мешавад", plan3_li2:"Дар сурати гум шудан — 50% арзиш баргардонида мешавад",
-    plan3_li3:"Таъмир дар давоми 24 соат",
-    per_month:"/ моҳ", per_month2:"/ моҳ", per_month3:"/ моҳ",
-    plan_choose:"Ин планро интихоб кун",
-    how_kicker:"Тартиби кор", how_h2:"Аз харид то ҳифз — роҳи сода",
-    how_p:"Хоҳед телефон харед, хоҳед танҳо ҳифз гиред — раванд якхела содда аст.",
-    step1_h:"Интихоб", step1_p:"Телефон ё планро аз каталог интихоб мекунед.",
+    how_kicker:"Тартиби кор", how_h2:"Харид — роҳи сода",
+    how_p:"Телефон ё аксессуарро интихоб кунед — боқиашро мо ҳал мекунем.",
+    step1_h:"Интихоб", step1_p:"Телефон ё аксессуарро аз каталог интихоб мекунед.",
     step2_h:"Тасдиқ", step2_p:"Дар Telegram ё бо занг фармоишро тасдиқ мекунед.",
-    step3_h:"Гирифтан", step3_p:"Телефон ба даст мерасад, ҳифз фаъол мешавад.",
-    step4_h:"Дархости таъмир", step4_p:"Агар воқеае рӯй диҳад, ба мо хабар медиҳед.",
-    cta_h2:"Телефон ва ҳифзи онро якҷоя гиред", cta_p:"Дар Telegram ба мо нависед — 2 дақиқа вақт мегирад.",
+    step3_h:"Гирифтан", step3_p:"Телефонро дар мағоза мегиред ё ба шумо мерасонем.",
+    step4_h:"Ёрӣ", step4_p:"Агар саволе бошад, ба мо нависед — ёрӣ медиҳем.",
+    cta_h2:"Телефон ё аксессуар лозим аст?", cta_p:"Дар Telegram ба мо нависед — 2 дақиқа вақт мегирад.",
     cta_btn:"Дар Telegram нависед",
-    foot_desc:"Мағоза ва хизмати ҳифзи телефон дар Тоҷикистон. Мо телефонро мефурӯшем ва онро ҳифз мекунем.",
-    foot_shop_h:"Мағоза", nav_catalog2:"Телефонҳо", nav_insurance2:"Суғурта", nav_how2:"Тартиби кор",
+    foot_desc:"Мағозаи телефон ва аксессуар дар Тоҷикистон. Телефонҳои нав ва истифодашуда.",
+    foot_shop_h:"Мағоза", nav_catalog2:"Телефонҳо", nav_how2:"Тартиби кор",
     foot_contact_h:"Тамос", foot_address_h:"Суроға",
     foot_address1:"ш. Душанбе, н. Шоҳмансур, маркази савдои «САДБАРГ», мағозаи SOMON", foot_hours:"Ҳар рӯз, 9:00–20:00",
     foot_bottom:"© 2026 SOMONmobi. Ҳамаи ҳуқуқҳо ҳифз шудаанд.",
@@ -1058,7 +915,7 @@ const translations = {
     profile_logout:"Баромадан"
   },
   ru: {
-    nav_catalog:"Телефоны", nav_marketplace:"Объявления", nav_insurance:"Страховка", nav_how:"Как это работает", nav_contact:"Контакты", menu_h:"Меню",
+    nav_catalog:"Телефоны", nav_marketplace:"Объявления", nav_how:"Как это работает", nav_contact:"Контакты", menu_h:"Меню",
     mk_kicker:"Объявления продавцов", mk_h2:"Другие магазины продают свои телефоны здесь",
     mk_p:"Этот список заполняется самими продавцами. SOMONmobi их не проверяет — перед покупкой свяжитесь с продавцом напрямую.",
     mk_add_btn:"+ Добавить свой телефон", mk_form_title:"Введите данные о своём телефоне",
@@ -1066,14 +923,13 @@ const translations = {
     mk_lbl_model:"Модель телефона", mk_lbl_price:"Цена (сомони)", mk_lbl_desc:"Описание (состояние, цвет и т.д.)", mk_lbl_image:"Фото телефона (необязательно)", mk_image_hint:"Можно выбрать до 4 фото",
     mk_submit:"Опубликовать объявление", mk_loading:"Объявления загружаются...", mk_empty:"Пока нет объявлений — станьте первым!",
     nav_cta:"Связаться",
-    hero_eyebrow:"Магазин и защита телефона",
-    hero_h1:"Покупайте настоящий телефон — с защитой",
-    hero_p:"SOMONmobi продаёт телефоны и защищает их. Если экран разобьётся или телефон упадёт в воду, в течение 6 месяцев мы оплатим ремонт.",
-    hero_btn1:"Смотреть каталог", hero_btn2:"Планы страховки",
-    stat1:"проданных телефонов", stat2:"бесплатной защиты", stat3:"официальной гарантии",
+    hero_eyebrow:"Магазин телефонов и аксессуаров",
+    hero_h1:"Оригинальные телефоны и аксессуары — в одном месте",
+    hero_p:"SOMONmobi продаёт новые и б/у телефоны, а также аксессуары. Каждый телефон проверяется перед продажей.",
+    hero_btn1:"Смотреть каталог", hero_btn2:"Связаться с нами",
     months_short:"мес.", months_short2:"мес.",
     catalog_kicker:"Каталог", catalog_h2:"Модели, которые есть у нас сегодня",
-    catalog_p:"Каждый телефон перед продажей проходит техническую проверку. При покупке можно сразу добавить план защиты.",
+    catalog_p:"Каждый телефон перед продажей проходит техническую проверку.",
     badge_new:"Новый в коробке", badge_popular:"Популярный", badge_good_price:"Хорошая цена",
     badge_good_sale:"Хорошая скидка", badge_gaming:"Для игр", badge_reliable:"Дёшево и надёжно",
     spec_iphone15:"Цвет: чёрный · Батарея: 100%", spec_s23:"Память: 256GB · Цвет: чёрный",
@@ -1082,38 +938,16 @@ const translations = {
     permonth1:"или 537 с./мес.", permonth2:"или 425 с./мес.", permonth3:"или 192 с./мес.",
     permonth4:"или 355 с./мес.", permonth5:"или 283 с./мес.", permonth6:"или 258 с./мес.",
     order_btn:"Заказать",
-    ins_kicker:"Защита телефона", ins_h2:"Планы страховки телефона",
-    ins_p:"Рассчитайте стоимость исходя из цены вашего телефона — прозрачно, без скрытых условий.",
-    plan1_name:"Базовый", plan1_desc:"Для тех, кто боится только разбить экран.",
-    plan1_li1:"<b>Разбитый экран</b> покрывается", plan1_li2:"Два обращения в год", plan1_li3:"Ремонт в течение 3 дней",
-    badge_popular2:"Популярный",
-    ins_calc_label:"Цена вашего телефона (сомони)", ins_calc_hint:"Введите цену — страховка рассчитается автоматически ↓",
-    plan_screen_name:"Только экран", plan_screen_desc:"Для тех, кто боится только разбить экран.",
-    ins_period_6mo:" / 6 мес.", ins_of_price:"от цены телефона", cov_screen:"Разбитый экран покрывается",
-    plan_full_name:"Полная страховка", plan_full_desc:"Экран, камера, корпус, вода и другие случайные повреждения.",
-    ins_dur_6mo:"6 мес.", ins_dur_1y:"1 год", cov_camera:"Камера", cov_body:"Корпус", cov_other:"Другие случайные повреждения",
-    ins_period_1y:" / 1 год", ins_of_price2:"от цены телефона",
-    cov_screen2:"Разбитый экран", cov_water:"Повреждение водой", cov_damage:"Случайное повреждение", cov_electric:"Повреждение от короткого замыкания",
-    ins_exclusion:"⚠️ Утеря или кража телефона не покрывается ни одним из планов.",
-    ins_terms_link:"⚠️ Важно — условия ремонта", ins_terms_text:"Ремонт производится только специалистами SOMONmobi. Если телефон до нашей оценки был передан другому мастеру или вскрыт, страховка считается недействительной и никакая компенсация не выплачивается.",
-    plan2_name:"Полный", plan2_desc:"Полная защита — экран, вода, батарея и другие детали.",
-    plan2_li1:"<b>Экран, вода, батарея</b> покрываются", plan2_li2:"Неограниченные обращения в течение 6 месяцев",
-    plan2_li3:"Ремонт в течение 2 дней", plan2_li4:"Временный телефон на время ремонта",
-    plan3_name:"Бизнес", plan3_desc:"Для дорогих телефонов (iPhone, Samsung флагман).",
-    plan3_li1:"Любой вид повреждения покрывается", plan3_li2:"В случае утери — возврат 50% стоимости",
-    plan3_li3:"Ремонт в течение 24 часов",
-    per_month:"/ мес.", per_month2:"/ мес.", per_month3:"/ мес.",
-    plan_choose:"Выбрать этот план",
-    how_kicker:"Как это работает", how_h2:"От покупки до защиты — простой путь",
-    how_p:"Хотите купить телефон, хотите взять только защиту — процесс одинаково прост.",
-    step1_h:"Выбор", step1_p:"Выбираете телефон или план из каталога.",
+    how_kicker:"Как это работает", how_h2:"Покупка — это просто",
+    how_p:"Выберите телефон или аксессуар — остальное мы берём на себя.",
+    step1_h:"Выбор", step1_p:"Выбираете телефон или аксессуар в каталоге.",
     step2_h:"Подтверждение", step2_p:"Подтверждаете заказ в Telegram или по звонку.",
-    step3_h:"Получение", step3_p:"Телефон доставляется, защита активируется.",
-    step4_h:"Обращение по ремонту", step4_p:"Если что-то случится, сообщаете нам.",
-    cta_h2:"Получите телефон и его защиту вместе", cta_p:"Напишите нам в Telegram — это займёт 2 минуты.",
+    step3_h:"Получение", step3_p:"Забираете телефон в магазине или мы доставим его вам.",
+    step4_h:"Поддержка", step4_p:"Если есть вопросы — напишите нам, мы поможем.",
+    cta_h2:"Нужен телефон или аксессуар?", cta_p:"Напишите нам в Telegram — это займёт 2 минуты.",
     cta_btn:"Написать в Telegram",
-    foot_desc:"Магазин и служба защиты телефонов в Таджикистане. Мы продаём телефоны и защищаем их.",
-    foot_shop_h:"Магазин", nav_catalog2:"Телефоны", nav_insurance2:"Страховка", nav_how2:"Как это работает",
+    foot_desc:"Магазин телефонов и аксессуаров в Таджикистане. Новые и б/у телефоны.",
+    foot_shop_h:"Магазин", nav_catalog2:"Телефоны", nav_how2:"Как это работает",
     foot_contact_h:"Контакты", foot_address_h:"Адрес",
     foot_address1:"г. Душанбе, р-н Шохмансур, ТЦ «САДБАРГ», магазин SOMON", foot_hours:"Каждый день, 9:00–20:00",
     foot_bottom:"© 2026 SOMONmobi. Все права защищены.",
@@ -1123,7 +957,7 @@ const translations = {
     profile_logout:"Выйти"
   },
   en: {
-    nav_catalog:"Phones", nav_marketplace:"Listings", nav_insurance:"Insurance", nav_how:"How it works", nav_contact:"Contact", menu_h:"Menu",
+    nav_catalog:"Phones", nav_marketplace:"Listings", nav_how:"How it works", nav_contact:"Contact", menu_h:"Menu",
     mk_kicker:"Seller listings", mk_h2:"Other shops sell their phones here",
     mk_p:"This list is filled in by sellers themselves. SOMONmobi does not verify them — contact the seller directly before buying.",
     mk_add_btn:"+ List your phone", mk_form_title:"Enter your phone's details",
@@ -1131,14 +965,13 @@ const translations = {
     mk_lbl_model:"Phone model", mk_lbl_price:"Price (somoni)", mk_lbl_desc:"Description (condition, color, etc.)", mk_lbl_image:"Phone photo (optional)", mk_image_hint:"You can select up to 4 photos",
     mk_submit:"Publish listing", mk_loading:"Loading listings...", mk_empty:"No listings yet — be the first!",
     nav_cta:"Get in touch",
-    hero_eyebrow:"Phone store and protection service",
-    hero_h1:"Buy a genuine phone — with protection built in",
-    hero_p:"SOMONmobi sells phones and protects them. If the screen cracks or it's dropped in water, we cover the repair for up to 6 months.",
-    hero_btn1:"View catalog", hero_btn2:"Insurance plans",
-    stat1:"phones sold", stat2:"free protection", stat3:"official warranty",
+    hero_eyebrow:"Phone and accessories store",
+    hero_h1:"Genuine phones and accessories — all in one place",
+    hero_p:"SOMONmobi sells new and used phones, plus accessories. Every phone is checked before sale.",
+    hero_btn1:"View catalog", hero_btn2:"Contact us",
     months_short:"mo", months_short2:"mo",
     catalog_kicker:"Catalog", catalog_h2:"Models we have in stock today",
-    catalog_p:"Every phone passes a technical check before sale. You can add a protection plan right at checkout.",
+    catalog_p:"Every phone passes a technical check before sale.",
     badge_new:"New in box", badge_popular:"Most popular", badge_good_price:"Great price",
     badge_good_sale:"Great deal", badge_gaming:"For gaming", badge_reliable:"Cheap and reliable",
     spec_iphone15:"Color: black · Battery: 100%", spec_s23:"Storage: 256GB · Color: black",
@@ -1147,38 +980,16 @@ const translations = {
     permonth1:"or 537 s./mo", permonth2:"or 425 s./mo", permonth3:"or 192 s./mo",
     permonth4:"or 355 s./mo", permonth5:"or 283 s./mo", permonth6:"or 258 s./mo",
     order_btn:"Order",
-    ins_kicker:"Phone protection", ins_h2:"Phone insurance plans",
-    ins_p:"Calculate the price based on your phone's value — transparent, with nothing hidden.",
-    plan1_name:"Basic", plan1_desc:"For those who only worry about a cracked screen.",
-    plan1_li1:"<b>Cracked screen</b> is covered", plan1_li2:"Two claims per year", plan1_li3:"Repair within 3 days",
-    badge_popular2:"Most popular",
-    ins_calc_label:"Your phone's price (somoni)", ins_calc_hint:"Enter the price — insurance is calculated automatically ↓",
-    plan_screen_name:"Screen only", plan_screen_desc:"For those who only worry about a cracked screen.",
-    ins_period_6mo:" / 6 months", ins_of_price:"of phone price", cov_screen:"Cracked screen is covered",
-    plan_full_name:"Full insurance", plan_full_desc:"Screen, camera, body, water and other accidental damage.",
-    ins_dur_6mo:"6 months", ins_dur_1y:"1 year", cov_camera:"Camera", cov_body:"Body", cov_other:"Other accidental damage",
-    ins_period_1y:" / 1 year", ins_of_price2:"of phone price",
-    cov_screen2:"Cracked screen", cov_water:"Water damage", cov_damage:"Accidental damage", cov_electric:"Electrical/short-circuit damage",
-    ins_exclusion:"⚠️ Loss or theft of the phone is not covered by either plan.",
-    ins_terms_link:"⚠️ Important — repair terms", ins_terms_text:"Repairs are carried out only by SOMONmobi technicians. If the phone is taken to another repair shop or opened before our assessment, the insurance is considered void and no compensation will be paid.",
-    plan2_name:"Full", plan2_desc:"Complete protection — screen, water, battery and more.",
-    plan2_li1:"<b>Screen, water, battery</b> covered", plan2_li2:"Unlimited claims for 6 months",
-    plan2_li3:"Repair within 2 days", plan2_li4:"Loaner phone during repair",
-    plan3_name:"Business", plan3_desc:"For high-end phones (iPhone, Samsung flagship).",
-    plan3_li1:"Any type of damage is covered", plan3_li2:"If lost — 50% of the value is refunded",
-    plan3_li3:"Repair within 24 hours",
-    per_month:"/ mo", per_month2:"/ mo", per_month3:"/ mo",
-    plan_choose:"Choose this plan",
-    how_kicker:"How it works", how_h2:"From purchase to protection — a simple path",
-    how_p:"Whether you buy a phone or just get protection, the process is equally simple.",
-    step1_h:"Choose", step1_p:"Pick a phone or plan from the catalog.",
+    how_kicker:"How it works", how_h2:"Buying is simple",
+    how_p:"Pick a phone or an accessory — we take care of the rest.",
+    step1_h:"Choose", step1_p:"Pick a phone or an accessory from the catalog.",
     step2_h:"Confirm", step2_p:"Confirm the order on Telegram or by phone call.",
-    step3_h:"Receive", step3_p:"The phone is delivered, protection is activated.",
-    step4_h:"File a claim", step4_p:"If something happens, you let us know.",
-    cta_h2:"Get your phone and its protection together", cta_p:"Message us on Telegram — it takes 2 minutes.",
+    step3_h:"Receive", step3_p:"Pick up your phone at the store, or we deliver it to you.",
+    step4_h:"Support", step4_p:"Any questions? Message us and we'll help.",
+    cta_h2:"Need a phone or an accessory?", cta_p:"Message us on Telegram — it takes 2 minutes.",
     cta_btn:"Message on Telegram",
-    foot_desc:"A phone store and protection service in Tajikistan. We sell phones and we protect them.",
-    foot_shop_h:"Shop", nav_catalog2:"Phones", nav_insurance2:"Insurance", nav_how2:"How it works",
+    foot_desc:"A phone and accessories store in Tajikistan. New and used phones.",
+    foot_shop_h:"Shop", nav_catalog2:"Phones", nav_how2:"How it works",
     foot_contact_h:"Contact", foot_address_h:"Address",
     foot_address1:"Dushanbe, Shohmansur district, SADBARG shopping center, SOMON shop", foot_hours:"Every day, 9:00–20:00",
     foot_bottom:"© 2026 SOMONmobi. All rights reserved.",
