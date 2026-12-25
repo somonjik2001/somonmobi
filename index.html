@@ -227,6 +227,54 @@
   .chat-dial.open .chat-dial-tg{transition-delay:.05s;}
   .chat-dial-item:hover{transform:scale(1.08);}
 
+
+  /* product detail sheet */
+  [data-product]{cursor:pointer;}
+  .pd-overlay{position:fixed; inset:0; z-index:350; background:rgba(0,0,0,.36); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; visibility:hidden; transition:opacity .25s, visibility 0s linear .25s;}
+  .pd-overlay.open{opacity:1; visibility:visible; transition:opacity .25s;}
+  .pd-sheet{position:relative; background:#fff; border-radius:22px; width:100%; max-width:920px; max-height:calc(100vh - 48px); overflow-y:auto; display:grid; grid-template-columns:1fr 1fr; box-shadow:0 30px 80px rgba(0,0,0,.25); transform:translateY(24px) scale(.98); transition:transform .3s cubic-bezier(.2,.8,.2,1);}
+  .pd-overlay.open .pd-sheet{transform:none;}
+  .pd-close{position:absolute; top:16px; right:16px; z-index:2; width:36px; height:36px; border-radius:50%; border:none; background:var(--bg); color:var(--mute); font-size:22px; line-height:1; cursor:pointer;}
+  .pd-close:hover{color:var(--ink);}
+  .pd-media{background:var(--bg); display:flex; align-items:center; justify-content:center; padding:48px 32px; min-height:420px; border-radius:22px 0 0 22px;}
+  .pd-media svg{height:340px; width:auto; filter:drop-shadow(0 24px 24px rgba(0,0,0,.16));}
+  .pd-media img{max-width:100%; max-height:360px; object-fit:contain; mix-blend-mode:multiply;}
+  .pd-media.pd-white{background:#fff;}
+  .pd-info{padding:44px 40px 36px; display:flex; flex-direction:column; gap:6px;}
+  .pd-badge{font-size:13px; font-weight:600; color:var(--orange);}
+  .pd-name{font-size:32px; line-height:1.1; font-weight:600; letter-spacing:-.02em;}
+  .pd-sub{font-size:16px; color:var(--mute); margin-top:4px;}
+  .pd-price{font-size:24px; font-weight:600; margin-top:16px;}
+  .pd-price small{display:block; font-size:14px; font-weight:400; color:var(--mute); margin-top:2px;}
+  .pd-stock{display:flex; align-items:center; gap:8px; font-size:14px; color:#1D7D3A; margin-top:10px;}
+  .pd-stock::before{content:""; width:8px; height:8px; border-radius:50%; background:#30B04A;}
+  .pd-desc{font-size:16px; color:var(--ink); margin-top:16px;}
+  .pd-specs-h{font-size:13px; color:var(--mute); margin-top:22px; margin-bottom:4px;}
+  .pd-specs{border-top:1px solid var(--line);}
+  .pd-specs div{display:flex; justify-content:space-between; gap:18px; padding:11px 0; border-bottom:1px solid var(--line); font-size:14px;}
+  .pd-specs dt{color:var(--mute);}
+  .pd-specs dd{text-align:right; font-weight:500;}
+  .pd-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:24px;}
+  .pd-actions .btn{flex:1 1 auto;}
+  .pd-note{font-size:12px; color:var(--mute); margin-top:14px;}
+  body.pd-open{overflow:hidden;}
+  @media(max-width:760px){
+    .pd-overlay{padding:0; align-items:flex-end;}
+    .pd-sheet{grid-template-columns:1fr; max-height:92vh; border-radius:22px 22px 0 0; transform:translateY(100%);}
+    .pd-media{border-radius:22px 22px 0 0; min-height:300px; padding:40px 24px 28px;}
+    .pd-media svg{height:240px;}
+    .pd-media img{max-height:250px;}
+    .pd-info{padding:26px 22px calc(28px + env(safe-area-inset-bottom, 0px));}
+    .pd-name{font-size:28px;}
+  }
+
+  /* New Year greeting: shown from 15 Dec to 5 Jan only (see script at the end) */
+  .ny-bar{display:none; position:relative; background:linear-gradient(90deg,#0B3D2E,#14532D 50%,#0B3D2E); color:#fff; text-align:center; font-size:14px; padding:10px 48px; letter-spacing:0;}
+  body.ny-on .ny-bar{display:block;}
+  .ny-bar b{font-weight:600; color:#FFD66B;}
+  .ny-close{position:absolute; right:12px; top:50%; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; border:none; background:rgba(255,255,255,.14); color:#fff; font-size:16px; line-height:1; cursor:pointer;}
+  .ny-snow{position:fixed; inset:0; pointer-events:none; z-index:60;}
+
   @media(max-width:900px){
     .nav-links,.nav-phone{display:none;}
     .foot-grid{grid-template-columns:1fr 1fr;}
@@ -257,6 +305,7 @@
 </head>
 <body>
 
+<div class="ny-bar" id="ny-bar" role="note"><span data-i18n="ny_text">🎄 <b>Соли нав муборак!</b> SOMONmobi ба шумо соли пур аз шодӣ орзу мекунад.</span><button class="ny-close" id="ny-close" type="button" aria-label="Пӯшидан">&times;</button></div>
 <header>
   <div class="nav wrap">
     <div class="nav-left">
@@ -364,7 +413,7 @@
     <div class="paddles"><button class="paddle" type="button" data-shelf="shelf-phones" data-dir="-1" aria-label="Пеш">&#8249;</button><button class="paddle" type="button" data-shelf="shelf-phones" data-dir="1" aria-label="Баъд">&#8250;</button></div>
   </div>
   <div class="shelf" id="shelf-phones">
-      <article class="p-card">
+      <article class="p-card" data-product="iphone15" tabindex="0" role="button">
         <span class="p-badge" data-i18n="badge_new">Нав дар қуттӣ</span>
         <div class="p-name">iPhone 15, 128GB</div>
         <div class="p-spec" data-i18n="spec_iphone15">Ранг: сиёҳ · Батарея: 100%</div>
@@ -374,7 +423,7 @@
           <a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a>
         </div>
       </article>
-      <article class="p-card">
+      <article class="p-card" data-product="s23" tabindex="0" role="button">
         <span class="p-badge" data-i18n="badge_popular">Маъмултарин</span>
         <div class="p-name">Samsung Galaxy S23</div>
         <div class="p-spec" data-i18n="spec_s23">Хотира: 256GB · Ранг: сиёҳ</div>
@@ -384,7 +433,7 @@
           <a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a>
         </div>
       </article>
-      <article class="p-card">
+      <article class="p-card" data-product="note13" tabindex="0" role="button">
         <span class="p-badge" data-i18n="badge_good_price">Нархи мувофиқ</span>
         <div class="p-name">Xiaomi Redmi Note 13</div>
         <div class="p-spec" data-i18n="spec_note13">Хотира: 128GB · Батарея: 5000 mAh</div>
@@ -394,7 +443,7 @@
           <a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a>
         </div>
       </article>
-      <article class="p-card">
+      <article class="p-card" data-product="iphone13" tabindex="0" role="button">
         <span class="p-badge" data-i18n="badge_good_sale">Фурӯши хуб</span>
         <div class="p-name">iPhone 13, 128GB</div>
         <div class="p-spec" data-i18n="spec_iphone13">Зарф: 90–92% · Нимшаффоф</div>
@@ -404,7 +453,7 @@
           <a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a>
         </div>
       </article>
-      <article class="p-card">
+      <article class="p-card" data-product="a54" tabindex="0" role="button">
         <span class="p-badge" data-i18n="badge_gaming">Барои бозӣ</span>
         <div class="p-name">Samsung Galaxy A54</div>
         <div class="p-spec" data-i18n="spec_a54">Хотира: 256GB · Экран: 120Hz</div>
@@ -414,7 +463,7 @@
           <a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a>
         </div>
       </article>
-      <article class="p-card">
+      <article class="p-card" data-product="pocox6" tabindex="0" role="button">
         <span class="p-badge" data-i18n="badge_reliable">Арзон ва боэътимод</span>
         <div class="p-name">Xiaomi Poco X6</div>
         <div class="p-spec" data-i18n="spec_pocox6">Хотира: 256GB · Зарядкунии тез</div>
@@ -432,7 +481,7 @@
     <h2><span data-i18n="acc_a">Аксессуарҳо.</span> <span class="mute" data-i18n="acc_b">Чизҳои хурде, ки ҳар рӯз ба кор меоянд.</span></h2>
   </div>
   <div class="shelf" id="shelf-acc">
-      <article class="acc-card">
+      <article class="acc-card" data-product="airtag" tabindex="0" role="button">
         <div class="acc-img"><img class="acc-round" src="assets/images/airtag-white.png" alt="Apple AirTag" loading="lazy"></div>
         <div class="acc-body">
           <span class="p-badge" data-i18n="acc_airtag_badge">Ғилоф тӯҳфа</span>
@@ -441,7 +490,7 @@
           <div class="p-bottom"><div class="p-price">349 с.</div><a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a></div>
         </div>
       </article>
-      <article class="acc-card">
+      <article class="acc-card" data-product="onyx" tabindex="0" role="button">
         <div class="acc-img"><img src="assets/images/onyx-white.jpg" alt="Onyx" loading="lazy"></div>
         <div class="acc-body">
           <span class="p-badge" data-i18n="acc_onyx_badge">Бедоркунанда бо ларзиш</span>
@@ -559,6 +608,28 @@
     <div class="foot-bottom" data-i18n="foot_bottom">© 2026 SOMONmobi. Ҳамаи ҳуқуқҳо ҳифз шудаанд.</div>
   </div>
 </footer>
+
+<div class="pd-overlay" id="pd-overlay" aria-hidden="true">
+  <div class="pd-sheet" role="dialog" aria-modal="true" aria-labelledby="pd-name">
+    <button class="pd-close" id="pd-close" type="button" aria-label="Пӯшидан">&times;</button>
+    <div class="pd-media" id="pd-media"></div>
+    <div class="pd-info">
+      <span class="pd-badge" id="pd-badge"></span>
+      <h2 class="pd-name" id="pd-name"></h2>
+      <p class="pd-sub" id="pd-sub"></p>
+      <div class="pd-price" id="pd-price"></div>
+      <div class="pd-stock" data-i18n="pd_stock">Дар мағоза ҳаст</div>
+      <p class="pd-desc" id="pd-desc"></p>
+      <div class="pd-specs-h" data-i18n="pd_specs">Хусусиятҳо</div>
+      <dl class="pd-specs" id="pd-specs"></dl>
+      <div class="pd-actions">
+        <a class="btn btn-gold" id="pd-wa" href="https://wa.me/992555600000" target="_blank" rel="noopener" data-i18n="pd_order_wa">Фармоиш дар WhatsApp</a>
+        <a class="btn btn-line" href="https://t.me/somonmobi" target="_blank" rel="noopener" data-i18n="pd_order_tg">Telegram</a>
+      </div>
+      <p class="pd-note" data-i18n="pd_note">Тафсилот ва мавҷудиятро дар WhatsApp ё Telegram пурсед.</p>
+    </div>
+  </div>
+</div>
 
 <div class="modal-overlay" id="profile-modal">
   <div class="modal-box">
@@ -924,6 +995,8 @@ const translations = {
     foot_bottom:"© 2026 SOMONmobi. Ҳамаи ҳуқуқҳо ҳифз шудаанд.",
     foot_instagram:"Instagram: @somonmobi",
     store_h:"Мағоза.", store_sub:"Роҳи осонтарини харидани телефон ва аксессуари дилхоҳатон.", help_h:"Ёрӣ лозим?", help_link:"Ба мутахассис нависед", visit_h:"Ба мағоза биёед", visit_link:"«САДБАРГ», Душанбе", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Аксессуарҳо", cat_mk:"Эълонҳо", cat_contact:"Тамос", latest_a:"Навтаринҳо.", latest_b:"Телефонҳое, ки имрӯз дар мағоза ҳастанд.", acc_a:"Аксессуарҳо.", acc_b:"Чизҳои хурде, ки ҳар рӯз ба кор меоянд.", acc_airtag_badge:"Ғилоф тӯҳфа", acc_airtag_desc:"Барои калид, сумка ва мошин.", acc_onyx_badge:"Бедоркунанда бо ларзиш", acc_onyx_name:"Дастпонаи Onyx", acc_onyx_desc:"Бе садо, бо ларзиш, соати LED.", mk_a:"Эълонҳо.", how_a:"Чаро SOMONmobi.", 
+    pd_stock:"Дар мағоза ҳаст", pd_specs:"Хусусиятҳо", pd_order_wa:"Фармоиш дар WhatsApp", pd_order_tg:"Telegram", pd_note:"Тафсилот ва мавҷудиятро дар WhatsApp ё Telegram пурсед.", 
+    ny_text:"🎄 <b>Соли нав муборак!</b> SOMONmobi ба шумо соли пур аз шодӣ орзу мекунад.", 
     profile_title:"Профил", profile_lbl_name:"Ном ва насаб", profile_lbl_phone:"Рақами телефон",
     profile_lbl_pin:"Коди 4-рақама", profile_submit:"Вуруд", profile_welcome:"Хуш омадед, ",
     profile_logout:"Баромадан"
@@ -967,6 +1040,8 @@ const translations = {
     foot_bottom:"© 2026 SOMONmobi. Все права защищены.",
     foot_instagram:"Instagram: @somonmobi",
     store_h:"Магазин.", store_sub:"Самый простой способ купить нужный телефон и аксессуары.", help_h:"Нужна помощь?", help_link:"Напишите специалисту", visit_h:"Приходите в магазин", visit_link:"ТЦ «САДБАРГ», Душанбе", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Аксессуары", cat_mk:"Объявления", cat_contact:"Контакты", latest_a:"Новинки.", latest_b:"Телефоны, которые сегодня есть в магазине.", acc_a:"Аксессуары.", acc_b:"Мелочи, которые пригождаются каждый день.", acc_airtag_badge:"Чехол в подарок", acc_airtag_desc:"Для ключей, сумки и машины.", acc_onyx_badge:"Будильник с вибрацией", acc_onyx_name:"Браслет Onyx", acc_onyx_desc:"Без звука, с вибрацией, LED-часы.", mk_a:"Объявления.", how_a:"Почему SOMONmobi.", 
+    pd_stock:"Есть в магазине", pd_specs:"Характеристики", pd_order_wa:"Заказать в WhatsApp", pd_order_tg:"Telegram", pd_note:"Детали и наличие уточняйте в WhatsApp или Telegram.", 
+    ny_text:"🎄 <b>С Новым годом!</b> SOMONmobi желает вам счастливого года.", 
     profile_title:"Профиль", profile_lbl_name:"Имя и фамилия", profile_lbl_phone:"Номер телефона",
     profile_lbl_pin:"4-значный код", profile_submit:"Войти", profile_welcome:"Добро пожаловать, ",
     profile_logout:"Выйти"
@@ -1010,6 +1085,8 @@ const translations = {
     foot_bottom:"© 2026 SOMONmobi. All rights reserved.",
     foot_instagram:"Instagram: @somonmobi",
     store_h:"Store.", store_sub:"The easiest way to get the phone and accessories you want.", help_h:"Need help?", help_link:"Message a specialist", visit_h:"Visit the store", visit_link:"SADBARG, Dushanbe", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Accessories", cat_mk:"Listings", cat_contact:"Contact", latest_a:"New in.", latest_b:"Phones in store today.", acc_a:"Accessories.", acc_b:"Small things you'll use every day.", acc_airtag_badge:"Free case", acc_airtag_desc:"For keys, bags and cars.", acc_onyx_badge:"Vibrating alarm", acc_onyx_name:"Onyx band", acc_onyx_desc:"Silent, vibrating, LED clock.", mk_a:"Listings.", how_a:"Why SOMONmobi.", 
+    pd_stock:"In stock at the store", pd_specs:"Specs", pd_order_wa:"Order on WhatsApp", pd_order_tg:"Telegram", pd_note:"Ask about details and availability on WhatsApp or Telegram.", 
+    ny_text:"🎄 <b>Happy New Year!</b> SOMONmobi wishes you a joyful year.", 
     profile_title:"Profile", profile_lbl_name:"Full name", profile_lbl_phone:"Phone number",
     profile_lbl_pin:"4-digit code", profile_submit:"Log in", profile_welcome:"Welcome, ",
     profile_logout:"Log out"
@@ -1132,6 +1209,86 @@ document.querySelectorAll('.paddle').forEach(btn => {
     if(shelf) shelf.scrollBy({ left: Number(btn.dataset.dir) * Math.min(shelf.clientWidth * 0.8, 720), behavior: 'smooth' });
   });
 });
+</script>
+
+
+<script>
+if(typeof escapeHtml !== 'function'){ window.escapeHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
+const PRODUCTS = {"iphone15": {"price": "6 450 с.", "monthly": "permonth1", "sub": {"tg": "128GB · сиёҳ · батарея 100%", "ru": "128GB · чёрный · батарея 100%", "en": "128GB · black · battery 100%"}, "desc": {"tg": "Нав дар қуттӣ. Экрани 6,1 дюйм бо Dynamic Island, камераи 48 МП ва пайвасти USB‑C.", "ru": "Новый, в коробке. Экран 6,1 дюйма с Dynamic Island, камера 48 Мп и разъём USB‑C.", "en": "New in box. 6.1-inch display with Dynamic Island, 48 MP camera and USB‑C."}, "specs": [[{"tg": "Экран", "ru": "Экран", "en": "Display"}, "6,1″ Super Retina XDR"], [{"tg": "Протсессор", "ru": "Процессор", "en": "Chip"}, "A16 Bionic"], [{"tg": "Камера", "ru": "Камера", "en": "Camera"}, "48 MP + 12 MP"], [{"tg": "Хотира", "ru": "Память", "en": "Storage"}, "128GB"], [{"tg": "Пайваст", "ru": "Разъём", "en": "Connector"}, "USB‑C"], [{"tg": "Ҳолат", "ru": "Состояние", "en": "Condition"}, {"tg": "Нав, батарея 100%", "ru": "Новый, батарея 100%", "en": "New, battery 100%"}]], "name": {"tg": "iPhone 15", "ru": "iPhone 15", "en": "iPhone 15"}}, "s23": {"price": "5 100 с.", "monthly": "permonth2", "sub": {"tg": "256GB · сиёҳ", "ru": "256GB · чёрный", "en": "256GB · black"}, "desc": {"tg": "Флагмани хурду тавоно: экрани 6,1 дюйм бо 120 Гц ва камераи 50 МП.", "ru": "Компактный флагман: экран 6,1 дюйма 120 Гц и камера 50 Мп.", "en": "A compact flagship: 6.1-inch 120 Hz display and a 50 MP camera."}, "specs": [[{"tg": "Экран", "ru": "Экран", "en": "Display"}, "6,1″ Dynamic AMOLED 2X, 120Hz"], [{"tg": "Протсессор", "ru": "Процессор", "en": "Chip"}, "Snapdragon 8 Gen 2"], [{"tg": "Камера", "ru": "Камера", "en": "Camera"}, "50 + 12 + 10 MP"], [{"tg": "Хотира", "ru": "Память", "en": "Storage"}, "256GB"], [{"tg": "Батарея", "ru": "Батарея", "en": "Battery"}, "3900 mAh"]], "name": {"tg": "Samsung Galaxy S23", "ru": "Samsung Galaxy S23", "en": "Samsung Galaxy S23"}}, "note13": {"price": "2 300 с.", "monthly": "permonth3", "sub": {"tg": "128GB · батарея 5000 mAh", "ru": "128GB · батарея 5000 mAh", "en": "128GB · 5000 mAh battery"}, "desc": {"tg": "Экрани калони AMOLED ва батареяи 5000 mAh бо нархи мувофиқ.", "ru": "Большой AMOLED-экран и батарея 5000 mAh по доступной цене.", "en": "A large AMOLED display and a 5000 mAh battery at a fair price."}, "specs": [[{"tg": "Экран", "ru": "Экран", "en": "Display"}, "6,67″ AMOLED, 120Hz"], [{"tg": "Хотира", "ru": "Память", "en": "Storage"}, "128GB"], [{"tg": "Батарея", "ru": "Батарея", "en": "Battery"}, "5000 mAh"]], "name": {"tg": "Xiaomi Redmi Note 13", "ru": "Xiaomi Redmi Note 13", "en": "Xiaomi Redmi Note 13"}}, "iphone13": {"price": "4 250 с.", "monthly": "permonth4", "sub": {"tg": "128GB · ҳолат 90–92%", "ru": "128GB · состояние 90–92%", "en": "128GB · condition 90–92%"}, "desc": {"tg": "iPhone-и истифодашуда дар ҳолати хуб. Пеш аз фурӯш санҷида шудааст.", "ru": "Б/у iPhone в хорошем состоянии. Проверен перед продажей.", "en": "A used iPhone in good condition. Checked before sale."}, "specs": [[{"tg": "Экран", "ru": "Экран", "en": "Display"}, "6,1″ Super Retina XDR"], [{"tg": "Протсессор", "ru": "Процессор", "en": "Chip"}, "A15 Bionic"], [{"tg": "Камера", "ru": "Камера", "en": "Camera"}, "12 MP + 12 MP"], [{"tg": "Хотира", "ru": "Память", "en": "Storage"}, "128GB"], [{"tg": "Ҳолат", "ru": "Состояние", "en": "Condition"}, "90–92%"]], "name": {"tg": "iPhone 13", "ru": "iPhone 13", "en": "iPhone 13"}}, "a54": {"price": "3 400 с.", "monthly": "permonth5", "sub": {"tg": "256GB · экрани 120Hz", "ru": "256GB · экран 120Hz", "en": "256GB · 120Hz display"}, "desc": {"tg": "Экрани ҳамвори 120 Гц, хотираи калон ва муҳофизат аз об ва чанг (IP67).", "ru": "Плавный экран 120 Гц, большая память и защита от воды и пыли (IP67).", "en": "A smooth 120 Hz display, plenty of storage and water and dust resistance (IP67)."}, "specs": [[{"tg": "Экран", "ru": "Экран", "en": "Display"}, "6,4″ Super AMOLED, 120Hz"], [{"tg": "Протсессор", "ru": "Процессор", "en": "Chip"}, "Exynos 1380"], [{"tg": "Камера", "ru": "Камера", "en": "Camera"}, "50 MP"], [{"tg": "Хотира", "ru": "Память", "en": "Storage"}, "256GB"], [{"tg": "Батарея", "ru": "Батарея", "en": "Battery"}, "5000 mAh"], [{"tg": "Муҳофизат", "ru": "Защита", "en": "Protection"}, "IP67"]], "name": {"tg": "Samsung Galaxy A54", "ru": "Samsung Galaxy A54", "en": "Samsung Galaxy A54"}}, "pocox6": {"price": "3 100 с.", "monthly": "permonth6", "sub": {"tg": "256GB · зарядкунии тез", "ru": "256GB · быстрая зарядка", "en": "256GB · fast charging"}, "desc": {"tg": "Тез ва боэътимод: экрани AMOLED 120 Гц ва зарядкунии тези 67 Вт.", "ru": "Быстрый и надёжный: AMOLED 120 Гц и быстрая зарядка 67 Вт.", "en": "Fast and reliable: 120 Hz AMOLED and 67 W fast charging."}, "specs": [[{"tg": "Экран", "ru": "Экран", "en": "Display"}, "6,67″ AMOLED, 120Hz"], [{"tg": "Хотира", "ru": "Память", "en": "Storage"}, "256GB"], [{"tg": "Батарея", "ru": "Батарея", "en": "Battery"}, "5100 mAh"], [{"tg": "Зарядка", "ru": "Зарядка", "en": "Charging"}, "67W"]], "name": {"tg": "Xiaomi Poco X6", "ru": "Xiaomi Poco X6", "en": "Xiaomi Poco X6"}}, "airtag": {"price": "349 с.", "img": "assets/images/airtag-white.png", "round": true, "sub": {"tg": "Барои калид, сумка ва мошин", "ru": "Для ключей, сумки и машины", "en": "For keys, bags and cars"}, "desc": {"tg": "AirTag-ро ба калид, сумка ё мошин гузоред ва ҷои онро дар барномаи «Локатор»-и iPhone бинед.", "ru": "Прикрепите AirTag к ключам, сумке или машине и смотрите, где они, в приложении «Локатор» на iPhone.", "en": "Attach AirTag to your keys, bag or car and see where they are in the Find My app on iPhone."}, "specs": [[{"tg": "Кор мекунад бо", "ru": "Работает с", "en": "Works with"}, "iPhone · Find My"], [{"tg": "Ҷустуҷӯи дақиқ", "ru": "Точный поиск", "en": "Precision Finding"}, "iPhone 11+"], [{"tg": "Батарея", "ru": "Батарея", "en": "Battery"}, {"tg": "CR2032, иваз мешавад", "ru": "CR2032, сменная", "en": "CR2032, replaceable"}], [{"tg": "Муҳофизат", "ru": "Защита", "en": "Protection"}, "IP67"], [{"tg": "Тӯҳфа", "ru": "Подарок", "en": "Gift"}, {"tg": "Ғилоф", "ru": "Чехол", "en": "Case"}]], "name": {"tg": "Apple AirTag", "ru": "Apple AirTag", "en": "Apple AirTag"}}, "onyx": {"price": "799 с.", "img": "assets/images/onyx-white.jpg", "sub": {"tg": "Бе садо, бо ларзиш, соати LED", "ru": "Без звука, с вибрацией, LED-часы", "en": "Silent, vibrating, LED clock"}, "desc": {"tg": "Дастпона шуморо бо ларзиш бедор мекунад, бе садо, то каси дигар бедор нашавад. Соати LED дар худи дастпона.", "ru": "Браслет будит вибрацией, без звука, чтобы не разбудить других. LED-часы прямо на браслете.", "en": "The band wakes you with vibration, not sound, so no one else wakes up. LED clock right on the band."}, "specs": [[{"tg": "Бедоркунӣ", "ru": "Будильник", "en": "Alarm"}, {"tg": "Бо ларзиш, бе садо", "ru": "Вибрация, без звука", "en": "Vibration, silent"}], [{"tg": "Соат", "ru": "Часы", "en": "Clock"}, "LED"]], "name": {"tg": "Дастпонаи Onyx", "ru": "Браслет Onyx", "en": "Onyx band"}}};
+(function(){
+  const overlay = document.getElementById('pd-overlay');
+  if(!overlay) return;
+  const $ = id => document.getElementById(id);
+  const L = v => (v && typeof v === 'object') ? (v[document.documentElement.lang] || v.tg) : v;
+  const ORDER = {tg:'Салом! Мехоҳам фармоиш диҳам: ', ru:'Здравствуйте! Хочу заказать: ', en:'Hello! I would like to order: '};
+  let lastFocus = null;
+  function open(id, card){
+    const p = PRODUCTS[id]; if(!p) return;
+    const lang = document.documentElement.lang;
+    const dict = (typeof translations !== 'undefined' && translations[lang]) || {};
+    const media = $('pd-media');
+    media.classList.toggle('pd-white', !!p.img);
+    if(p.img){ media.innerHTML = ''; const im = new Image(); im.src = p.img; im.alt = L(p.name); if(p.round) im.style.maxHeight = '280px'; media.appendChild(im); }
+    else { const art = card && card.querySelector('.p-art'); media.innerHTML = art ? art.innerHTML : ''; }
+    const badge = card && card.querySelector('.p-badge');
+    $('pd-badge').textContent = badge ? badge.textContent : '';
+    $('pd-name').textContent = L(p.name);
+    $('pd-sub').textContent = L(p.sub);
+    $('pd-price').innerHTML = escapeHtml(p.price) + (p.monthly && dict[p.monthly] ? '<small>' + escapeHtml(dict[p.monthly]) + '</small>' : '');
+    $('pd-desc').textContent = L(p.desc);
+    $('pd-specs').innerHTML = p.specs.map(([k, v]) => '<div><dt>' + escapeHtml(L(k)) + '</dt><dd>' + escapeHtml(L(v)) + '</dd></div>').join('');
+    $('pd-wa').href = 'https://wa.me/992555600000?text=' + encodeURIComponent((ORDER[lang] || ORDER.tg) + L(p.name) + ' — ' + p.price);
+    lastFocus = document.activeElement;
+    overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('pd-open');
+    $('pd-close').focus();
+  }
+  function close(){
+    overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('pd-open');
+    if(lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-product]').forEach(card => {
+    card.addEventListener('click', e => { if(e.target.closest('a')) return; open(card.dataset.product, card); });
+    card.addEventListener('keydown', e => { if((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a')){ e.preventDefault(); open(card.dataset.product, card); } });
+  });
+  $('pd-close').addEventListener('click', close);
+  overlay.addEventListener('click', e => { if(e.target === overlay) close(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+})();
+</script>
+
+
+<script>
+// New Year: from 15 December to 5 January (visitor's local date), then it disappears on its own.
+(function(){
+  const d = new Date(), m = d.getMonth(), day = d.getDate();
+  if(!((m === 11 && day >= 15) || (m === 0 && day <= 5))) return;
+  document.body.classList.add('ny-on');
+  const bar = document.getElementById('ny-bar');
+  const closeBtn = document.getElementById('ny-close');
+  let hidden = false;
+  try{ hidden = sessionStorage.getItem('somonmobi_ny_closed') === '1'; }catch(e){}
+  if(hidden && bar) bar.style.display = 'none';
+  if(closeBtn) closeBtn.addEventListener('click', () => { bar.style.display = 'none'; try{ sessionStorage.setItem('somonmobi_ny_closed','1'); }catch(e){} });
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'); c.className = 'ny-snow'; c.setAttribute('aria-hidden','true'); document.body.appendChild(c);
+  const ctx = c.getContext('2d'); let w, h, flakes = [];
+  function size(){ const r = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; c.width = w*r; c.height = h*r; ctx.setTransform(r,0,0,r,0,0); }
+  size(); addEventListener('resize', size);
+  const n = Math.round(Math.min(70, w / 18));
+  for(let i = 0; i < n; i++) flakes.push({x:Math.random()*w, y:Math.random()*h, r:1 + Math.random()*2.4, s:.3 + Math.random()*.9, o:Math.random()*Math.PI*2});
+  (function tick(){
+    ctx.clearRect(0,0,w,h);
+    for(const f of flakes){
+      f.y += f.s; f.o += .01; f.x += Math.sin(f.o) * .35;
+      if(f.y > h + 5){ f.y = -5; f.x = Math.random()*w; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(160,190,225,.75)'; ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
 </script>
 
 </body>
