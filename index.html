@@ -126,6 +126,10 @@
   .p-price small{display:block; font-size:12px; font-weight:400; color:var(--mute);}
   .p-buy{display:inline-flex; align-items:center; background:var(--blue); color:#fff; font-size:14px; font-weight:500; padding:8px 16px; border-radius:980px; white-space:nowrap; transition:background .2s;}
   .p-buy:hover{background:#0077ED;}
+  .p-actions{display:flex; align-items:center; gap:8px;}
+  .p-tg{width:36px; height:36px; border-radius:50%; background:#229ED9; color:#fff; display:flex; align-items:center; justify-content:center; flex:none; transition:transform .2s;}
+  .p-tg:hover{transform:scale(1.08);}
+  .p-tg svg{width:18px; height:18px; margin-left:-2px;}
 
   /* accessory cards */
   .acc-card{flex:0 0 340px; background:#fff; border-radius:18px; overflow:hidden; display:flex; flex-direction:column; box-shadow:2px 4px 12px rgba(0,0,0,.08); transition:transform .3s cubic-bezier(0,0,.5,1), box-shadow .3s;}
@@ -414,7 +418,7 @@
         <div class="p-art"><svg viewBox="0 0 160 300" aria-hidden="true"><defs><linearGradient id="sc0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1C2B4A"/><stop offset="1" stop-color="#6D5BD0"/></linearGradient><linearGradient id="gl0" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="10" y="5" width="140" height="290" rx="28" fill="#3A3A3C"/><rect x="15" y="10" width="130" height="280" rx="23" fill="url(#sc0)"/><rect x="15" y="10" width="130" height="280" rx="23" fill="url(#gl0)"/><rect x="62" y="20" width="36" height="11" rx="5.5" fill="#000"/><text x="80" y="78" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="600" fill="#fff" fill-opacity=".92">9:41</text></svg></div>
         <div class="p-bottom">
           <div class="p-price">6 450 с.<small data-i18n="permonth1">ё 537 с./моҳ</small></div>
-          <a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a>
+          <span class="p-actions"><a href="https://t.me/somonmobi" target="_blank" rel="noopener" class="p-tg" title="Telegram: @somonmobi" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.49.49-1 .49l.36-5.03 9.15-8.27c.4-.36-.09-.55-.62-.2L6.17 13.2l-4.87-1.52c-1.06-.33-1.08-1.06.22-1.57L20.56 2.77c.88-.33 1.65.2 1.38 1.53z"/></svg></a><a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a></span>
         </div>
       </article>
       <article class="p-card" data-product="s23" tabindex="0" role="button">
@@ -424,7 +428,7 @@
         <div class="p-art"><svg viewBox="0 0 160 300" aria-hidden="true"><defs><linearGradient id="sc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3D3A"/><stop offset="1" stop-color="#2FB59A"/></linearGradient><linearGradient id="gl1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="10" y="5" width="140" height="290" rx="28" fill="#2F3136"/><rect x="15" y="10" width="130" height="280" rx="23" fill="url(#sc1)"/><rect x="15" y="10" width="130" height="280" rx="23" fill="url(#gl1)"/><circle cx="80" cy="24" r="4.5" fill="#000"/><text x="80" y="78" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="600" fill="#fff" fill-opacity=".92">9:41</text></svg></div>
         <div class="p-bottom">
           <div class="p-price">5 100 с.<small data-i18n="permonth2">ё 425 с./моҳ</small></div>
-          <a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a>
+          <span class="p-actions"><a href="https://t.me/somonmobi" target="_blank" rel="noopener" class="p-tg" title="Telegram: @somonmobi" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.49.49-1 .49l.36-5.03 9.15-8.27c.4-.36-.09-.55-.62-.2L6.17 13.2l-4.87-1.52c-1.06-.33-1.08-1.06.22-1.57L20.56 2.77c.88-.33 1.65.2 1.38 1.53z"/></svg></a><a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a></span>
         </div>
       </article>
       <article class="p-card" data-product="note13" tabindex="0" role="button">
@@ -434,7 +438,7 @@
         <div class="p-art"><svg viewBox="0 0 160 300" aria-hidden="true"><defs><linearGradient id="sc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E3C72"/><stop offset="1" stop-color="#2A5298"/></linearGradient><linearGradient id="gl2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="10" y="5" width="140" height="290" rx="28" fill="#B9BFC9"/><rect x="15" y="10" width="130" height="280" rx="23" fill="url(#sc2)"/><rect x="15" y="10" width="130" height="280" rx="23" fill="url(#gl2)"/><circle cx="80" cy="24" r="4.5" fill="#000"/><text x="80" y="78" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="600" fill="#fff" fill-opacity=".92">9:41</text></svg></div>
         <div class="p-bottom">
           <div class="p-price">2 300 с.<small data-i18n="permonth3">ё 192 с./моҳ</small></div>
-          <a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a>
+          <span class="p-actions"><a href="https://t.me/somonmobi" target="_blank" rel="noopener" class="p-tg" title="Telegram: @somonmobi" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.49.49-1 .49l.36-5.03 9.15-8.27c.4-.36-.09-.55-.62-.2L6.17 13.2l-4.87-1.52c-1.06-.33-1.08-1.06.22-1.57L20.56 2.77c.88-.33 1.65.2 1.38 1.53z"/></svg></a><a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a></span>
         </div>
       </article>
       <article class="p-card" data-product="iphone13" tabindex="0" role="button">
@@ -444,7 +448,7 @@
         <div class="p-art"><svg viewBox="0 0 160 300" aria-hidden="true"><defs><linearGradient id="sc3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A8B"/><stop offset="1" stop-color="#FF6A88"/></linearGradient><linearGradient id="gl3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="10" y="5" width="140" height="290" rx="28" fill="#E9DCD3"/><rect x="15" y="10" width="130" height="280" rx="23" fill="url(#sc3)"/><rect x="15" y="10" width="130" height="280" rx="23" fill="url(#gl3)"/><rect x="62" y="20" width="36" height="11" rx="5.5" fill="#000"/><text x="80" y="78" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="600" fill="#fff" fill-opacity=".92">9:41</text></svg></div>
         <div class="p-bottom">
           <div class="p-price">4 250 с.<small data-i18n="permonth4">ё 355 с./моҳ</small></div>
-          <a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a>
+          <span class="p-actions"><a href="https://t.me/somonmobi" target="_blank" rel="noopener" class="p-tg" title="Telegram: @somonmobi" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.49.49-1 .49l.36-5.03 9.15-8.27c.4-.36-.09-.55-.62-.2L6.17 13.2l-4.87-1.52c-1.06-.33-1.08-1.06.22-1.57L20.56 2.77c.88-.33 1.65.2 1.38 1.53z"/></svg></a><a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a></span>
         </div>
       </article>
       <article class="p-card" data-product="a54" tabindex="0" role="button">
@@ -454,7 +458,7 @@
         <div class="p-art"><svg viewBox="0 0 160 300" aria-hidden="true"><defs><linearGradient id="sc4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#134E5E"/><stop offset="1" stop-color="#71B280"/></linearGradient><linearGradient id="gl4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="10" y="5" width="140" height="290" rx="28" fill="#CFDDB5"/><rect x="15" y="10" width="130" height="280" rx="23" fill="url(#sc4)"/><rect x="15" y="10" width="130" height="280" rx="23" fill="url(#gl4)"/><circle cx="80" cy="24" r="4.5" fill="#000"/><text x="80" y="78" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="600" fill="#fff" fill-opacity=".92">9:41</text></svg></div>
         <div class="p-bottom">
           <div class="p-price">3 400 с.<small data-i18n="permonth5">ё 283 с./моҳ</small></div>
-          <a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a>
+          <span class="p-actions"><a href="https://t.me/somonmobi" target="_blank" rel="noopener" class="p-tg" title="Telegram: @somonmobi" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.49.49-1 .49l.36-5.03 9.15-8.27c.4-.36-.09-.55-.62-.2L6.17 13.2l-4.87-1.52c-1.06-.33-1.08-1.06.22-1.57L20.56 2.77c.88-.33 1.65.2 1.38 1.53z"/></svg></a><a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a></span>
         </div>
       </article>
       <article class="p-card" data-product="pocox6" tabindex="0" role="button">
@@ -464,7 +468,7 @@
         <div class="p-art"><svg viewBox="0 0 160 300" aria-hidden="true"><defs><linearGradient id="sc5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7971E"/><stop offset="1" stop-color="#FFD200"/></linearGradient><linearGradient id="gl5" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="10" y="5" width="140" height="290" rx="28" fill="#2B2B2B"/><rect x="15" y="10" width="130" height="280" rx="23" fill="url(#sc5)"/><rect x="15" y="10" width="130" height="280" rx="23" fill="url(#gl5)"/><circle cx="80" cy="24" r="4.5" fill="#000"/><text x="80" y="78" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="600" fill="#fff" fill-opacity=".92">9:41</text></svg></div>
         <div class="p-bottom">
           <div class="p-price">3 100 с.<small data-i18n="permonth6">ё 258 с./моҳ</small></div>
-          <a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a>
+          <span class="p-actions"><a href="https://t.me/somonmobi" target="_blank" rel="noopener" class="p-tg" title="Telegram: @somonmobi" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.49.49-1 .49l.36-5.03 9.15-8.27c.4-.36-.09-.55-.62-.2L6.17 13.2l-4.87-1.52c-1.06-.33-1.08-1.06.22-1.57L20.56 2.77c.88-.33 1.65.2 1.38 1.53z"/></svg></a><a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a></span>
         </div>
       </article>
   </div>
@@ -481,7 +485,7 @@
           <span class="p-badge" data-i18n="acc_airtag_badge">Ғилоф тӯҳфа</span>
           <div class="p-name">Apple AirTag</div>
           <div class="p-spec" data-i18n="acc_airtag_desc">Барои калид, сумка ва мошин.</div>
-          <div class="p-bottom"><div class="p-price">349 с.</div><a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a></div>
+          <div class="p-bottom"><div class="p-price">349 с.</div><span class="p-actions"><a href="https://t.me/somonmobi" target="_blank" rel="noopener" class="p-tg" title="Telegram: @somonmobi" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.49.49-1 .49l.36-5.03 9.15-8.27c.4-.36-.09-.55-.62-.2L6.17 13.2l-4.87-1.52c-1.06-.33-1.08-1.06.22-1.57L20.56 2.77c.88-.33 1.65.2 1.38 1.53z"/></svg></a><a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a></span></div>
         </div>
       </article>
       <article class="acc-card" data-product="onyx" tabindex="0" role="button">
@@ -490,7 +494,7 @@
           <span class="p-badge" data-i18n="acc_onyx_badge">Бедоркунанда бо ларзиш</span>
           <div class="p-name" data-i18n="acc_onyx_name">Дастпонаи Onyx</div>
           <div class="p-spec" data-i18n="acc_onyx_desc">Бе садо, бо ларзиш, соати LED.</div>
-          <div class="p-bottom"><div class="p-price">799 с.</div><a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a></div>
+          <div class="p-bottom"><div class="p-price">799 с.</div><span class="p-actions"><a href="https://t.me/somonmobi" target="_blank" rel="noopener" class="p-tg" title="Telegram: @somonmobi" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 18.7 19.6c-.24 1.08-.88 1.35-1.79.84l-4.94-3.64-2.38 2.29c-.26.26-.49.49-1 .49l.36-5.03 9.15-8.27c.4-.36-.09-.55-.62-.2L6.17 13.2l-4.87-1.52c-1.06-.33-1.08-1.06.22-1.57L20.56 2.77c.88-.33 1.65.2 1.38 1.53z"/></svg></a><a href="https://wa.me/992555600000" target="_blank" rel="noopener" class="p-buy" data-i18n="order_btn">Фармоиш</a></span></div>
         </div>
       </article>
   </div>
@@ -575,7 +579,7 @@
       <dl class="pd-specs" id="pd-specs"></dl>
       <div class="pd-actions">
         <a class="btn btn-gold" id="pd-wa" href="https://wa.me/992555600000" target="_blank" rel="noopener" data-i18n="pd_order_wa">Фармоиш дар WhatsApp</a>
-        <a class="btn btn-line" href="https://t.me/somonmobi" target="_blank" rel="noopener" data-i18n="pd_order_tg">Telegram</a>
+        <a class="btn btn-line" href="https://t.me/somonmobi" target="_blank" rel="noopener" data-i18n="pd_order_tg">Фармоиш дар Telegram</a>
       </div>
       <p class="pd-note" data-i18n="pd_note">Тафсилот ва мавҷудиятро дар WhatsApp ё Telegram пурсед.</p>
     </div>
@@ -835,7 +839,7 @@ const translations = {
     foot_bottom:"© 2026 SOMONmobi. Ҳамаи ҳуқуқҳо ҳифз шудаанд.",
     foot_instagram:"Instagram: @somonmobi",
     store_h:"Мағоза.", store_sub:"Роҳи осонтарини харидани телефон ва аксессуари дилхоҳатон.", help_h:"Ёрӣ лозим?", help_link:"Ба мутахассис нависед", visit_h:"Ба мағоза биёед", visit_link:"«САДБАРГ», Душанбе", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Аксессуарҳо", cat_mk:"Эълонҳо", cat_contact:"Тамос", latest_a:"Навтаринҳо.", latest_b:"Телефонҳое, ки имрӯз дар мағоза ҳастанд.", acc_a:"Аксессуарҳо.", acc_b:"Чизҳои хурде, ки ҳар рӯз ба кор меоянд.", acc_airtag_badge:"Ғилоф тӯҳфа", acc_airtag_desc:"Барои калид, сумка ва мошин.", acc_onyx_badge:"Бедоркунанда бо ларзиш", acc_onyx_name:"Дастпонаи Onyx", acc_onyx_desc:"Бе садо, бо ларзиш, соати LED.", mk_a:"Эълонҳо.", how_a:"Чаро SOMONmobi.", 
-    pd_stock:"Дар мағоза ҳаст", pd_specs:"Хусусиятҳо", pd_order_wa:"Фармоиш дар WhatsApp", pd_order_tg:"Telegram", pd_note:"Тафсилот ва мавҷудиятро дар WhatsApp ё Telegram пурсед.", 
+    pd_stock:"Дар мағоза ҳаст", pd_specs:"Хусусиятҳо", pd_order_wa:"Фармоиш дар WhatsApp", pd_order_tg:"Фармоиш дар Telegram", pd_note:"Тафсилот ва мавҷудиятро дар WhatsApp ё Telegram пурсед.", 
     ny_text:"🎄 <b>Соли нав муборак!</b> SOMONmobi ба шумо соли пур аз шодӣ орзу мекунад.", 
     profile_title:"Профил", profile_lbl_name:"Ном ва насаб", profile_lbl_phone:"Рақами телефон",
     profile_lbl_pin:"Коди 4-рақама", profile_submit:"Вуруд", profile_welcome:"Хуш омадед, ",
@@ -880,7 +884,7 @@ const translations = {
     foot_bottom:"© 2026 SOMONmobi. Все права защищены.",
     foot_instagram:"Instagram: @somonmobi",
     store_h:"Магазин.", store_sub:"Самый простой способ купить нужный телефон и аксессуары.", help_h:"Нужна помощь?", help_link:"Напишите специалисту", visit_h:"Приходите в магазин", visit_link:"ТЦ «САДБАРГ», Душанбе", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Аксессуары", cat_mk:"Объявления", cat_contact:"Контакты", latest_a:"Новинки.", latest_b:"Телефоны, которые сегодня есть в магазине.", acc_a:"Аксессуары.", acc_b:"Мелочи, которые пригождаются каждый день.", acc_airtag_badge:"Чехол в подарок", acc_airtag_desc:"Для ключей, сумки и машины.", acc_onyx_badge:"Будильник с вибрацией", acc_onyx_name:"Браслет Onyx", acc_onyx_desc:"Без звука, с вибрацией, LED-часы.", mk_a:"Объявления.", how_a:"Почему SOMONmobi.", 
-    pd_stock:"Есть в магазине", pd_specs:"Характеристики", pd_order_wa:"Заказать в WhatsApp", pd_order_tg:"Telegram", pd_note:"Детали и наличие уточняйте в WhatsApp или Telegram.", 
+    pd_stock:"Есть в магазине", pd_specs:"Характеристики", pd_order_wa:"Заказать в WhatsApp", pd_order_tg:"Заказать в Telegram", pd_note:"Детали и наличие уточняйте в WhatsApp или Telegram.", 
     ny_text:"🎄 <b>С Новым годом!</b> SOMONmobi желает вам счастливого года.", 
     profile_title:"Профиль", profile_lbl_name:"Имя и фамилия", profile_lbl_phone:"Номер телефона",
     profile_lbl_pin:"4-значный код", profile_submit:"Войти", profile_welcome:"Добро пожаловать, ",
@@ -925,7 +929,7 @@ const translations = {
     foot_bottom:"© 2026 SOMONmobi. All rights reserved.",
     foot_instagram:"Instagram: @somonmobi",
     store_h:"Store.", store_sub:"The easiest way to get the phone and accessories you want.", help_h:"Need help?", help_link:"Message a specialist", visit_h:"Visit the store", visit_link:"SADBARG, Dushanbe", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Accessories", cat_mk:"Listings", cat_contact:"Contact", latest_a:"New in.", latest_b:"Phones in store today.", acc_a:"Accessories.", acc_b:"Small things you'll use every day.", acc_airtag_badge:"Free case", acc_airtag_desc:"For keys, bags and cars.", acc_onyx_badge:"Vibrating alarm", acc_onyx_name:"Onyx band", acc_onyx_desc:"Silent, vibrating, LED clock.", mk_a:"Listings.", how_a:"Why SOMONmobi.", 
-    pd_stock:"In stock at the store", pd_specs:"Specs", pd_order_wa:"Order on WhatsApp", pd_order_tg:"Telegram", pd_note:"Ask about details and availability on WhatsApp or Telegram.", 
+    pd_stock:"In stock at the store", pd_specs:"Specs", pd_order_wa:"Order on WhatsApp", pd_order_tg:"Order on Telegram", pd_note:"Ask about details and availability on WhatsApp or Telegram.", 
     ny_text:"🎄 <b>Happy New Year!</b> SOMONmobi wishes you a joyful year.", 
     profile_title:"Profile", profile_lbl_name:"Full name", profile_lbl_phone:"Phone number",
     profile_lbl_pin:"4-digit code", profile_submit:"Log in", profile_welcome:"Welcome, ",
