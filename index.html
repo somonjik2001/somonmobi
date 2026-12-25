@@ -49,10 +49,10 @@
   /* global nav */
   header{position:sticky; top:0; z-index:50; background:rgba(251,251,253,.82); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.08);}
   .nav{display:flex; align-items:center; justify-content:space-between; height:52px; gap:16px;}
-  .nav-left{display:flex; align-items:center; gap:4px;}
+  .nav-left{display:flex; align-items:center; gap:4px; flex:none;}
   .brand{display:flex; align-items:center; gap:8px;}
   .brand img{height:26px; width:auto;}
-  .brand-word{font-family:'Marcellus', serif; font-size:18px; letter-spacing:.04em; color:var(--ink);}
+  .brand-word{font-family:'Marcellus', serif; font-size:18px; letter-spacing:.04em; color:var(--ink); white-space:nowrap;}
   .brand-word b{font-weight:400; color:var(--brand);}
   .nav-links{display:flex; gap:30px; font-size:13px;}
   .nav-links a{color:rgba(0,0,0,.8); transition:color .15s;}
@@ -63,6 +63,8 @@
   .icon-btn{display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; background:transparent; color:rgba(0,0,0,.8); cursor:pointer; border:none; padding:0; transition:background .15s, color .15s;}
   .icon-btn:hover{background:rgba(0,0,0,.05); color:#000;}
   .icon-btn.logged-in{color:var(--blue);}
+  .nav-logo{display:flex; align-items:center; margin-right:2px;}
+  .nav-logo img{height:30px; width:auto; display:block;}
   .menu-btn{display:flex; flex-direction:column; justify-content:center; gap:5px; width:36px; height:36px; padding:0 9px; background:transparent; border:none; cursor:pointer; border-radius:50%;}
   .menu-btn span{display:block; height:1.5px; width:17px; border-radius:2px; background:rgba(0,0,0,.8);}
   .menu-btn:hover{background:rgba(0,0,0,.05);}
@@ -276,7 +278,7 @@
   .ny-snow{position:fixed; inset:0; pointer-events:none; z-index:60;}
 
   .brand-s{position:relative; display:inline-block;}
-  body.ny-on .brand-s::before{content:""; position:absolute; left:-.22em; top:-.3em; width:1.12em; z-index:1; height:1.02em; background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2044%2036%22%3E%3Cpath%20d%3D%22M5%2027C9%2013%2019%204%2030%204c6%200%209%205%208%2012-2-4-6-5-9-3-3%204-2%209%200%2014z%22%20fill%3D%22%23D7263D%22/%3E%3Cpath%20d%3D%22M30%204c6%200%209%205%208%2012-1-2-3-3-5-3%201-4%200-7-3-9z%22%20fill%3D%22%23A81D30%22/%3E%3Crect%20x%3D%222%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%23fff%22%20stroke%3D%22%23E5E5EA%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2217%22%20r%3D%225%22%20fill%3D%22%23fff%22%20stroke%3D%22%23E5E5EA%22/%3E%3C/svg%3E") no-repeat center/contain; transform:rotate(-16deg); pointer-events:none;}
+  body.ny-on .brand-s::before{content:""; position:absolute; left:-.14em; top:-.34em; width:.98em; height:.74em; background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2030%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E5394A%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A3162A%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M5%2022.5C7.5%2011%2015%205%2023%204.2c7-.7%2011.8%203%2012.2%209.6.2%202.4-.6%204.2-1.6%205.4-.6-3-2.4-5-5-5.4-3.3-.4-5%202.2-4.4%208.7z%22%20fill%3D%22url%28%23r%29%22/%3E%3Crect%20x%3D%222.5%22%20y%3D%2220.5%22%20width%3D%2224%22%20height%3D%225.8%22%20rx%3D%222.9%22%20fill%3D%22%23fff%22%20stroke%3D%22%23DADAE0%22%20stroke-width%3D%22.6%22/%3E%3Ccircle%20cx%3D%2233.8%22%20cy%3D%2220%22%20r%3D%223.1%22%20fill%3D%22%23fff%22%20stroke%3D%22%23DADAE0%22%20stroke-width%3D%22.6%22/%3E%3C/svg%3E") no-repeat center/contain; transform:rotate(-14deg); transform-origin:30% 80%; pointer-events:none; z-index:1;}
 
   @media(max-width:900px){
     .nav-links,.nav-phone{display:none;}
@@ -312,9 +314,9 @@
 <header>
   <div class="nav wrap">
     <div class="nav-left">
+      <a class="nav-logo" href="#" aria-label="SOMONmobi"><img src="assets/images/somon-monogram.png" alt="SOMONmobi"></a>
       <button class="menu-btn" id="menu-open-btn" type="button" aria-label="Меню" aria-controls="side-menu" aria-expanded="false"><span></span><span></span></button>
       <a class="brand" href="#">
-        <img src="assets/somonmobi-logo-transparent.png" alt="SOMONmobi">
         <span class="brand-word"><span class="brand-s">S</span>OMON<b>mobi</b></span>
       </a>
     </div>
