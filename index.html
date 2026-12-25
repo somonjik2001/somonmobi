@@ -144,13 +144,6 @@
   .why-card p{font-size:15px; color:var(--mute);}
 
   /* listings grid */
-  .mk-bar{display:flex; justify-content:flex-start; margin:22px 0 24px;}
-  .mk-form-wrap{background:#fff; border-radius:18px; padding:30px; margin-bottom:28px; box-shadow:2px 4px 12px rgba(0,0,0,.08);}
-  .mk-form-wrap h3{font-size:21px; font-weight:600; margin-bottom:18px;}
-  .mk-form-wrap label{font-size:13px; color:var(--mute); display:block; margin-bottom:6px;}
-  .mk-form-wrap input,.mk-form-wrap textarea{width:100%; background:#fff; border:1px solid var(--line); color:var(--ink); padding:12px 14px; border-radius:12px; font-family:inherit; font-size:15px;}
-  .mk-form-wrap input:focus,.mk-form-wrap textarea:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(0,113,227,.18);}
-  .mk-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
   .catalog-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:20px; padding-bottom:40px;}
   .catalog-grid .p-card{background:#fff; border-radius:18px; padding:22px; display:flex; flex-direction:column; gap:8px; box-shadow:2px 4px 12px rgba(0,0,0,.08);}
   .catalog-grid .p-thumb{height:190px; background:var(--bg); border-radius:12px; overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:6px;}
@@ -299,7 +292,6 @@
     .p-art svg{height:200px;}
     .acc-img{height:260px;}
     .why-card{flex-basis:250px;}
-    .mk-row{grid-template-columns:1fr;}
     .cta{padding:30px;}
     .foot-grid{grid-template-columns:1fr;}
     .chat-fab{width:54px; height:54px;}
@@ -323,7 +315,6 @@
     <nav class="nav-links">
       <a href="#catalog" data-i18n="nav_catalog">Телефонҳо</a>
       <a href="#accessories" data-i18n="cat_acc">Аксессуарҳо</a>
-      <a href="#marketplace" data-i18n="nav_marketplace">Эълонҳо</a>
       <a href="#how" data-i18n="nav_how">Тартиби кор</a>
       <a href="#contact" data-i18n="nav_contact">Тамос</a>
     </nav>
@@ -360,7 +351,6 @@
     <nav class="side-links">
       <a href="#catalog"><span data-i18n="nav_catalog">Телефонҳо</span></a>
       <a href="#accessories"><span data-i18n="cat_acc">Аксессуарҳо</span></a>
-      <a href="#marketplace"><span data-i18n="nav_marketplace">Эълонҳо</span></a>
       <a href="#how"><span data-i18n="nav_how">Тартиби кор</span></a>
       <a href="#contact"><span data-i18n="nav_contact">Тамос</span></a>
     </nav>
@@ -404,7 +394,6 @@
     <a class="cat" href="#catalog"><span class="cat-ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="4" width="28" height="56" rx="4.5"/><circle cx="32" cy="10" r="1.6" fill="currentColor" stroke="none"/></svg></span><span data-i18n="cat_samsung">Samsung</span></a>
     <a class="cat" href="#catalog"><span class="cat-ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="4" width="28" height="56" rx="6"/><rect x="22" y="8" width="9" height="12" rx="3"/><circle cx="26.5" cy="12" r="1.5"/><circle cx="26.5" cy="16.5" r="1.5"/></svg></span><span data-i18n="cat_xiaomi">Xiaomi</span></a>
     <a class="cat" href="#accessories"><span class="cat-ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="10"/><path d="M32 15V9M32 55v-6"/></svg></span><span data-i18n="cat_acc">Аксессуарҳо</span></a>
-    <a class="cat" href="#marketplace"><span class="cat-ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 6h20v20L28 52 8 32z"/><circle cx="44" cy="16" r="3.5"/></svg></span><span data-i18n="cat_mk">Эълонҳо</span></a>
     <a class="cat" href="#contact"><span class="cat-ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M52 31a19 19 0 0 1-27.4 17L12 52l4-11.5A19 19 0 1 1 52 31z"/></svg></span><span data-i18n="cat_contact">Тамос</span></a>
   </nav>
 </section>
@@ -507,48 +496,6 @@
   </div>
 </section>
 
-<section id="marketplace">
-  <div class="wrap">
-    <div class="shelf-head">
-      <div>
-        <h2><span data-i18n="mk_a">Эълонҳо.</span> <span class="mute" data-i18n="mk_h2">Дигар мағозаҳо телефони худро ин ҷо мефурӯшанд</span></h2>
-        <p class="shelf-note" data-i18n="mk_p">Ин феҳрист аз тарафи худи савдогарон пур мешавад. SOMONmobi онҳоро тафтиш намекунад — пеш аз харид бо фурӯшанда мустақим тамос гиред.</p>
-      </div>
-    </div>
-    <div id="mk-toggle-row" class="mk-bar">
-      <button id="mk-open-form-btn" class="btn btn-line" data-i18n="mk_add_btn" type="button">+ Телефони худро илова кунед</button>
-    </div>
-    <div id="mk-form-wrap" class="mk-form-wrap" style="display:none;">
-      <h3 data-i18n="mk_form_title">Маълумоти телефони худро дароред</h3>
-      <form id="mk-form">
-        <div class="mk-row">
-          <div><label for="mk-seller-name" data-i18n="mk_lbl_seller">Номи шумо / мағоза</label><input required id="mk-seller-name" type="text"></div>
-          <div><label for="mk-shop-address" data-i18n="mk_lbl_shop">Суроғаи мағоза</label><input required id="mk-shop-address" type="text"></div>
-        </div>
-        <div class="mk-row">
-          <div><label for="mk-seller-phone" data-i18n="mk_lbl_phone">Рақами телефони шумо</label><input required id="mk-seller-phone" type="text" placeholder="+992 90 000 00 00"></div>
-          <div><label for="mk-phone-model" data-i18n="mk_lbl_model">Номи телефон (модел)</label><input required id="mk-phone-model" type="text" placeholder="iPhone 14, 128GB"></div>
-        </div>
-        <div style="margin-bottom:14px;"><label for="mk-price" data-i18n="mk_lbl_price">Нарх (сомонӣ)</label><input required id="mk-price" type="number" min="0" style="max-width:220px;"></div>
-        <div style="margin-bottom:14px;"><label for="mk-desc" data-i18n="mk_lbl_desc">Тавсиф (ҳолат, ранг ва ғайра)</label><textarea id="mk-desc" rows="3" style="resize:vertical;"></textarea></div>
-        <div style="margin-bottom:20px;">
-          <label for="mk-image" data-i18n="mk_lbl_image">Сурати телефон (ихтиёрӣ)</label>
-          <input id="mk-image" type="file" accept="image/*" multiple>
-          <div style="font-size:12px; color:var(--mute); margin-top:6px;" data-i18n="mk_image_hint">То 4 расм метавонед интихоб кунед</div>
-          <div id="mk-image-preview" style="margin-top:10px; display:none; gap:8px; flex-wrap:wrap;"></div>
-        </div>
-        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-          <button type="submit" class="btn btn-gold" data-i18n="mk_submit">Эълонро нашр кун</button>
-          <span id="mk-form-status" style="font-size:13px; color:var(--mute);"></span>
-        </div>
-      </form>
-    </div>
-    <div id="mk-listings" class="catalog-grid">
-      <p id="mk-loading" style="color:var(--mute); font-size:14px;" data-i18n="mk_loading">Эълонҳо бор мешаванд...</p>
-    </div>
-  </div>
-</section>
-
 <section id="how">
   <div class="wrap shelf-head">
     <h2><span data-i18n="how_a">Чаро SOMONmobi.</span> <span class="mute" data-i18n="how_h2">Харид — роҳи сода</span></h2>
@@ -588,7 +535,6 @@
         <ul>
           <li><a href="#catalog" data-i18n="nav_catalog2">Телефонҳо</a></li>
           <li><a href="#accessories" data-i18n="cat_acc">Аксессуарҳо</a></li>
-          <li><a href="#marketplace" data-i18n="nav_marketplace">Эълонҳо</a></li>
           <li><a href="#how" data-i18n="nav_how2">Тартиби кор</a></li>
         </ul>
       </div>
@@ -676,122 +622,11 @@ const SUPABASE_URL = "https://johplrowmvtriegjnkfp.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_hgSMMw87Pd_4BOCwEvWQYg_N23dTxT2";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-async function loadListings(){
-  const wrap = document.getElementById('mk-listings');
-  try{
-    const { data, error } = await sb
-      .from('phones')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    if(error) throw error;
-
-    if(!data || data.length === 0){
-      wrap.innerHTML = '<p style="color:var(--grey); font-size:14px;" data-i18n="mk_empty">Ҳанӯз ҳеҷ эълоне нест — аввалин шавед!</p>';
-      return;
-    }
-
-    wrap.innerHTML = data.map(item => `
-      <div class="p-card">
-        <div class="p-thumb" style="position:relative;">
-          ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.phone_model)}" style="width:100%; height:100%; object-fit:cover; border-radius:3px;">` : `<svg width="52" height="52" viewBox="0 0 24 24" fill="none"><rect x="5" y="1.3" width="14" height="21.4" rx="3" stroke="#86868B" stroke-width="1.2"/><rect x="6.6" y="3.7" width="10.8" height="15.4" rx="1" fill="#86868B" fill-opacity="0.14"/><rect x="9.6" y="2.2" width="4.8" height="0.9" rx="0.45" fill="#86868B" fill-opacity="0.7"/><circle cx="12" cy="20.4" r="0.85" fill="#86868B"/><circle cx="9.2" cy="7" r="1.15" fill="#86868B" fill-opacity="0.5"/><rect x="11.1" y="6" width="5.3" height="1" rx="0.5" fill="#86868B" fill-opacity="0.35"/><rect x="11.1" y="7.9" width="4" height="1" rx="0.5" fill="#86868B" fill-opacity="0.25"/></svg>`}
-          ${item.image_urls && item.image_urls.length > 1 ? `<span style="position:absolute; bottom:6px; right:6px; background:rgba(11,10,8,.8); color:#fff; font-size:11px; padding:2px 8px; border-radius:10px;">📷 ${item.image_urls.length}</span>` : ''}
-        </div>
-        <div class="p-name">${escapeHtml(item.phone_model)}</div>
-        <div class="p-spec">${escapeHtml(item.description || '')}</div>
-        <div class="p-spec" style="color:var(--gold-light);">${escapeHtml(item.seller_name)} · ${escapeHtml(item.seller_shop_address)}</div>
-        <div class="p-bottom">
-          <div class="p-price">${Number(item.price).toLocaleString()} c.</div>
-          <a href="tel:${escapeHtml(item.seller_phone)}" class="p-buy">${escapeHtml(item.seller_phone)}</a>
-        </div>
-      </div>
-    `).join('');
-  }catch(err){
-    wrap.innerHTML = '<p style="color:var(--grey); font-size:14px;">Хатогӣ ҳангоми боркунии эълонҳо. Дубора кӯшиш кунед.</p>';
-    console.error(err);
-  }
-}
-
 function escapeHtml(str){
   if(str === null || str === undefined) return '';
   return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 }
 
-document.getElementById('mk-open-form-btn').addEventListener('click', () => {
-  const formWrap = document.getElementById('mk-form-wrap');
-  formWrap.style.display = formWrap.style.display === 'none' ? 'block' : 'none';
-});
-
-document.getElementById('mk-image').addEventListener('change', (e) => {
-  const previewWrap = document.getElementById('mk-image-preview');
-  let files = Array.from(e.target.files);
-  if(files.length > 4){
-    alert('Ҳадди аксар 4 расм. Танҳо 4-тои аввал интихоб мешаванд.');
-    files = files.slice(0, 4);
-  }
-  previewWrap.innerHTML = '';
-  if(files.length > 0){
-    files.forEach(file => {
-      const img = document.createElement('img');
-      img.src = URL.createObjectURL(file);
-      img.style.cssText = 'width:80px; height:80px; object-fit:cover; border-radius:4px; border:1px solid var(--line);';
-      previewWrap.appendChild(img);
-    });
-    previewWrap.style.display = 'flex';
-  }else{
-    previewWrap.style.display = 'none';
-  }
-});
-
-document.getElementById('mk-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const statusEl = document.getElementById('mk-form-status');
-  statusEl.textContent = 'Фиристода истодааст...';
-
-  const payload = {
-    seller_name: document.getElementById('mk-seller-name').value.trim(),
-    seller_shop_address: document.getElementById('mk-shop-address').value.trim(),
-    seller_phone: document.getElementById('mk-seller-phone').value.trim(),
-    phone_model: document.getElementById('mk-phone-model').value.trim(),
-    price: parseFloat(document.getElementById('mk-price').value),
-    description: document.getElementById('mk-desc').value.trim()
-  };
-
-  try{
-    const imageFiles = Array.from(document.getElementById('mk-image').files).slice(0, 4);
-    if(imageFiles.length > 0){
-      statusEl.textContent = 'Расмҳо бор мешаванд...';
-      const uploadedUrls = [];
-      for(const imageFile of imageFiles){
-        const fileExt = imageFile.name.split('.').pop();
-        const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${fileExt}`;
-        const { error: uploadError } = await sb.storage
-          .from('phone-images')
-          .upload(fileName, imageFile);
-        if(uploadError) throw uploadError;
-        const { data: urlData } = sb.storage.from('phone-images').getPublicUrl(fileName);
-        uploadedUrls.push(urlData.publicUrl);
-      }
-      payload.image_urls = uploadedUrls;
-      payload.image_url = uploadedUrls[0];
-    }
-
-    statusEl.textContent = 'Фиристода истодааст...';
-    const { error } = await sb.from('phones').insert([payload]);
-    if(error) throw error;
-    statusEl.textContent = 'Эълон бо муваффақият нашр шуд!';
-    document.getElementById('mk-form').reset();
-    document.getElementById('mk-image-preview').innerHTML = '';
-    document.getElementById('mk-image-preview').style.display = 'none';
-    document.getElementById('mk-form-wrap').style.display = 'none';
-    loadListings();
-  }catch(err){
-    statusEl.textContent = 'Хатогӣ рӯй дод. Дубора кӯшиш кунед.';
-    console.error(err);
-  }
-});
-
-loadListings();
 
 // --- Профили муштарӣ (вуруд/баромадан) ---
 // ЭЗОҲ: PIN ҳеҷ гоҳ дар шакли аслӣ фиристода намешавад — пеш аз фиристодан бо SHA-256 хеш карда мешавад.
