@@ -301,6 +301,70 @@
     .chat-fab{width:54px; height:54px;}
     .chat-dial-item{width:46px; height:46px;}
   }
+  /* computers: the page grows with the screen */
+  @media(min-width:1100px){
+    :root{--wrap:min(94vw, 1800px);}
+    html{scroll-padding-top:72px;}
+    .nav{height:64px;}
+    .nav-logo img{height:36px;}
+    .brand-word{font-size:22px;}
+    .nav-links{font-size:clamp(14px, 1.1vw, 18px); gap:clamp(26px, 2.6vw, 48px);}
+    .nav-right{font-size:clamp(14px, 1.05vw, 17px);}
+    .store-hero h1{font-size:clamp(52px, 4.6vw, 88px); max-width:13em;}
+    .help-item{font-size:clamp(15px, 1.2vw, 20px);}
+    .help-ico{width:48px; height:48px;}
+    .help-ico svg{width:24px; height:24px;}
+    .more{font-size:clamp(15px, 1.15vw, 19px);}
+    .cat-row{gap:clamp(24px, 3vw, 60px);}
+    .cat{width:clamp(120px, 10vw, 190px); font-size:clamp(15px, 1.2vw, 20px);}
+    .cat-ico{height:clamp(90px, 7.5vw, 140px);}
+    .cat-ico svg{height:clamp(74px, 6.2vw, 118px);}
+    .shelf-head h2{font-size:clamp(30px, 2.5vw, 46px);}
+    .shelf-note{font-size:clamp(15px, 1.15vw, 19px); max-width:46em;}
+    .date-badge,.p-badge{font-size:clamp(13px, 1vw, 16px);}
+    .paddle{width:44px; height:44px; font-size:24px;}
+    .shelf{gap:24px;}
+    .shelf .p-card,.acc-card{flex-basis:clamp(340px, 27vw, 500px);}
+    .shelf .p-card{min-height:clamp(500px, 38vw, 700px);}
+    .p-art svg{height:clamp(250px, 20vw, 380px);}
+    .shelf .p-name{font-size:clamp(25px, 1.9vw, 34px);}
+    .shelf .p-spec{font-size:clamp(15px, 1.15vw, 20px);}
+    .p-price{font-size:clamp(18px, 1.35vw, 24px);}
+    .p-price small{font-size:clamp(12px, .95vw, 15px);}
+    .p-buy{font-size:clamp(14px, 1.1vw, 18px); padding:10px 20px;}
+    .acc-img{height:clamp(320px, 25vw, 460px);}
+    .acc-img img.acc-round{max-height:80%;}
+    .why-card{flex-basis:clamp(290px, 22vw, 410px);}
+    .why-card h3{font-size:clamp(22px, 1.7vw, 30px);}
+    .why-card p{font-size:clamp(16px, 1.2vw, 20px);}
+    .catalog-grid{grid-template-columns:repeat(auto-fill, minmax(clamp(270px, 21vw, 390px), 1fr)); gap:24px;}
+    .catalog-grid .p-thumb{height:clamp(210px, 17vw, 310px);}
+    .cta h2{font-size:clamp(30px, 2.4vw, 44px);}
+    .cta p{font-size:clamp(17px, 1.3vw, 22px);}
+    .pd-sheet{max-width:min(1200px, 82vw);}
+    footer{font-size:clamp(13px, 1vw, 16px);}
+    .foot-col h4{font-size:inherit;}
+  }
+  /* phones: everything fits the width of the screen */
+  @media(max-width:560px){
+    .wrap{padding-inline:16px;}
+    .shelf{gap:14px; padding-inline:16px; scroll-padding-inline:16px;}
+    .store-hero h1{font-size:clamp(29px, 9vw, 40px);}
+    .cat-row{gap:2px;}
+    .cat{flex:1 1 0; width:auto; min-width:0; font-size:clamp(9px, 2.7vw, 13px); letter-spacing:-.02em;}
+    .shelf .p-card,.acc-card{flex-basis:min(82vw, 360px);}
+    .why-card{flex-basis:min(74vw, 300px);}
+    .catalog-grid{grid-template-columns:1fr;}
+    .modal-field input{font-size:16px;} /* below 16px iPhone zooms the page in */
+  }
+  @media(max-width:380px){
+    .nav{gap:4px;}
+    .nav-logo{display:none;}
+    .nav-right{gap:0;}
+    .brand-word{font-size:16px;}
+    .lang-globe-btn{padding:7px 6px;}
+    .shelf .p-card{padding:20px;}
+  }
   @media (prefers-reduced-motion: reduce){*{transition:none !important; scroll-behavior:auto !important;}}
 </style>
 </head>
