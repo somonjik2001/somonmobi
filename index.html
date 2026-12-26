@@ -1130,6 +1130,28 @@ const PRODUCTS = {"iphone15": {"price": "6 450 с.", "monthly": "permonth1", "su
   const L = v => (v && typeof v === 'object') ? (v[document.documentElement.lang] || v.tg) : v;
   const ORDER = {tg:'Салом! Мехоҳам фармоиш диҳам: ', ru:'Здравствуйте! Хочу заказать: ', en:'Hello! I would like to order: '};
   let lastFocus = null;
+  const WA_PHONE = '992555600000';
+  function orderText(id){
+    const p = PRODUCTS[id]; const lang = document.documentElement.lang;
+    return (ORDER[lang] || ORDER.tg) + L(p.name) + ' — ' + p.price;
+  }
+  function waWeb(text){ return 'https://api.whatsapp.com/send?phone=' + WA_PHONE + '&text=' + encodeURIComponent(text); }
+  // On phones, open the WhatsApp app directly: the app keeps the prefilled text more reliably
+  // than the web link, which iOS sometimes drops when WhatsApp is launched cold.
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.p-buy, #pd-wa');
+    if(!a) return;
+    const card = a.closest('[data-product]');
+    const id = a.dataset.product || (card && card.dataset.product);
+    if(!id || !PRODUCTS[id]) return;
+    const text = orderText(id);
+    a.href = waWeb(text);
+    if(!isMobile) return;
+    e.preventDefault();
+    window.location.href = 'whatsapp://send?phone=' + WA_PHONE + '&text=' + encodeURIComponent(text);
+    setTimeout(() => { if(!document.hidden) window.location.href = waWeb(text); }, 1600);
+  }, true);
   function open(id, card){
     const p = PRODUCTS[id]; if(!p) return;
     const lang = document.documentElement.lang;
@@ -1145,7 +1167,8 @@ const PRODUCTS = {"iphone15": {"price": "6 450 с.", "monthly": "permonth1", "su
     $('pd-price').innerHTML = escapeHtml(p.price) + (p.monthly && dict[p.monthly] ? '<small>' + escapeHtml(dict[p.monthly]) + '</small>' : '');
     $('pd-desc').textContent = L(p.desc);
     $('pd-specs').innerHTML = p.specs.map(([k, v]) => '<div><dt>' + escapeHtml(L(k)) + '</dt><dd>' + escapeHtml(L(v)) + '</dd></div>').join('');
-    $('pd-wa').href = 'https://wa.me/992555600000?text=' + encodeURIComponent((ORDER[lang] || ORDER.tg) + L(p.name) + ' — ' + p.price);
+    $('pd-wa').dataset.product = id;
+    $('pd-wa').href = waWeb(orderText(id));
     lastFocus = document.activeElement;
     overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('pd-open');
