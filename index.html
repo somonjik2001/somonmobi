@@ -1215,6 +1215,17 @@ const PRODUCTS = {"iphone15": {"price": "6 450 с.", "monthly": "permonth1", "su
   const T = key => { const d = (typeof translations !== 'undefined' && translations[document.documentElement.lang]) || {}; return d[key] || (translations.tg && translations.tg[key]) || ''; };
   function showCheckout(){
     const p = PRODUCTS[current]; if(!p) return;
+    // Until card numbers are filled in above, "Buy" falls back to a WhatsApp order message.
+    if(!PAY_CARDS.some(c => c.number)){
+      const text = orderText(current);
+      if(isMobile){
+        window.location.href = 'whatsapp://send?phone=' + WA_PHONE + '&text=' + encodeURIComponent(text);
+        setTimeout(() => { if(!document.hidden) window.location.href = waWeb(text); }, 1600);
+      }else{
+        window.open(waWeb(text), '_blank', 'noopener');
+      }
+      return;
+    }
     $('co-product').textContent = L(p.name);
     $('co-amount').textContent = p.price;
     $('co-cards').innerHTML = PAY_CARDS.filter(c => c.number).map(c =>
