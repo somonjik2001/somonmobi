@@ -290,6 +290,8 @@
   #co-form input[type=file]{padding:10px; font-size:14px;}
   .co-error{color:#D70015; font-size:13px; margin-top:10px;}
   .co-send{display:flex; flex-direction:column; gap:10px; margin-top:16px;}
+  .co-fallback{font-size:13px; color:var(--mute); margin-top:10px; text-align:center;}
+  .co-fallback a{color:var(--link);}
   .co-share{width:100%; margin-top:10px; background:#25D366;}
   .co-share:hover{background:#1EBE5A;}
   .co-status{font-size:14px; color:#1D7D3A; background:#EAF7EE; border-radius:12px; padding:12px 14px; margin-top:12px;}
@@ -699,6 +701,7 @@
             </div>
             <p class="co-status" id="co-status" hidden></p>
             <button class="btn btn-gold co-share" type="button" id="co-share" hidden data-i18n="co_share">📎 Акси чекро фиристед</button>
+            <p class="co-fallback" id="co-fallback" hidden><span data-i18n="co_fallback">Агар SOMONmobi дар рӯйхат набошад:</span> <a href="#" id="co-open-wa">WhatsApp</a> · <a href="https://t.me/somonmobi" target="_blank" rel="noopener">Telegram</a></p>
           </form>
         </div>
       </div>
@@ -753,7 +756,7 @@ const translations = {
     ny_text:"🎄 <b>Соли нав муборак!</b> SOMONmobi ба шумо соли пур аз шодӣ орзу мекунад.", 
     co_buy:"Харидан", pd_ask_wa:"Савол дар WhatsApp", pd_ask_tg:"Савол дар Telegram", co_back:"Бозгашт", co_title:"Пардохт", co_step1:"Маблағро ба яке аз ин ҳисобҳо гузаронед", co_holder:"Соҳиби корт", co_copy:"Нусха", co_copied:"Нусха шуд ✓", co_step2:"Маълумоти расониданро пур кунед", co_name:"Номи гиранда", co_phone:"Рақами телефон", co_address:"Суроғаи расонидан", co_receipt:"Акси чеки пардохт", co_send_wa:"Фиристодан ба WhatsApp", co_send_tg:"Фиристодан ба Telegram", co_err:"Лутфан ҳамаи майдонҳоро пур кунед ва акси чекро интихоб кунед.", co_msg_title:"🛒 Фармоиши нав — SOMONmobi", co_msg_product:"Маҳсулот", co_msg_paid:"Пардохт ба корт гузаронида шуд. Чек:", co_msg_attach:"(аксро дар чат замима мекунам)", co_done:"Фармоиш тайёр аст — дар WhatsApp «Фиристодан»-ро пахш кунед.", co_done_attach:"Дар WhatsApp паёмро фиристед ва акси чекро замима кунед (📎).", co_done_tg:"Матни фармоиш нусха шуд. Дар Telegram онро гузоред ва фиристед.", 
     co_by_phone:"Интиқол бо рақами телефон", co_by_card:"Рақами корт", 
-    co_share:"📎 Акси чекро фиристед", co_done_share:"Паёмро дар WhatsApp фиристед, баъд ба ин ҷо баргашта «Акси чекро фиристед»-ро пахш кунед ва чати SOMONmobi-ро интихоб кунед." 
+    co_done_sheet:"Матн ва акси чек омодаанд. WhatsApp ё Telegram-ро интихоб кунед, баъд чати SOMONmobi-ро ва «Фиристодан»-ро пахш кунед.", co_fallback:"Агар SOMONmobi дар рӯйхат набошад:", co_share:"📎 Акси чекро фиристед", co_done_share:"Паёмро дар WhatsApp фиристед, баъд ба ин ҷо баргашта «Акси чекро фиристед»-ро пахш кунед ва чати SOMONmobi-ро интихоб кунед." 
     },
   ru: {
     nav_catalog:"Телефоны", nav_how:"Как это работает", nav_contact:"Контакты", menu_h:"Меню",
@@ -791,7 +794,7 @@ const translations = {
     ny_text:"🎄 <b>С Новым годом!</b> SOMONmobi желает вам счастливого года.", 
     co_buy:"Купить", pd_ask_wa:"Вопрос в WhatsApp", pd_ask_tg:"Вопрос в Telegram", co_back:"Назад", co_title:"Оплата", co_step1:"Переведите сумму на один из этих счетов", co_holder:"Владелец карты", co_copy:"Копировать", co_copied:"Скопировано ✓", co_step2:"Заполните данные для доставки", co_name:"Имя получателя", co_phone:"Номер телефона", co_address:"Адрес доставки", co_receipt:"Фото чека об оплате", co_send_wa:"Отправить в WhatsApp", co_send_tg:"Отправить в Telegram", co_err:"Пожалуйста, заполните все поля и выберите фото чека.", co_msg_title:"🛒 Новый заказ — SOMONmobi", co_msg_product:"Товар", co_msg_paid:"Оплата переведена на карту. Чек:", co_msg_attach:"(фото прикреплю в чате)", co_done:"Заказ готов — нажмите «Отправить» в WhatsApp.", co_done_attach:"Отправьте сообщение в WhatsApp и прикрепите фото чека (📎).", co_done_tg:"Текст заказа скопирован. Вставьте его в Telegram и отправьте.", 
     co_by_phone:"Перевод по номеру телефона", co_by_card:"Номер карты", 
-    co_share:"📎 Отправить фото чека", co_done_share:"Отправьте сообщение в WhatsApp, затем вернитесь сюда, нажмите «Отправить фото чека» и выберите чат SOMONmobi." 
+    co_done_sheet:"Чек и текст готовы. Выберите WhatsApp или Telegram, затем чат SOMONmobi и нажмите «Отправить».", co_fallback:"Если SOMONmobi нет в списке:", co_share:"📎 Отправить фото чека", co_done_share:"Отправьте сообщение в WhatsApp, затем вернитесь сюда, нажмите «Отправить фото чека» и выберите чат SOMONmobi." 
     },
   en: {
     nav_catalog:"Phones", nav_how:"How it works", nav_contact:"Contact", menu_h:"Menu",
@@ -829,7 +832,7 @@ const translations = {
     ny_text:"🎄 <b>Happy New Year!</b> SOMONmobi wishes you a joyful year.", 
     co_buy:"Buy", pd_ask_wa:"Ask on WhatsApp", pd_ask_tg:"Ask on Telegram", co_back:"Back", co_title:"Payment", co_step1:"Transfer the amount to one of these accounts", co_holder:"Card holder", co_copy:"Copy", co_copied:"Copied ✓", co_step2:"Fill in the delivery details", co_name:"Recipient name", co_phone:"Phone number", co_address:"Delivery address", co_receipt:"Photo of the payment receipt", co_send_wa:"Send via WhatsApp", co_send_tg:"Send via Telegram", co_err:"Please fill in all fields and choose the receipt photo.", co_msg_title:"🛒 New order — SOMONmobi", co_msg_product:"Product", co_msg_paid:"Payment sent to the card. Receipt:", co_msg_attach:"(I'll attach the photo in the chat)", co_done:"Your order is ready — tap Send in WhatsApp.", co_done_attach:"Send the message in WhatsApp and attach the receipt photo (📎).", co_done_tg:"The order text is copied. Paste it in Telegram and send it.", 
     co_by_phone:"Transfer by phone number", co_by_card:"Card number", 
-    co_share:"📎 Send the receipt photo", co_done_share:"Send the message in WhatsApp, then come back here, tap \"Send the receipt photo\" and choose the SOMONmobi chat." 
+    co_done_sheet:"The receipt and text are ready. Choose WhatsApp or Telegram, then the SOMONmobi chat, and tap Send.", co_fallback:"If SOMONmobi is not in the list:", co_share:"📎 Send the receipt photo", co_done_share:"Send the message in WhatsApp, then come back here, tap \"Send the receipt photo\" and choose the SOMONmobi chat." 
     }
 };
 
@@ -991,7 +994,7 @@ const PRODUCTS = {"iphone15": {"price": "6 450 с.", "monthly": "permonth1", "su
       '<button type="button" class="co-copy" data-copy="' + escapeHtml(c.copy || c.number.replace(/\s/g, '')) + '">' + escapeHtml(T('co_copy')) + '</button></div>').join('');
     $('co-holder').textContent = PAY_HOLDER;
     document.querySelector('.co-holder').hidden = !PAY_HOLDER;
-    $('co-error').hidden = true; $('co-status').hidden = true; $('co-share').hidden = true;
+    $('co-error').hidden = true; $('co-status').hidden = true; $('co-share').hidden = true; $('co-fallback').hidden = true;
     $('pd-details').hidden = true; $('pd-checkout').hidden = false;
     document.querySelector('.pd-sheet').classList.add('co-on');
     document.querySelector('.pd-sheet').scrollTop = 0;
@@ -1017,14 +1020,24 @@ const PRODUCTS = {"iphone15": {"price": "6 450 с.", "monthly": "permonth1", "su
   }
   async function sendOrder(channel){
     if(!validCheckout()) return;
-    const btn = $(channel === 'wa' ? 'co-wa' : 'co-tg'); const label = btn.textContent;
-    btn.disabled = true; btn.textContent = '...';
     const url = '';
     const msg = orderMessage(url);
-    btn.disabled = false; btn.textContent = label;
     const status = $('co-status');
     const f = $('co-receipt').files[0];
-    const canShareFile = !url && f && navigator.canShare && navigator.canShare({ files: [f] });
+    const canShareFile = !url && f && navigator.canShare && navigator.canShare({ files: [f], text: msg });
+    // Best case on phones: one share sheet with the receipt photo and the order text together.
+    if(canShareFile && isMobile){
+      try{
+        await navigator.share({ files: [f], text: msg });
+        status.textContent = T('co_done_sheet');
+        status.hidden = false;
+        $('co-share').hidden = true;
+        $('co-fallback').hidden = false;
+        return;
+      }catch(err){
+        if(err && err.name === 'AbortError'){ $('co-fallback').hidden = false; return; }
+      }
+    }
     $('co-share').hidden = !canShareFile;
     if(channel === 'wa'){
       status.textContent = url ? T('co_done') : (canShareFile ? T('co_done_share') : T('co_done_attach'));
@@ -1105,6 +1118,12 @@ const PRODUCTS = {"iphone15": {"price": "6 450 с.", "monthly": "permonth1", "su
   $('co-back').addEventListener('click', hideCheckout);
   $('co-form').addEventListener('submit', e => { e.preventDefault(); sendOrder('wa'); });
   $('co-tg').addEventListener('click', () => sendOrder('tg'));
+  $('co-open-wa').addEventListener('click', e => {
+    e.preventDefault();
+    const msg = orderMessage('');
+    window.location.href = isMobile ? 'whatsapp://send?phone=' + WA_PHONE + '&text=' + encodeURIComponent(msg) : waWeb(msg);
+    $('co-share').hidden = !($('co-receipt').files[0] && navigator.canShare);
+  });
   $('co-share').addEventListener('click', async () => {
     const f = $('co-receipt').files[0]; if(!f) return;
     try{ await navigator.share({ files: [f], title: 'SOMONmobi', text: T('co_msg_title') + ' — ' + L(PRODUCTS[current].name) }); }catch(e){}
