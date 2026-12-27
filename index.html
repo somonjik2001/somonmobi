@@ -298,6 +298,7 @@
   .co-copy{flex:none; border:none; background:var(--bg); color:var(--link); font:inherit; font-size:13px; font-weight:500; padding:7px 12px; border-radius:980px; cursor:pointer;}
   .co-copy.done{color:#1D7D3A;}
   .co-holder{font-size:13px; color:var(--mute);}
+  .co-num small{display:block; font-size:12px; font-weight:400; letter-spacing:0; color:var(--mute); margin-top:2px;}
   .co-holder b{color:var(--ink); font-weight:500;}
   #co-form label{display:block; font-size:13px; color:var(--mute); margin:10px 0 6px;}
   #co-form input,#co-form textarea{width:100%; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font:inherit; font-size:15px; color:var(--ink); background:#fff;}
@@ -978,7 +979,8 @@ const translations = {
     store_h:"Мағоза.", store_sub:"Роҳи осонтарини харидани телефон ва аксессуари дилхоҳатон.", help_h:"Ёрӣ лозим?", help_link:"Ба мутахассис нависед", visit_h:"Ба мағоза биёед", visit_link:"«САДБАРГ», Душанбе", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Аксессуарҳо", cat_mk:"Эълонҳо", cat_contact:"Тамос", latest_a:"Навтаринҳо.", latest_b:"Телефонҳое, ки имрӯз дар мағоза ҳастанд.", acc_a:"Аксессуарҳо.", acc_b:"Чизҳои хурде, ки ҳар рӯз ба кор меоянд.", acc_airtag_badge:"Ғилоф тӯҳфа", acc_airtag_desc:"Барои калид, сумка ва мошин.", acc_onyx_badge:"Бедоркунанда бо ларзиш", acc_onyx_name:"Дастпонаи Onyx", acc_onyx_desc:"Бе садо, бо ларзиш, соати LED.", mk_a:"Эълонҳо.", how_a:"Чаро SOMONmobi.", 
     pd_stock:"Дар мағоза ҳаст", pd_specs:"Хусусиятҳо", pd_order_wa:"Фармоиш дар WhatsApp", pd_order_tg:"Фармоиш дар Telegram", pd_note:"Тафсилот ва мавҷудиятро дар WhatsApp ё Telegram пурсед.", 
     ny_text:"🎄 <b>Соли нав муборак!</b> SOMONmobi ба шумо соли пур аз шодӣ орзу мекунад.", 
-    co_buy:"Харидан", pd_ask_wa:"Савол дар WhatsApp", pd_ask_tg:"Савол дар Telegram", co_back:"Бозгашт", co_title:"Пардохт", co_step1:"Маблағро ба яке аз ин кортҳо гузаронед", co_holder:"Соҳиби корт", co_copy:"Нусха", co_copied:"Нусха шуд ✓", co_step2:"Маълумоти расониданро пур кунед", co_name:"Номи гиранда", co_phone:"Рақами телефон", co_address:"Суроғаи расонидан", co_receipt:"Акси чеки пардохт", co_send_wa:"Фиристодан ба WhatsApp", co_send_tg:"Фиристодан ба Telegram", co_err:"Лутфан ҳамаи майдонҳоро пур кунед ва акси чекро интихоб кунед.", co_msg_title:"🛒 Фармоиши нав — SOMONmobi", co_msg_product:"Маҳсулот", co_msg_paid:"Пардохт ба корт гузаронида шуд. Чек:", co_msg_attach:"(аксро дар чат замима мекунам)", co_done:"Фармоиш тайёр аст — дар WhatsApp «Фиристодан»-ро пахш кунед.", co_done_attach:"Дар WhatsApp паёмро фиристед ва акси чекро замима кунед (📎).", co_done_tg:"Матни фармоиш нусха шуд. Дар Telegram онро гузоред ва фиристед.", 
+    co_buy:"Харидан", pd_ask_wa:"Савол дар WhatsApp", pd_ask_tg:"Савол дар Telegram", co_back:"Бозгашт", co_title:"Пардохт", co_step1:"Маблағро ба яке аз ин ҳисобҳо гузаронед", co_holder:"Соҳиби корт", co_copy:"Нусха", co_copied:"Нусха шуд ✓", co_step2:"Маълумоти расониданро пур кунед", co_name:"Номи гиранда", co_phone:"Рақами телефон", co_address:"Суроғаи расонидан", co_receipt:"Акси чеки пардохт", co_send_wa:"Фиристодан ба WhatsApp", co_send_tg:"Фиристодан ба Telegram", co_err:"Лутфан ҳамаи майдонҳоро пур кунед ва акси чекро интихоб кунед.", co_msg_title:"🛒 Фармоиши нав — SOMONmobi", co_msg_product:"Маҳсулот", co_msg_paid:"Пардохт ба корт гузаронида шуд. Чек:", co_msg_attach:"(аксро дар чат замима мекунам)", co_done:"Фармоиш тайёр аст — дар WhatsApp «Фиристодан»-ро пахш кунед.", co_done_attach:"Дар WhatsApp паёмро фиристед ва акси чекро замима кунед (📎).", co_done_tg:"Матни фармоиш нусха шуд. Дар Telegram онро гузоред ва фиристед.", 
+    co_by_phone:"Интиқол бо рақами телефон", co_by_card:"Рақами корт", 
     profile_title:"Профил", profile_lbl_name:"Ном ва насаб", profile_lbl_phone:"Рақами телефон",
     profile_lbl_pin:"Коди 4-рақама", profile_submit:"Вуруд", profile_welcome:"Хуш омадед, ",
     profile_logout:"Баромадан"
@@ -1024,7 +1026,8 @@ const translations = {
     store_h:"Магазин.", store_sub:"Самый простой способ купить нужный телефон и аксессуары.", help_h:"Нужна помощь?", help_link:"Напишите специалисту", visit_h:"Приходите в магазин", visit_link:"ТЦ «САДБАРГ», Душанбе", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Аксессуары", cat_mk:"Объявления", cat_contact:"Контакты", latest_a:"Новинки.", latest_b:"Телефоны, которые сегодня есть в магазине.", acc_a:"Аксессуары.", acc_b:"Мелочи, которые пригождаются каждый день.", acc_airtag_badge:"Чехол в подарок", acc_airtag_desc:"Для ключей, сумки и машины.", acc_onyx_badge:"Будильник с вибрацией", acc_onyx_name:"Браслет Onyx", acc_onyx_desc:"Без звука, с вибрацией, LED-часы.", mk_a:"Объявления.", how_a:"Почему SOMONmobi.", 
     pd_stock:"Есть в магазине", pd_specs:"Характеристики", pd_order_wa:"Заказать в WhatsApp", pd_order_tg:"Заказать в Telegram", pd_note:"Детали и наличие уточняйте в WhatsApp или Telegram.", 
     ny_text:"🎄 <b>С Новым годом!</b> SOMONmobi желает вам счастливого года.", 
-    co_buy:"Купить", pd_ask_wa:"Вопрос в WhatsApp", pd_ask_tg:"Вопрос в Telegram", co_back:"Назад", co_title:"Оплата", co_step1:"Переведите сумму на одну из этих карт", co_holder:"Владелец карты", co_copy:"Копировать", co_copied:"Скопировано ✓", co_step2:"Заполните данные для доставки", co_name:"Имя получателя", co_phone:"Номер телефона", co_address:"Адрес доставки", co_receipt:"Фото чека об оплате", co_send_wa:"Отправить в WhatsApp", co_send_tg:"Отправить в Telegram", co_err:"Пожалуйста, заполните все поля и выберите фото чека.", co_msg_title:"🛒 Новый заказ — SOMONmobi", co_msg_product:"Товар", co_msg_paid:"Оплата переведена на карту. Чек:", co_msg_attach:"(фото прикреплю в чате)", co_done:"Заказ готов — нажмите «Отправить» в WhatsApp.", co_done_attach:"Отправьте сообщение в WhatsApp и прикрепите фото чека (📎).", co_done_tg:"Текст заказа скопирован. Вставьте его в Telegram и отправьте.", 
+    co_buy:"Купить", pd_ask_wa:"Вопрос в WhatsApp", pd_ask_tg:"Вопрос в Telegram", co_back:"Назад", co_title:"Оплата", co_step1:"Переведите сумму на один из этих счетов", co_holder:"Владелец карты", co_copy:"Копировать", co_copied:"Скопировано ✓", co_step2:"Заполните данные для доставки", co_name:"Имя получателя", co_phone:"Номер телефона", co_address:"Адрес доставки", co_receipt:"Фото чека об оплате", co_send_wa:"Отправить в WhatsApp", co_send_tg:"Отправить в Telegram", co_err:"Пожалуйста, заполните все поля и выберите фото чека.", co_msg_title:"🛒 Новый заказ — SOMONmobi", co_msg_product:"Товар", co_msg_paid:"Оплата переведена на карту. Чек:", co_msg_attach:"(фото прикреплю в чате)", co_done:"Заказ готов — нажмите «Отправить» в WhatsApp.", co_done_attach:"Отправьте сообщение в WhatsApp и прикрепите фото чека (📎).", co_done_tg:"Текст заказа скопирован. Вставьте его в Telegram и отправьте.", 
+    co_by_phone:"Перевод по номеру телефона", co_by_card:"Номер карты", 
     profile_title:"Профиль", profile_lbl_name:"Имя и фамилия", profile_lbl_phone:"Номер телефона",
     profile_lbl_pin:"4-значный код", profile_submit:"Войти", profile_welcome:"Добро пожаловать, ",
     profile_logout:"Выйти"
@@ -1070,7 +1073,8 @@ const translations = {
     store_h:"Store.", store_sub:"The easiest way to get the phone and accessories you want.", help_h:"Need help?", help_link:"Message a specialist", visit_h:"Visit the store", visit_link:"SADBARG, Dushanbe", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Accessories", cat_mk:"Listings", cat_contact:"Contact", latest_a:"New in.", latest_b:"Phones in store today.", acc_a:"Accessories.", acc_b:"Small things you'll use every day.", acc_airtag_badge:"Free case", acc_airtag_desc:"For keys, bags and cars.", acc_onyx_badge:"Vibrating alarm", acc_onyx_name:"Onyx band", acc_onyx_desc:"Silent, vibrating, LED clock.", mk_a:"Listings.", how_a:"Why SOMONmobi.", 
     pd_stock:"In stock at the store", pd_specs:"Specs", pd_order_wa:"Order on WhatsApp", pd_order_tg:"Order on Telegram", pd_note:"Ask about details and availability on WhatsApp or Telegram.", 
     ny_text:"🎄 <b>Happy New Year!</b> SOMONmobi wishes you a joyful year.", 
-    co_buy:"Buy", pd_ask_wa:"Ask on WhatsApp", pd_ask_tg:"Ask on Telegram", co_back:"Back", co_title:"Payment", co_step1:"Transfer the amount to one of these cards", co_holder:"Card holder", co_copy:"Copy", co_copied:"Copied ✓", co_step2:"Fill in the delivery details", co_name:"Recipient name", co_phone:"Phone number", co_address:"Delivery address", co_receipt:"Photo of the payment receipt", co_send_wa:"Send via WhatsApp", co_send_tg:"Send via Telegram", co_err:"Please fill in all fields and choose the receipt photo.", co_msg_title:"🛒 New order — SOMONmobi", co_msg_product:"Product", co_msg_paid:"Payment sent to the card. Receipt:", co_msg_attach:"(I'll attach the photo in the chat)", co_done:"Your order is ready — tap Send in WhatsApp.", co_done_attach:"Send the message in WhatsApp and attach the receipt photo (📎).", co_done_tg:"The order text is copied. Paste it in Telegram and send it.", 
+    co_buy:"Buy", pd_ask_wa:"Ask on WhatsApp", pd_ask_tg:"Ask on Telegram", co_back:"Back", co_title:"Payment", co_step1:"Transfer the amount to one of these accounts", co_holder:"Card holder", co_copy:"Copy", co_copied:"Copied ✓", co_step2:"Fill in the delivery details", co_name:"Recipient name", co_phone:"Phone number", co_address:"Delivery address", co_receipt:"Photo of the payment receipt", co_send_wa:"Send via WhatsApp", co_send_tg:"Send via Telegram", co_err:"Please fill in all fields and choose the receipt photo.", co_msg_title:"🛒 New order — SOMONmobi", co_msg_product:"Product", co_msg_paid:"Payment sent to the card. Receipt:", co_msg_attach:"(I'll attach the photo in the chat)", co_done:"Your order is ready — tap Send in WhatsApp.", co_done_attach:"Send the message in WhatsApp and attach the receipt photo (📎).", co_done_tg:"The order text is copied. Paste it in Telegram and send it.", 
+    co_by_phone:"Transfer by phone number", co_by_card:"Card number", 
     profile_title:"Profile", profile_lbl_name:"Full name", profile_lbl_phone:"Phone number",
     profile_lbl_pin:"4-digit code", profile_submit:"Log in", profile_welcome:"Welcome, ",
     profile_logout:"Log out"
@@ -1208,8 +1212,9 @@ const PRODUCTS = {"iphone15": {"price": "6 450 с.", "monthly": "permonth1", "su
   let lastFocus = null, current = null;
   // Card-transfer payment. Fill in the store's real card numbers and holder name here.
   const PAY_CARDS = [
-    { bank: 'Alif', color: '#13B36B', number: '' },
-    { bank: 'DC',   color: '#1F5AA6', number: '' }
+    { bank: 'Alif', color: '#13B36B', kind: 'card',  number: '4444 8888 1074 2605', copy: '4444888810742605' },
+    { bank: 'Alif', color: '#13B36B', kind: 'phone', number: '+992 98 109 01 09',   copy: '981090109' },
+    { bank: 'DC',   color: '#1F5AA6', kind: 'phone', number: '+992 55 560 00 00',   copy: '555600000' }
   ];
   const PAY_HOLDER = '';
   const T = key => { const d = (typeof translations !== 'undefined' && translations[document.documentElement.lang]) || {}; return d[key] || (translations.tg && translations.tg[key]) || ''; };
@@ -1230,9 +1235,10 @@ const PRODUCTS = {"iphone15": {"price": "6 450 с.", "monthly": "permonth1", "su
     $('co-amount').textContent = p.price;
     $('co-cards').innerHTML = PAY_CARDS.filter(c => c.number).map(c =>
       '<div class="co-card"><span class="co-bank" style="background:' + c.color + '">' + escapeHtml(c.bank) + '</span>' +
-      '<span class="co-num">' + escapeHtml(c.number) + '</span>' +
-      '<button type="button" class="co-copy" data-copy="' + escapeHtml(c.number.replace(/\s/g, '')) + '">' + escapeHtml(T('co_copy')) + '</button></div>').join('');
+      '<span class="co-num">' + escapeHtml(c.number) + '<small>' + escapeHtml(T(c.kind === 'phone' ? 'co_by_phone' : 'co_by_card')) + '</small></span>' +
+      '<button type="button" class="co-copy" data-copy="' + escapeHtml(c.copy || c.number.replace(/\s/g, '')) + '">' + escapeHtml(T('co_copy')) + '</button></div>').join('');
     $('co-holder').textContent = PAY_HOLDER;
+    document.querySelector('.co-holder').hidden = !PAY_HOLDER;
     $('co-error').hidden = true; $('co-status').hidden = true;
     $('pd-details').hidden = true; $('pd-checkout').hidden = false;
     document.querySelector('.pd-sheet').classList.add('co-on');
