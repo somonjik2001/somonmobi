@@ -24,7 +24,7 @@
     --link:#0066CC;
     --orange:#B64400;
     --brand:#B08A35;
-    /* names the listing/profile scripts still use */
+    /* aliases kept for older inline styles */
     --grey:var(--mute); --cream:var(--ink); --white:var(--ink); --gold:var(--blue); --gold-light:var(--link); --navy:var(--ink);
     --wrap:1024px;
   }
@@ -172,23 +172,6 @@
   .foot-bottom{padding-top:16px;}
 
   img[src*="somonmobi-logo"]{clip-path:inset(0 0 4% 0);}
-
-  /* profile modal */
-  .modal-overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.32); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); z-index:300; align-items:center; justify-content:center; padding:20px;}
-  .modal-overlay.open{display:flex;}
-  .modal-box{background:#fff; border-radius:18px; padding:34px; max-width:400px; width:100%; position:relative; box-shadow:0 20px 60px rgba(0,0,0,.2);}
-  .modal-close{position:absolute; top:14px; right:14px; width:32px; height:32px; border-radius:50%; background:var(--bg); border:none; color:var(--mute); font-size:20px; cursor:pointer; line-height:1;}
-  .modal-close:hover{color:var(--ink);}
-  .modal-box h3{font-size:24px; font-weight:600; margin-bottom:20px; letter-spacing:-.01em;}
-  .modal-field{margin-bottom:14px;}
-  .modal-field label{font-size:13px; color:var(--mute); display:block; margin-bottom:6px;}
-  .modal-field input{width:100%; background:#fff; border:1px solid var(--line); color:var(--ink); padding:12px 14px; border-radius:12px; font-family:inherit; font-size:15px;}
-  .modal-field input:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(0,113,227,.18);}
-  .modal-error{color:#D70015; font-size:13px; margin:4px 0 10px; display:none;}
-  .modal-box .btn{width:100%;}
-  .profile-welcome{font-size:17px; margin-bottom:6px;}
-  .profile-welcome b{font-weight:600;}
-  .profile-sub{color:var(--mute); font-size:14px; margin-bottom:22px;}
 
   /* side menu */
   .side-overlay{position:fixed; inset:0; background:rgba(0,0,0,.24); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:400; opacity:0; visibility:hidden; transition:opacity .25s, visibility 0s linear .25s;}
@@ -435,9 +418,6 @@
           <div class="lang-option" data-lang="en"><span class="flag">🇬🇧</span><span>English</span></div>
         </div>
       </div>
-      <button id="profile-btn" class="icon-btn" type="button" title="Профил">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
-      </button>
     </div>
   </div>
 </header>
@@ -727,229 +707,18 @@
   </div>
 </div>
 
-<div class="modal-overlay" id="profile-modal">
-  <div class="modal-box">
-    <button class="modal-close" id="profile-modal-close" type="button" aria-label="Пӯшидан">&times;</button>
 
-    <div id="profile-logged-out-view">
-      <h3 data-i18n="profile_title">Профил</h3>
-      <form id="profile-form">
-        <div class="modal-field">
-          <label data-i18n="profile_lbl_name">Ном ва насаб</label>
-          <input required id="profile-name" type="text" autocomplete="name">
-        </div>
-        <div class="modal-field">
-          <label data-i18n="profile_lbl_phone">Рақами телефон</label>
-          <input required id="profile-phone" type="tel" placeholder="+992 90 000 00 00" autocomplete="tel">
-        </div>
-        <div class="modal-field">
-          <label data-i18n="profile_lbl_pin">Коди 4-рақама</label>
-          <input required id="profile-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off">
-        </div>
-        <div class="modal-error" id="profile-error"></div>
-        <button type="submit" class="btn btn-gold" id="profile-submit-btn" data-i18n="profile_submit">Вуруд</button>
-      </form>
-    </div>
-
-    <div id="profile-logged-in-view" style="display:none;">
-      <h3 data-i18n="profile_title">Профил</h3>
-      <p class="profile-welcome" id="profile-welcome-text"></p>
-      <p class="profile-sub" id="profile-welcome-phone"></p>
-      <button type="button" class="btn btn-line" id="profile-logout-btn" data-i18n="profile_logout">Баромадан</button>
-    </div>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// --- Пайвастшавӣ ба база (Supabase) ---
-const SUPABASE_URL = "https://johplrowmvtriegjnkfp.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_hgSMMw87Pd_4BOCwEvWQYg_N23dTxT2";
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
 function escapeHtml(str){
   if(str === null || str === undefined) return '';
   return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 }
-
-
-// --- Профили муштарӣ (вуруд/баромадан) ---
-// ЭЗОҲ: PIN ҳеҷ гоҳ дар шакли аслӣ фиристода намешавад — пеш аз фиристодан бо SHA-256 хеш карда мешавад.
-const PROFILE_SALT = 'somonmobi_2026_secure_salt_v1';
-
-async function hashPin(pin){
-  const enc = new TextEncoder().encode(PROFILE_SALT + ':' + pin);
-  const buf = await crypto.subtle.digest('SHA-256', enc);
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
-}
-
-function normalizePhone(raw){
-  return raw.replace(/[\s\-()]/g, '');
-}
-
-function isValidPhone(raw){
-  const p = normalizePhone(raw);
-  return /^\+?\d{9,15}$/.test(p);
-}
-
-function getSavedCustomer(){
-  try{ return JSON.parse(localStorage.getItem('somonmobi_customer') || 'null'); }
-  catch(e){ return null; }
-}
-function saveCustomer(cust){
-  try{ localStorage.setItem('somonmobi_customer', JSON.stringify(cust)); }catch(e){}
-}
-function clearCustomer(){
-  try{ localStorage.removeItem('somonmobi_customer'); }catch(e){}
-}
-
-function renderProfileButton(){
-  const btn = document.getElementById('profile-btn');
-  if(!btn) return;
-  const cust = getSavedCustomer();
-  if(cust){
-    btn.classList.add('logged-in');
-    btn.title = cust.name;
-  }else{
-    btn.classList.remove('logged-in');
-    btn.title = 'Профил';
-  }
-}
-
-function openProfileModal(){
-  const cust = getSavedCustomer();
-  const outView = document.getElementById('profile-logged-out-view');
-  const inView = document.getElementById('profile-logged-in-view');
-  const errEl = document.getElementById('profile-error');
-  if(errEl){ errEl.style.display = 'none'; errEl.textContent = ''; }
-  if(cust){
-    outView.style.display = 'none';
-    inView.style.display = 'block';
-    const lang = document.documentElement.getAttribute('lang') || 'ru';
-    const dict = translations[lang] || translations.ru;
-    document.getElementById('profile-welcome-text').innerHTML =
-      (dict.profile_welcome || 'Хуш омадед, ') + '<b>' + escapeHtml(cust.name) + '</b>';
-    document.getElementById('profile-welcome-phone').textContent = cust.phone;
-  }else{
-    outView.style.display = 'block';
-    inView.style.display = 'none';
-  }
-  document.getElementById('profile-modal').classList.add('open');
-}
-function closeProfileModal(){
-  document.getElementById('profile-modal').classList.remove('open');
-}
-
-const profileBtn = document.getElementById('profile-btn');
-if(profileBtn) profileBtn.addEventListener('click', openProfileModal);
-
-const profileModalClose = document.getElementById('profile-modal-close');
-if(profileModalClose) profileModalClose.addEventListener('click', closeProfileModal);
-
-const profileModalOverlay = document.getElementById('profile-modal');
-if(profileModalOverlay){
-  profileModalOverlay.addEventListener('click', (e) => {
-    if(e.target === profileModalOverlay) closeProfileModal();
-  });
-}
-
-const profileLogoutBtn = document.getElementById('profile-logout-btn');
-if(profileLogoutBtn){
-  profileLogoutBtn.addEventListener('click', () => {
-    clearCustomer();
-    renderProfileButton();
-    closeProfileModal();
-  });
-}
-
-const profileForm = document.getElementById('profile-form');
-if(profileForm){
-  profileForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const errEl = document.getElementById('profile-error');
-    const submitBtn = document.getElementById('profile-submit-btn');
-    errEl.style.display = 'none';
-
-    const name = document.getElementById('profile-name').value.trim();
-    const phoneRaw = document.getElementById('profile-phone').value.trim();
-    const pin = document.getElementById('profile-pin').value.trim();
-    const phone = normalizePhone(phoneRaw);
-
-    if(!name || !phoneRaw || !pin){
-      errEl.textContent = 'Лутфан ҳамаи майдонҳоро пур кунед.';
-      errEl.style.display = 'block';
-      return;
-    }
-    if(!isValidPhone(phoneRaw)){
-      errEl.textContent = 'Рақами телефон нодуруст аст. Мисол: +992900000000';
-      errEl.style.display = 'block';
-      return;
-    }
-    if(!/^\d{4}$/.test(pin)){
-      errEl.textContent = 'Код бояд маҳз аз 4 рақам иборат бошад.';
-      errEl.style.display = 'block';
-      return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = '...';
-
-    try{
-      const pinHash = await hashPin(pin);
-      const { data: existing, error: selErr } = await sb
-        .from('customers')
-        .select('id,name,phone,pin_hash')
-        .eq('phone', phone)
-        .maybeSingle();
-
-      if(selErr) throw selErr;
-
-      if(existing){
-        if(existing.pin_hash !== pinHash){
-          errEl.textContent = 'Ин рақам аллакай сабт шудааст, аммо код нодуруст аст.';
-          errEl.style.display = 'block';
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Вуруд';
-          return;
-        }
-        saveCustomer({ name: existing.name, phone: existing.phone });
-      }else{
-        const { error: insErr } = await sb.from('customers').insert([{
-          name: name,
-          phone: phone,
-          pin_hash: pinHash
-        }]);
-        if(insErr) throw insErr;
-        saveCustomer({ name: name, phone: phone });
-      }
-
-      renderProfileButton();
-      closeProfileModal();
-      profileForm.reset();
-    }catch(err){
-      console.error(err);
-      errEl.textContent = 'Хатогӣ рӯй дод. Дубора кӯшиш кунед.';
-      errEl.style.display = 'block';
-    }
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Вуруд';
-  });
-}
-
-renderProfileButton();
 </script>
 
 <script>
 const translations = {
   tg: {
-    nav_catalog:"Телефонҳо", nav_marketplace:"Эълонҳо", nav_how:"Тартиби кор", nav_contact:"Тамос", menu_h:"Меню",
-    mk_kicker:"Эълонҳои савдогарон", mk_h2:"Дигар мағозаҳо телефони худро ин ҷо мефурӯшанд",
-    mk_p:"Ин феҳрист аз тарафи худи савдогарон пур мешавад. SOMONmobi онҳоро тафтиш намекунад — пеш аз харид бо фурӯшанда мустақим тамос гиред.",
-    mk_add_btn:"+ Телефони худро илова кунед", mk_form_title:"Маълумоти телефони худро дароред",
-    mk_lbl_seller:"Номи шумо / мағоза", mk_lbl_shop:"Суроғаи мағоза", mk_lbl_phone:"Рақами телефони шумо",
-    mk_lbl_model:"Номи телефон (модел)", mk_lbl_price:"Нарх (сомонӣ)", mk_lbl_desc:"Тавсиф (ҳолат, ранг ва ғайра)", mk_lbl_image:"Сурати телефон (ихтиёрӣ)", mk_image_hint:"То 4 расм метавонед интихоб кунед",
-    mk_submit:"Эълонро нашр кун", mk_loading:"Эълонҳо бор мешаванд...", mk_empty:"Ҳанӯз ҳеҷ эълоне нест — аввалин шавед!",
-    nav_cta:"Тамос гирифтан",
+    nav_catalog:"Телефонҳо", nav_how:"Тартиби кор", nav_contact:"Тамос", menu_h:"Меню",
     hero_eyebrow:"Мағозаи телефон ва аксессуар",
     hero_h1:"Телефонҳои аслӣ ва аксессуарҳо — дар як ҷо",
     hero_p:"SOMONmobi телефонҳои нав ва истифодашуда, инчунин аксессуарҳо мефурӯшад. Ҳар телефон пеш аз фурӯш санҷида мешавад.",
@@ -979,25 +748,15 @@ const translations = {
     foot_address1:"ш. Душанбе, н. Шоҳмансур, маркази савдои «САДБАРГ», мағозаи SOMON", foot_hours:"Ҳар рӯз, 9:00–20:00",
     foot_bottom:"© 2026 SOMONmobi. Ҳамаи ҳуқуқҳо ҳифз шудаанд.",
     foot_instagram:"Instagram: @somonmobi",
-    store_h:"Мағоза.", store_sub:"Роҳи осонтарини харидани телефон ва аксессуари дилхоҳатон.", help_h:"Ёрӣ лозим?", help_link:"Ба мутахассис нависед", visit_h:"Ба мағоза биёед", visit_link:"«САДБАРГ», Душанбе", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Аксессуарҳо", cat_mk:"Эълонҳо", cat_contact:"Тамос", latest_a:"Навтаринҳо.", latest_b:"Телефонҳое, ки имрӯз дар мағоза ҳастанд.", acc_a:"Аксессуарҳо.", acc_b:"Чизҳои хурде, ки ҳар рӯз ба кор меоянд.", acc_airtag_badge:"Ғилоф тӯҳфа", acc_airtag_desc:"Барои калид, сумка ва мошин.", acc_onyx_badge:"Бедоркунанда бо ларзиш", acc_onyx_name:"Дастпонаи Onyx", acc_onyx_desc:"Бе садо, бо ларзиш, соати LED.", mk_a:"Эълонҳо.", how_a:"Чаро SOMONmobi.", 
+    store_h:"Мағоза.", store_sub:"Роҳи осонтарини харидани телефон ва аксессуари дилхоҳатон.", help_h:"Ёрӣ лозим?", help_link:"Ба мутахассис нависед", visit_h:"Ба мағоза биёед", visit_link:"«САДБАРГ», Душанбе", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Аксессуарҳо", cat_contact:"Тамос", latest_a:"Навтаринҳо.", latest_b:"Телефонҳое, ки имрӯз дар мағоза ҳастанд.", acc_a:"Аксессуарҳо.", acc_b:"Чизҳои хурде, ки ҳар рӯз ба кор меоянд.", acc_airtag_badge:"Ғилоф тӯҳфа", acc_airtag_desc:"Барои калид, сумка ва мошин.", acc_onyx_badge:"Бедоркунанда бо ларзиш", acc_onyx_name:"Дастпонаи Onyx", acc_onyx_desc:"Бе садо, бо ларзиш, соати LED.", how_a:"Чаро SOMONmobi.", 
     pd_stock:"Дар мағоза ҳаст", pd_specs:"Хусусиятҳо", pd_order_wa:"Фармоиш дар WhatsApp", pd_order_tg:"Фармоиш дар Telegram", pd_note:"Тафсилот ва мавҷудиятро дар WhatsApp ё Telegram пурсед.", 
     ny_text:"🎄 <b>Соли нав муборак!</b> SOMONmobi ба шумо соли пур аз шодӣ орзу мекунад.", 
     co_buy:"Харидан", pd_ask_wa:"Савол дар WhatsApp", pd_ask_tg:"Савол дар Telegram", co_back:"Бозгашт", co_title:"Пардохт", co_step1:"Маблағро ба яке аз ин ҳисобҳо гузаронед", co_holder:"Соҳиби корт", co_copy:"Нусха", co_copied:"Нусха шуд ✓", co_step2:"Маълумоти расониданро пур кунед", co_name:"Номи гиранда", co_phone:"Рақами телефон", co_address:"Суроғаи расонидан", co_receipt:"Акси чеки пардохт", co_send_wa:"Фиристодан ба WhatsApp", co_send_tg:"Фиристодан ба Telegram", co_err:"Лутфан ҳамаи майдонҳоро пур кунед ва акси чекро интихоб кунед.", co_msg_title:"🛒 Фармоиши нав — SOMONmobi", co_msg_product:"Маҳсулот", co_msg_paid:"Пардохт ба корт гузаронида шуд. Чек:", co_msg_attach:"(аксро дар чат замима мекунам)", co_done:"Фармоиш тайёр аст — дар WhatsApp «Фиристодан»-ро пахш кунед.", co_done_attach:"Дар WhatsApp паёмро фиристед ва акси чекро замима кунед (📎).", co_done_tg:"Матни фармоиш нусха шуд. Дар Telegram онро гузоред ва фиристед.", 
     co_by_phone:"Интиқол бо рақами телефон", co_by_card:"Рақами корт", 
-    co_share:"📎 Акси чекро фиристед", co_done_share:"Паёмро дар WhatsApp фиристед, баъд ба ин ҷо баргашта «Акси чекро фиристед»-ро пахш кунед ва чати SOMONmobi-ро интихоб кунед.", 
-    profile_title:"Профил", profile_lbl_name:"Ном ва насаб", profile_lbl_phone:"Рақами телефон",
-    profile_lbl_pin:"Коди 4-рақама", profile_submit:"Вуруд", profile_welcome:"Хуш омадед, ",
-    profile_logout:"Баромадан"
-  },
+    co_share:"📎 Акси чекро фиристед", co_done_share:"Паёмро дар WhatsApp фиристед, баъд ба ин ҷо баргашта «Акси чекро фиристед»-ро пахш кунед ва чати SOMONmobi-ро интихоб кунед." 
+    },
   ru: {
-    nav_catalog:"Телефоны", nav_marketplace:"Объявления", nav_how:"Как это работает", nav_contact:"Контакты", menu_h:"Меню",
-    mk_kicker:"Объявления продавцов", mk_h2:"Другие магазины продают свои телефоны здесь",
-    mk_p:"Этот список заполняется самими продавцами. SOMONmobi их не проверяет — перед покупкой свяжитесь с продавцом напрямую.",
-    mk_add_btn:"+ Добавить свой телефон", mk_form_title:"Введите данные о своём телефоне",
-    mk_lbl_seller:"Ваше имя / магазин", mk_lbl_shop:"Адрес магазина", mk_lbl_phone:"Ваш номер телефона",
-    mk_lbl_model:"Модель телефона", mk_lbl_price:"Цена (сомони)", mk_lbl_desc:"Описание (состояние, цвет и т.д.)", mk_lbl_image:"Фото телефона (необязательно)", mk_image_hint:"Можно выбрать до 4 фото",
-    mk_submit:"Опубликовать объявление", mk_loading:"Объявления загружаются...", mk_empty:"Пока нет объявлений — станьте первым!",
-    nav_cta:"Связаться",
+    nav_catalog:"Телефоны", nav_how:"Как это работает", nav_contact:"Контакты", menu_h:"Меню",
     hero_eyebrow:"Магазин телефонов и аксессуаров",
     hero_h1:"Оригинальные телефоны и аксессуары — в одном месте",
     hero_p:"SOMONmobi продаёт новые и б/у телефоны, а также аксессуары. Каждый телефон проверяется перед продажей.",
@@ -1027,25 +786,15 @@ const translations = {
     foot_address1:"г. Душанбе, р-н Шохмансур, ТЦ «САДБАРГ», магазин SOMON", foot_hours:"Каждый день, 9:00–20:00",
     foot_bottom:"© 2026 SOMONmobi. Все права защищены.",
     foot_instagram:"Instagram: @somonmobi",
-    store_h:"Магазин.", store_sub:"Самый простой способ купить нужный телефон и аксессуары.", help_h:"Нужна помощь?", help_link:"Напишите специалисту", visit_h:"Приходите в магазин", visit_link:"ТЦ «САДБАРГ», Душанбе", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Аксессуары", cat_mk:"Объявления", cat_contact:"Контакты", latest_a:"Новинки.", latest_b:"Телефоны, которые сегодня есть в магазине.", acc_a:"Аксессуары.", acc_b:"Мелочи, которые пригождаются каждый день.", acc_airtag_badge:"Чехол в подарок", acc_airtag_desc:"Для ключей, сумки и машины.", acc_onyx_badge:"Будильник с вибрацией", acc_onyx_name:"Браслет Onyx", acc_onyx_desc:"Без звука, с вибрацией, LED-часы.", mk_a:"Объявления.", how_a:"Почему SOMONmobi.", 
+    store_h:"Магазин.", store_sub:"Самый простой способ купить нужный телефон и аксессуары.", help_h:"Нужна помощь?", help_link:"Напишите специалисту", visit_h:"Приходите в магазин", visit_link:"ТЦ «САДБАРГ», Душанбе", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Аксессуары", cat_contact:"Контакты", latest_a:"Новинки.", latest_b:"Телефоны, которые сегодня есть в магазине.", acc_a:"Аксессуары.", acc_b:"Мелочи, которые пригождаются каждый день.", acc_airtag_badge:"Чехол в подарок", acc_airtag_desc:"Для ключей, сумки и машины.", acc_onyx_badge:"Будильник с вибрацией", acc_onyx_name:"Браслет Onyx", acc_onyx_desc:"Без звука, с вибрацией, LED-часы.", how_a:"Почему SOMONmobi.", 
     pd_stock:"Есть в магазине", pd_specs:"Характеристики", pd_order_wa:"Заказать в WhatsApp", pd_order_tg:"Заказать в Telegram", pd_note:"Детали и наличие уточняйте в WhatsApp или Telegram.", 
     ny_text:"🎄 <b>С Новым годом!</b> SOMONmobi желает вам счастливого года.", 
     co_buy:"Купить", pd_ask_wa:"Вопрос в WhatsApp", pd_ask_tg:"Вопрос в Telegram", co_back:"Назад", co_title:"Оплата", co_step1:"Переведите сумму на один из этих счетов", co_holder:"Владелец карты", co_copy:"Копировать", co_copied:"Скопировано ✓", co_step2:"Заполните данные для доставки", co_name:"Имя получателя", co_phone:"Номер телефона", co_address:"Адрес доставки", co_receipt:"Фото чека об оплате", co_send_wa:"Отправить в WhatsApp", co_send_tg:"Отправить в Telegram", co_err:"Пожалуйста, заполните все поля и выберите фото чека.", co_msg_title:"🛒 Новый заказ — SOMONmobi", co_msg_product:"Товар", co_msg_paid:"Оплата переведена на карту. Чек:", co_msg_attach:"(фото прикреплю в чате)", co_done:"Заказ готов — нажмите «Отправить» в WhatsApp.", co_done_attach:"Отправьте сообщение в WhatsApp и прикрепите фото чека (📎).", co_done_tg:"Текст заказа скопирован. Вставьте его в Telegram и отправьте.", 
     co_by_phone:"Перевод по номеру телефона", co_by_card:"Номер карты", 
-    co_share:"📎 Отправить фото чека", co_done_share:"Отправьте сообщение в WhatsApp, затем вернитесь сюда, нажмите «Отправить фото чека» и выберите чат SOMONmobi.", 
-    profile_title:"Профиль", profile_lbl_name:"Имя и фамилия", profile_lbl_phone:"Номер телефона",
-    profile_lbl_pin:"4-значный код", profile_submit:"Войти", profile_welcome:"Добро пожаловать, ",
-    profile_logout:"Выйти"
-  },
+    co_share:"📎 Отправить фото чека", co_done_share:"Отправьте сообщение в WhatsApp, затем вернитесь сюда, нажмите «Отправить фото чека» и выберите чат SOMONmobi." 
+    },
   en: {
-    nav_catalog:"Phones", nav_marketplace:"Listings", nav_how:"How it works", nav_contact:"Contact", menu_h:"Menu",
-    mk_kicker:"Seller listings", mk_h2:"Other shops sell their phones here",
-    mk_p:"This list is filled in by sellers themselves. SOMONmobi does not verify them — contact the seller directly before buying.",
-    mk_add_btn:"+ List your phone", mk_form_title:"Enter your phone's details",
-    mk_lbl_seller:"Your name / shop", mk_lbl_shop:"Shop address", mk_lbl_phone:"Your phone number",
-    mk_lbl_model:"Phone model", mk_lbl_price:"Price (somoni)", mk_lbl_desc:"Description (condition, color, etc.)", mk_lbl_image:"Phone photo (optional)", mk_image_hint:"You can select up to 4 photos",
-    mk_submit:"Publish listing", mk_loading:"Loading listings...", mk_empty:"No listings yet — be the first!",
-    nav_cta:"Get in touch",
+    nav_catalog:"Phones", nav_how:"How it works", nav_contact:"Contact", menu_h:"Menu",
     hero_eyebrow:"Phone and accessories store",
     hero_h1:"Genuine phones and accessories — all in one place",
     hero_p:"SOMONmobi sells new and used phones, plus accessories. Every phone is checked before sale.",
@@ -1075,16 +824,13 @@ const translations = {
     foot_address1:"Dushanbe, Shohmansur district, SADBARG shopping center, SOMON shop", foot_hours:"Every day, 9:00–20:00",
     foot_bottom:"© 2026 SOMONmobi. All rights reserved.",
     foot_instagram:"Instagram: @somonmobi",
-    store_h:"Store.", store_sub:"The easiest way to get the phone and accessories you want.", help_h:"Need help?", help_link:"Message a specialist", visit_h:"Visit the store", visit_link:"SADBARG, Dushanbe", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Accessories", cat_mk:"Listings", cat_contact:"Contact", latest_a:"New in.", latest_b:"Phones in store today.", acc_a:"Accessories.", acc_b:"Small things you'll use every day.", acc_airtag_badge:"Free case", acc_airtag_desc:"For keys, bags and cars.", acc_onyx_badge:"Vibrating alarm", acc_onyx_name:"Onyx band", acc_onyx_desc:"Silent, vibrating, LED clock.", mk_a:"Listings.", how_a:"Why SOMONmobi.", 
+    store_h:"Store.", store_sub:"The easiest way to get the phone and accessories you want.", help_h:"Need help?", help_link:"Message a specialist", visit_h:"Visit the store", visit_link:"SADBARG, Dushanbe", cat_iphone:"iPhone", cat_samsung:"Samsung", cat_xiaomi:"Xiaomi", cat_acc:"Accessories", cat_contact:"Contact", latest_a:"New in.", latest_b:"Phones in store today.", acc_a:"Accessories.", acc_b:"Small things you'll use every day.", acc_airtag_badge:"Free case", acc_airtag_desc:"For keys, bags and cars.", acc_onyx_badge:"Vibrating alarm", acc_onyx_name:"Onyx band", acc_onyx_desc:"Silent, vibrating, LED clock.", how_a:"Why SOMONmobi.", 
     pd_stock:"In stock at the store", pd_specs:"Specs", pd_order_wa:"Order on WhatsApp", pd_order_tg:"Order on Telegram", pd_note:"Ask about details and availability on WhatsApp or Telegram.", 
     ny_text:"🎄 <b>Happy New Year!</b> SOMONmobi wishes you a joyful year.", 
     co_buy:"Buy", pd_ask_wa:"Ask on WhatsApp", pd_ask_tg:"Ask on Telegram", co_back:"Back", co_title:"Payment", co_step1:"Transfer the amount to one of these accounts", co_holder:"Card holder", co_copy:"Copy", co_copied:"Copied ✓", co_step2:"Fill in the delivery details", co_name:"Recipient name", co_phone:"Phone number", co_address:"Delivery address", co_receipt:"Photo of the payment receipt", co_send_wa:"Send via WhatsApp", co_send_tg:"Send via Telegram", co_err:"Please fill in all fields and choose the receipt photo.", co_msg_title:"🛒 New order — SOMONmobi", co_msg_product:"Product", co_msg_paid:"Payment sent to the card. Receipt:", co_msg_attach:"(I'll attach the photo in the chat)", co_done:"Your order is ready — tap Send in WhatsApp.", co_done_attach:"Send the message in WhatsApp and attach the receipt photo (📎).", co_done_tg:"The order text is copied. Paste it in Telegram and send it.", 
     co_by_phone:"Transfer by phone number", co_by_card:"Card number", 
-    co_share:"📎 Send the receipt photo", co_done_share:"Send the message in WhatsApp, then come back here, tap \"Send the receipt photo\" and choose the SOMONmobi chat.", 
-    profile_title:"Profile", profile_lbl_name:"Full name", profile_lbl_phone:"Phone number",
-    profile_lbl_pin:"4-digit code", profile_submit:"Log in", profile_welcome:"Welcome, ",
-    profile_logout:"Log out"
-  }
+    co_share:"📎 Send the receipt photo", co_done_share:"Send the message in WhatsApp, then come back here, tap \"Send the receipt photo\" and choose the SOMONmobi chat." 
+    }
 };
 
 function updateCatalogDateBadge(lang){
@@ -1269,24 +1015,11 @@ const PRODUCTS = {"iphone15": {"price": "6 450 с.", "monthly": "permonth1", "su
     $('co-error').hidden = !missing;
     return !missing;
   }
-  async function uploadReceipt(){
-    const f = $('co-receipt').files[0];
-    let client = null;
-    try{ client = sb; }catch(e){}
-    if(!f || !client) return '';
-    try{
-      const ext = (f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
-      const name = 'receipts/' + Date.now() + '-' + Math.random().toString(36).slice(2, 10) + '.' + ext;
-      const { error } = await client.storage.from('phone-images').upload(name, f);
-      if(error) throw error;
-      return client.storage.from('phone-images').getPublicUrl(name).data.publicUrl;
-    }catch(err){ console.error(err); return ''; }
-  }
   async function sendOrder(channel){
     if(!validCheckout()) return;
     const btn = $(channel === 'wa' ? 'co-wa' : 'co-tg'); const label = btn.textContent;
     btn.disabled = true; btn.textContent = '...';
-    const url = await uploadReceipt();
+    const url = '';
     const msg = orderMessage(url);
     btn.disabled = false; btn.textContent = label;
     const status = $('co-status');
