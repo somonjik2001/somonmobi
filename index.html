@@ -1216,7 +1216,7 @@ const PRODUCTS = {"iphone15": {"price": "6 450 с.", "monthly": "permonth1", "su
     { bank: 'Alif', color: '#13B36B', kind: 'phone', number: '+992 98 109 01 09',   copy: '981090109' },
     { bank: 'DC',   color: '#1F5AA6', kind: 'phone', number: '+992 55 560 00 00',   copy: '555600000' }
   ];
-  const PAY_HOLDER = '';
+  const PAY_HOLDER = 'Р.С';
   const T = key => { const d = (typeof translations !== 'undefined' && translations[document.documentElement.lang]) || {}; return d[key] || (translations.tg && translations.tg[key]) || ''; };
   function showCheckout(){
     const p = PRODUCTS[current]; if(!p) return;
