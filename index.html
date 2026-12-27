@@ -214,7 +214,7 @@
   [data-product]{cursor:pointer;}
   .pd-overlay{position:fixed; inset:0; z-index:350; background:rgba(0,0,0,.36); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; visibility:hidden; transition:opacity .25s, visibility 0s linear .25s;}
   .pd-overlay.open{opacity:1; visibility:visible; transition:opacity .25s;}
-  .pd-sheet{position:relative; background:#fff; border-radius:22px; width:100%; max-width:920px; max-height:calc(100vh - 48px); overflow-y:auto; display:grid; grid-template-columns:1fr 1fr; box-shadow:0 30px 80px rgba(0,0,0,.25); transform:translateY(24px) scale(.98); transition:transform .3s cubic-bezier(.2,.8,.2,1);}
+  .pd-sheet{position:relative; background:#fff; border-radius:22px; width:100%; max-width:920px; max-height:calc(100vh - 48px); overflow-y:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); overflow-x:hidden; box-shadow:0 30px 80px rgba(0,0,0,.25); transform:translateY(24px) scale(.98); transition:transform .3s cubic-bezier(.2,.8,.2,1);}
   .pd-overlay.open .pd-sheet{transform:none;}
   .pd-close{position:absolute; top:16px; right:16px; z-index:2; width:36px; height:36px; border-radius:50%; border:none; background:var(--bg); color:var(--mute); font-size:22px; line-height:1; cursor:pointer;}
   .pd-close:hover{color:var(--ink);}
@@ -222,7 +222,7 @@
   .pd-media svg{height:340px; width:auto; filter:drop-shadow(0 24px 24px rgba(0,0,0,.16));}
   .pd-media img{max-width:100%; max-height:360px; object-fit:contain; mix-blend-mode:multiply;}
   .pd-media.pd-white{background:#fff;}
-  .pd-info{padding:44px 40px 36px; display:flex; flex-direction:column; gap:6px;}
+  .pd-info{padding:44px 40px 36px; min-width:0; display:flex; flex-direction:column; gap:6px;}
   .pd-badge{font-size:13px; font-weight:600; color:var(--orange);}
   .pd-name{font-size:32px; line-height:1.1; font-weight:600; letter-spacing:-.02em;}
   .pd-sub{font-size:16px; color:var(--mute); margin-top:4px;}
@@ -242,14 +242,15 @@
   body.pd-open{overflow:hidden;}
   @media(max-width:760px){
     .pd-overlay{padding:0; align-items:flex-end;}
-    .pd-sheet{grid-template-columns:1fr; max-height:92vh; border-radius:22px 22px 0 0; transform:translateY(100%);}
+    .pd-sheet{grid-template-columns:minmax(0,1fr); max-height:92vh; border-radius:22px 22px 0 0; transform:translateY(100%);}
     .pd-media{border-radius:22px 22px 0 0; min-height:300px; padding:40px 24px 28px;}
     .pd-media svg{height:240px;}
     .pd-media img{max-height:250px;}
     .pd-info{padding:26px 22px calc(28px + env(safe-area-inset-bottom, 0px));}
     .pd-name{font-size:28px;}
     .pd-sheet.co-on .pd-media{display:none;}
-    .co-num{font-size:15px; letter-spacing:.02em;}
+    .co-num{font-size:clamp(15px, 5vw, 21px); letter-spacing:.02em;}
+    .co-card{padding:12px 14px;}
     .co-step{gap:10px;}
   }
 
@@ -275,13 +276,19 @@
   .co-n{flex:none; width:28px; height:28px; border-radius:50%; background:var(--ink); color:#fff; font-size:14px; font-weight:600; display:flex; align-items:center; justify-content:center;}
   .co-body{flex:1; min-width:0;}
   .co-h{font-size:16px; font-weight:600; margin:3px 0 12px;}
-  .co-card{display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:10px;}
-  .co-bank{flex:none; width:44px; height:30px; border-radius:7px; color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;}
-  .co-num{flex:1; min-width:0; font-size:17px; font-weight:600; letter-spacing:.04em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;}
-  .co-copy{flex:none; border:none; background:var(--bg); color:var(--link); font:inherit; font-size:13px; font-weight:500; padding:7px 12px; border-radius:980px; cursor:pointer;}
+  .co-card{display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:10px; border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:10px;}
+  .co-info{display:contents;}
+  .co-meta{grid-column:1; grid-row:1;}
+  .co-num{grid-column:1 / -1; grid-row:2;}
+  .co-copy{grid-column:2; grid-row:1;}
+  .co-meta{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--mute); white-space:nowrap; overflow:hidden;}
+  .co-meta span:last-child{overflow:hidden; text-overflow:ellipsis;}
+  .co-bank{flex:none; padding:2px 8px; border-radius:6px; color:#fff; font-size:11px; font-weight:700; line-height:1.5;}
+  .co-num{margin-top:6px; font-size:20px; font-weight:600; letter-spacing:.03em; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .co-copy{flex:none; border:none; background:var(--bg); color:var(--link); font:inherit; font-size:13px; font-weight:500; padding:6px 12px; border-radius:980px; cursor:pointer;}
   .co-copy.done{color:#1D7D3A;}
   .co-holder{font-size:13px; color:var(--mute);}
-  .co-num small{display:block; font-size:12px; font-weight:400; letter-spacing:0; color:var(--mute); margin-top:2px;}
+  @media (max-width:360px){ .co-num{font-size:14px; letter-spacing:0;} }
   .co-holder b{color:var(--ink); font-weight:500;}
   #co-form label{display:block; font-size:13px; color:var(--mute); margin:10px 0 6px;}
   #co-form input,#co-form textarea{width:100%; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font:inherit; font-size:15px; color:var(--ink); background:#fff;}
@@ -747,7 +754,7 @@ const translations = {
     pd_stock:"Дар мағоза ҳаст", pd_specs:"Хусусиятҳо", pd_order_wa:"Фармоиш дар WhatsApp", pd_order_tg:"Фармоиш дар Telegram", pd_note:"Тафсилот ва мавҷудиятро дар WhatsApp ё Telegram пурсед.", 
     ny_text:"🎄 <b>Соли нав муборак!</b> SOMONmobi ба шумо соли пур аз шодӣ орзу мекунад.", 
     co_buy:"Харидан", pd_ask_wa:"Савол дар WhatsApp", pd_ask_tg:"Савол дар Telegram", co_back:"Бозгашт", co_title:"Пардохт", co_step1:"Маблағро ба яке аз ин ҳисобҳо гузаронед", co_holder:"Соҳиби корт", co_copy:"Нусха", co_copied:"Нусха шуд ✓", co_step2:"Маълумоти расониданро пур кунед", co_name:"Номи гиранда", co_phone:"Рақами телефон", co_address:"Суроғаи расонидан", co_receipt:"Акси чеки пардохт", co_send_wa:"Фиристодан ба WhatsApp", co_send_tg:"Фиристодан ба Telegram", co_err:"Лутфан ном, рақами телефон ва суроғаро пур кунед.", co_msg_title:"🛒 Фармоиши нав — SOMONmobi", co_msg_product:"Маҳсулот", co_msg_paid:"Пардохт ба корт гузаронида шуд.", co_msg_attach:"Акси чекро ҳозир мефиристам.", co_msg_remind:"📎 АКСИ ЧЕК: баъди фиристодани ин паём, бо 📎 акси чекро ҳам фиристед ⬇️", co_done:"Фармоиш тайёр аст — дар WhatsApp «Фиристодан»-ро пахш кунед.", co_done_attach:"Дар WhatsApp паёмро фиристед, баъд бо тугмаи 📎 акси чекро фиристед.", co_done_tg:"Матни фармоиш нусха шуд. Дар Telegram онро гузоред, фиристед ва акси чекро замима кунед (📎).", 
-    co_by_phone:"Интиқол бо рақами телефон", co_by_card:"Рақами корт", 
+    co_by_phone:"Бо рақами телефон", co_by_card:"Рақами корт", 
     co_done_sheet:"Матн ва акси чек омодаанд. WhatsApp ё Telegram-ро интихоб кунед, баъд чати SOMONmobi-ро ва «Фиристодан»-ро пахш кунед.", co_fallback:"Агар SOMONmobi дар рӯйхат набошад:", co_share:"📎 Акси чекро фиристед", co_done_share:"Паёмро дар WhatsApp фиристед, баъд ба ин ҷо баргашта «Акси чекро фиристед»-ро пахш кунед ва чати SOMONmobi-ро интихоб кунед." 
     },
   ru: {
@@ -785,7 +792,7 @@ const translations = {
     pd_stock:"Есть в магазине", pd_specs:"Характеристики", pd_order_wa:"Заказать в WhatsApp", pd_order_tg:"Заказать в Telegram", pd_note:"Детали и наличие уточняйте в WhatsApp или Telegram.", 
     ny_text:"🎄 <b>С Новым годом!</b> SOMONmobi желает вам счастливого года.", 
     co_buy:"Купить", pd_ask_wa:"Вопрос в WhatsApp", pd_ask_tg:"Вопрос в Telegram", co_back:"Назад", co_title:"Оплата", co_step1:"Переведите сумму на один из этих счетов", co_holder:"Владелец карты", co_copy:"Копировать", co_copied:"Скопировано ✓", co_step2:"Заполните данные для доставки", co_name:"Имя получателя", co_phone:"Номер телефона", co_address:"Адрес доставки", co_receipt:"Фото чека об оплате", co_send_wa:"Отправить в WhatsApp", co_send_tg:"Отправить в Telegram", co_err:"Пожалуйста, укажите имя, телефон и адрес.", co_msg_title:"🛒 Новый заказ — SOMONmobi", co_msg_product:"Товар", co_msg_paid:"Оплата переведена на карту.", co_msg_attach:"Фото чека отправлю сейчас.", co_msg_remind:"📎 ФОТО ЧЕКА: после отправки этого сообщения прикрепите фото чека через 📎 ⬇️", co_done:"Заказ готов — нажмите «Отправить» в WhatsApp.", co_done_attach:"Отправьте сообщение в WhatsApp и прикрепите фото чека (📎).", co_done_tg:"Текст заказа скопирован. Вставьте его в Telegram, отправьте и прикрепите фото чека (📎).", 
-    co_by_phone:"Перевод по номеру телефона", co_by_card:"Номер карты", 
+    co_by_phone:"По номеру телефона", co_by_card:"Номер карты", 
     co_done_sheet:"Чек и текст готовы. Выберите WhatsApp или Telegram, затем чат SOMONmobi и нажмите «Отправить».", co_fallback:"Если SOMONmobi нет в списке:", co_share:"📎 Отправить фото чека", co_done_share:"Отправьте сообщение в WhatsApp, затем вернитесь сюда, нажмите «Отправить фото чека» и выберите чат SOMONmobi." 
     },
   en: {
@@ -823,7 +830,7 @@ const translations = {
     pd_stock:"In stock at the store", pd_specs:"Specs", pd_order_wa:"Order on WhatsApp", pd_order_tg:"Order on Telegram", pd_note:"Ask about details and availability on WhatsApp or Telegram.", 
     ny_text:"🎄 <b>Happy New Year!</b> SOMONmobi wishes you a joyful year.", 
     co_buy:"Buy", pd_ask_wa:"Ask on WhatsApp", pd_ask_tg:"Ask on Telegram", co_back:"Back", co_title:"Payment", co_step1:"Transfer the amount to one of these accounts", co_holder:"Card holder", co_copy:"Copy", co_copied:"Copied ✓", co_step2:"Fill in the delivery details", co_name:"Recipient name", co_phone:"Phone number", co_address:"Delivery address", co_receipt:"Photo of the payment receipt", co_send_wa:"Send via WhatsApp", co_send_tg:"Send via Telegram", co_err:"Please fill in the name, phone and address.", co_msg_title:"🛒 New order — SOMONmobi", co_msg_product:"Product", co_msg_paid:"Payment sent to the card.", co_msg_attach:"I'll send the receipt photo now.", co_msg_remind:"📎 RECEIPT: after sending this message, attach the receipt photo with 📎 ⬇️", co_done:"Your order is ready — tap Send in WhatsApp.", co_done_attach:"Send the message in WhatsApp and attach the receipt photo (📎).", co_done_tg:"The order text is copied. Paste it in Telegram, send it and attach the receipt photo (📎).", 
-    co_by_phone:"Transfer by phone number", co_by_card:"Card number", 
+    co_by_phone:"By phone number", co_by_card:"Card number", 
     co_done_sheet:"The receipt and text are ready. Choose WhatsApp or Telegram, then the SOMONmobi chat, and tap Send.", co_fallback:"If SOMONmobi is not in the list:", co_share:"📎 Send the receipt photo", co_done_share:"Send the message in WhatsApp, then come back here, tap \"Send the receipt photo\" and choose the SOMONmobi chat." 
     }
 };
@@ -981,8 +988,9 @@ const PRODUCTS = {"iphone15": {"price": "6 450 с.", "monthly": "permonth1", "su
     $('co-product').textContent = L(p.name);
     $('co-amount').textContent = p.price;
     $('co-cards').innerHTML = PAY_CARDS.filter(c => c.number).map(c =>
-      '<div class="co-card"><span class="co-bank" style="background:' + c.color + '">' + escapeHtml(c.bank) + '</span>' +
-      '<span class="co-num">' + escapeHtml(c.number) + '<small>' + escapeHtml(T(c.kind === 'phone' ? 'co_by_phone' : 'co_by_card')) + '</small></span>' +
+      '<div class="co-card"><div class="co-info"><div class="co-meta"><span class="co-bank" style="background:' + c.color + '">' + escapeHtml(c.bank) + '</span>' +
+      '<span>' + escapeHtml(T(c.kind === 'phone' ? 'co_by_phone' : 'co_by_card')) + '</span></div>' +
+      '<div class="co-num">' + escapeHtml(c.number) + '</div></div>' +
       '<button type="button" class="co-copy" data-copy="' + escapeHtml(c.copy || c.number.replace(/\s/g, '')) + '">' + escapeHtml(T('co_copy')) + '</button></div>').join('');
     $('co-holder').textContent = PAY_HOLDER;
     document.querySelector('.co-holder').hidden = !PAY_HOLDER;
